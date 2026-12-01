@@ -773,10 +773,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/aksel-icons@npm:^8.22.1":
-  version: 8.22.1
-  resolution: "@navikt/aksel-icons@npm:8.22.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Faksel-icons%2F8.22.1%2Fc93a3bad8be4134bd833ecc08db4583034be4d75"
-  checksum: 10c0/c1d7b389de85b899309d22d2b3b09cad2c922d8b4f5fc4d0d45d50572aa0e0356dfc1e33f6ecb3f446196d89c89af6e67b0edfc665fb94b10b5db2a38e23341c
+"@navikt/aksel-icons@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/aksel-icons@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Faksel-icons%2F8.23.2%2F5e08ff39bcc83b9c5da45941c483c4b2b485b0a2"
+  checksum: 10c0/5958c908ac39b8ae9bef0a4a6cea958e89ba87151415ef41c18718c495e7df5d923d9973ebe2e05c984f41390e1392d7fccb003195477a14e452b9e23ef52205
   languageName: node
   linkType: hard
 
@@ -787,35 +787,35 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@navikt/ds-css@npm:^8.22.1":
-  version: 8.22.1
-  resolution: "@navikt/ds-css@npm:8.22.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-css%2F8.22.1%2F623473ad66bd13b979cd026acb51b996b25a62a4"
-  checksum: 10c0/516db3594922545e35b82724cd757f18058eeae9e03aa5d2bf9bcfa62a8c8269b368f4457b5d02624504fbb87ff8f842444f385123ba8ff36ff93477c2a283b7
+"@navikt/ds-css@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-css@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-css%2F8.23.2%2F33564fb91d614933a702d75f70301ef0139a1885"
+  checksum: 10c0/c239205b9940eb7e7bb4da318651df897bde4ef4cf8c1105a85cb4b71e0cdd949f72feb46916f108412d077703a227bf02b861872b8c1bb9f02bdab7f1f8ec2d
   languageName: node
   linkType: hard
 
-"@navikt/ds-react@npm:^8.22.1":
-  version: 8.22.1
-  resolution: "@navikt/ds-react@npm:8.22.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-react%2F8.22.1%2F864ade4ec3891f9bf5e94a71089665433ce351d7"
+"@navikt/ds-react@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-react@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-react%2F8.23.2%2F7a0cf077cc0520434f86189286111d2c95e44555"
   dependencies:
     "@floating-ui/react": "npm:0.27.20"
     "@floating-ui/react-dom": "npm:^2.1.9"
-    "@navikt/aksel-icons": "npm:^8.22.1"
-    "@navikt/ds-tokens": "npm:^8.22.1"
+    "@navikt/aksel-icons": "npm:^8.23.2"
+    "@navikt/ds-tokens": "npm:^8.23.2"
     date-fns: "npm:^4.0.0"
     react-day-picker: "npm:10.0.2"
   peerDependencies:
     "@types/react": ^17.0.30 || ^18 || ^19
     react: ^17 || ^18 || ^19
     react-dom: ^17 || ^18 || ^19
-  checksum: 10c0/8d1005d35e6013bca0a46aa82e7a02937412a482c3b172ab136064c0e69b4363f37ad3f513cfd26bcf76623bc2c30c3a0f63456309457ca2942a4112e16d8260
+  checksum: 10c0/c1c177e9ba0144241e78210ade8e598486af5725cfc23a24ab87a6980f32b69297a66bc84e88aa747ea74027011f2f9e956ccc1aabbe8f137a662b74d6b05a86
   languageName: node
   linkType: hard
 
-"@navikt/ds-tokens@npm:^8.22.1":
-  version: 8.22.1
-  resolution: "@navikt/ds-tokens@npm:8.22.1::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-tokens%2F8.22.1%2F43f354b993b9a56b9b4329ab54a9e17c5decf92b"
-  checksum: 10c0/79c55e697d93897068c76547d253b27a249afddb2c3389afcaa63a7e74a2c56c97b47f2c80e6ec96847d163bd89fc219256a7c4e546b1850f944500f77b1d80b
+"@navikt/ds-tokens@npm:^8.23.2":
+  version: 8.23.2
+  resolution: "@navikt/ds-tokens@npm:8.23.2::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40navikt%2Fds-tokens%2F8.23.2%2Ff81e8ca281eeb12b0ed253fb5b7ddd1683a902b5"
+  checksum: 10c0/4360eae2c0b25fd0a7630e35bccb5ad8b9c1b5a5dfa0d12e6bddc1effa048afe4f4ef25c7d63fe61879a777c68dbb6d6659ae3a828739301ec5eced617b44db2
   languageName: node
   linkType: hard
 
@@ -1946,9 +1946,9 @@ __metadata:
     "@biomejs/biome": "npm:2.6.6"
     "@grafana/faro-web-sdk": "npm:^2.12.1"
     "@grafana/faro-web-tracing": "npm:2.12.1"
-    "@navikt/aksel-icons": "npm:^8.22.1"
-    "@navikt/ds-css": "npm:^8.22.1"
-    "@navikt/ds-react": "npm:^8.22.1"
+    "@navikt/aksel-icons": "npm:^8.23.2"
+    "@navikt/ds-css": "npm:^8.23.2"
+    "@navikt/ds-react": "npm:^8.23.2"
     "@navikt/nav-dekoratoren-moduler": "npm:^4.6.0"
     "@navikt/next-api-proxy": "npm:^4.1.7"
     "@navikt/oasis": "npm:^3.8.0"
