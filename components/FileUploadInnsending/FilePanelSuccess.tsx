@@ -1,5 +1,6 @@
 import { CheckmarkIcon, XMarkIcon } from '@navikt/aksel-icons';
 import { BodyShort, Detail, Link, Panel } from '@navikt/ds-react';
+import type { ReactNode } from 'react';
 import type { Vedlegg } from './FileInputInnsending';
 
 import styles from './FileUploadInnsending.module.css';
@@ -9,20 +10,22 @@ interface Props {
   deleteUrl: string;
   readAttachmentUrl: string;
   onDelete: () => void;
+  children?: ReactNode;
 }
 
-export const FilePanelSuccess = ({ file, onDelete, deleteUrl, readAttachmentUrl }: Props) => {
+export const FilePanelSuccess = ({ file, onDelete, deleteUrl, readAttachmentUrl, children }: Props) => {
   return (
     <Panel className={styles.fileCard}>
       <div className={styles.fileCardLeftContent}>
         <div className={styles.fileSuccess}>
-          <CheckmarkIcon color={'var(--ax-text-success-decoration)'} />
+          <CheckmarkIcon color={'var(--ax-text-success-decoration)'} aria-hidden />
         </div>
         <div className={styles.fileInputText}>
           <Link target={'_blank'} href={`${readAttachmentUrl}${file.vedleggId}`}>
             {file.name}
           </Link>
           <Detail>{fileSizeString(file.size)}</Detail>
+          {children}
         </div>
       </div>
       <button

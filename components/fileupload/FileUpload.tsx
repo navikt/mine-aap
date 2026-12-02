@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, BodyShort, Button, Heading } from '@navikt/ds-react';
+import { Alert, BodyShort, Button, Heading, Select } from '@navikt/ds-react';
 import { FileInputInnsending, type Vedlegg } from 'components/FileUploadInnsending/FileInputInnsending';
 import type { FormError } from 'components/FormErrorSummary/FormErrorSummary';
 import styles from 'components/fileupload/FileUpload.module.css';
@@ -8,7 +8,7 @@ import { Section } from 'components/Section/Section';
 import type { Ettersendelse, VedleggType } from 'lib/types/types';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 interface Props {
   søknadId?: string;
@@ -36,9 +36,19 @@ export const FileUpload = ({ søknadId, krav, addError, deleteError, onSuccess, 
   const { locale = 'nb' } = useParams<{ locale: string }>();
 
   const [files, setFiles] = useState<Vedlegg[]>([]);
+  const [fileCategories, setFileCategories] = useState<Record<string, string>>({});
+  const [categoryErrors, setCategoryErrors] = useState<Record<string, string>>({});
   const [harLastetOppEttersending, setHarLastetOppEttersending] = useState<boolean>(false);
   const [harEttersendingError, setHarEttersendingError] = useState<boolean>(false);
   const [isUploading, setIsUploading] = useState<boolean>(false);
+  const [shouldFocusErrorSummary, setShouldFocusErrorSummary] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (shouldFocusErrorSummary) {
+      setErrorSummaryFocus();
+      setShouldFocusErrorSummary(false);
+    }
+  }, [setErrorSummaryFocus, shouldFocusErrorSummary]);
 
   const kravErAnnet = krav === 'ANNET';
   const successWrapperKlassenavn = kravErAnnet ? styles.successWrapperAnnet : styles.successWrapper;
@@ -46,13 +56,28 @@ export const FileUpload = ({ søknadId, krav, addError, deleteError, onSuccess, 
   const visSendInnKnapp = !harLastetOppEttersending && files.length > 0;
 
   const onClick = async () => {
-    setIsUploading(true);
-    if (harFeilmeldinger) {
-      setErrorSummaryFocus();
-      setIsUploading(false);
+    const filesWithoutCategory = files.filter((file) => !file.errorMessage && !fileCategories[file.vedleggId]);
+    const newCategoryErrors = filesWithoutCategory.filter((file) => !categoryErrors[file.vedleggId]);
+
+    if (newCategoryErrors.length > 0) {
+      const newErrors = newCategoryErrors.map((file) => ({
+        path: `kategori-${krav}-${file.vedleggId}`,
+        id: file.vedleggId,
+        message: `Velg kategori for ${file.name}.`,
+      }));
+      setCategoryErrors((currentErrors) => ({
+        ...currentErrors,
+        ...Object.fromEntries(newCategoryErrors.map((file) => [file.vedleggId, 'Du må velge en kategori.'])),
+      }));
+      addError(newErrors);
+    }
+
+    if (harFeilmeldinger || filesWithoutCategory.length > 0) {
+      setShouldFocusErrorSummary(true);
       return;
     }
 
+    setIsUploading(true);
     const ettersendelse: Ettersendelse = {
       ...(søknadId && { søknadId: søknadId }),
       totalFileSize: files.reduce((acc, curr) => acc + curr.size, 0),
@@ -73,6 +98,8 @@ export const FileUpload = ({ søknadId, krav, addError, deleteError, onSuccess, 
       });
       if (response.ok) {
         setFiles([]);
+        setFileCategories({});
+        setCategoryErrors({});
         setHarLastetOppEttersending(true);
         onSuccess(krav);
       } else {
@@ -99,19 +126,58 @@ export const FileUpload = ({ søknadId, krav, addError, deleteError, onSuccess, 
               }
               const errors = findErrors(vedlegg, krav);
               errors && addError(errors);
-              setFiles([...files, ...vedlegg]);
+              setFiles((currentFiles) => [...currentFiles, ...vedlegg]);
             }}
             onDelete={(vedlegg) => {
-              if (vedlegg.errorMessage) {
+              if (vedlegg.errorMessage || categoryErrors[vedlegg.vedleggId]) {
                 deleteError(vedlegg);
               }
 
-              const newFiles = files.filter((file) => file.vedleggId !== vedlegg.vedleggId);
-              setFiles(newFiles);
+              setFiles((currentFiles) => currentFiles.filter((file) => file.vedleggId !== vedlegg.vedleggId));
+              setCategoryErrors((currentErrors) => {
+                const remainingErrors = { ...currentErrors };
+                delete remainingErrors[vedlegg.vedleggId];
+                return remainingErrors;
+              });
+              setFileCategories((currentCategories) => {
+                const remainingCategories = { ...currentCategories };
+                delete remainingCategories[vedlegg.vedleggId];
+                return remainingCategories;
+              });
             }}
             deleteUrl={'/aap/mine-aap/api/vedlegginnsending/slett/?uuid='}
             uploadUrl={'/aap/mine-aap/api/vedlegginnsending/lagre/'}
             files={files}
+            renderFileDetails={(file) => (
+              <Select
+                id={`kategori-${krav}-${file.vedleggId}`}
+                label={`Kategori for ${file.name}`}
+                size="small"
+                aria-required="true"
+                value={fileCategories[file.vedleggId] ?? ''}
+                error={categoryErrors[file.vedleggId]}
+                onChange={(event) => {
+                  const category = event.target.value;
+                  setFileCategories((currentCategories) => ({
+                    ...currentCategories,
+                    [file.vedleggId]: category,
+                  }));
+                  if (category && categoryErrors[file.vedleggId]) {
+                    deleteError(file);
+                    setCategoryErrors((currentErrors) => {
+                      const remainingErrors = { ...currentErrors };
+                      delete remainingErrors[file.vedleggId];
+                      return remainingErrors;
+                    });
+                  }
+                }}
+              >
+                <option value="">Velg kategori</option>
+                <option value="Kategori 1">Kategori 1</option>
+                <option value="Kategori 2">Kategori 2</option>
+                <option value="Kategori 3">Kategori 3</option>
+              </Select>
+            )}
           />
         )}
         {harLastetOppEttersending && (

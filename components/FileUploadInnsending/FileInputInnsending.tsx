@@ -2,7 +2,7 @@ import { UploadIcon } from '@navikt/aksel-icons';
 import { BodyShort, Heading, Loader } from '@navikt/ds-react';
 import { errorHasStatus } from 'lib/utils/error';
 import { useTranslations } from 'next-intl';
-import { type InputHTMLAttributes, useMemo, useRef, useState } from 'react';
+import { type InputHTMLAttributes, type ReactNode, useMemo, useRef, useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import { FilePanelError } from './FilePanelError';
 import { FilePanelSuccess } from './FilePanelSuccess';
@@ -18,6 +18,7 @@ export interface FileInputProps extends InputHTMLAttributes<HTMLInputElement> {
   readAttachmentUrl: string;
   files: Vedlegg[];
   ingress?: string;
+  renderFileDetails?: (file: Vedlegg) => ReactNode;
 }
 
 export interface Vedlegg {
@@ -40,6 +41,7 @@ export const FileInputInnsending = (props: FileInputProps) => {
     uploadUrl,
     deleteUrl,
     readAttachmentUrl = 'nb',
+    renderFileDetails,
     ...rest
   } = props;
   const t = useTranslations('filopplasting.fileinput');
@@ -186,7 +188,9 @@ export const FileInputInnsending = (props: FileInputProps) => {
               onDelete={() => {
                 onDelete(file);
               }}
-            />
+            >
+              {renderFileDetails?.(file)}
+            </FilePanelSuccess>
           );
         }
       })}
