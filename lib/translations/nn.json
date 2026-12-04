@@ -324,7 +324,7 @@
       "status": {
         "beskrivelse": {
           "søknadGodkjent": "Søknaden din om AAP er godkjend.",
-          "søknadIkkeGodkjent": "Vi ventar på dokumentasjon frå utanlandske styresmakter. Vi treng dokumentasjon for å ferdigbehandle søknaden.",
+          "søknadIkkeGodkjent": "Søknaden din om AAP er ikkje godkjend.",
           "søknadTrukket": "Søkar har trukket sin søknad",
           "seDetaljerLenketekst": "Les heile svaret og sjå detaljane her."
         },
