@@ -9,7 +9,7 @@ export type { StatusTagStatus } from './statusConfig';
 
 export interface StatusTagOgBeskrivelseProps {
   navn: BehandlingHendelseNavn;
-  status?: StatusTagStatus | null;
+  status: StatusTagStatus | null | undefined;
 }
 
 export function StatusTagOgBeskrivelse({ navn, status }: StatusTagOgBeskrivelseProps) {

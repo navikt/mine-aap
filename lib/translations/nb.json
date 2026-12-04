@@ -317,13 +317,15 @@
     "ferdigBehandlet": {
       "tittel": {
         "aktivOgIkkePåbegynt": "Du får svar ",
-        "fullført": "Ferdig behandlet "
+        "fullført": "Ferdig behandlet ",
+        "trukket": "Trukket "
       },
       "beskrivelse": "Du kan forvente svar på søknaden din om AAP innen dato",
       "status": {
         "beskrivelse": {
-          "søknadGodkjent": "Søknaden din om AAP er godkjent.",
-          "søknadIkkeGodkjent": "Vi venter på dokumentasjon fra  utenlandske myndigheter. Vi trenger dokumentasjon for å ferdigbehandle søknaden.",
+          "søknadGodkjent": "Søknaden din om AAP er innvilget.",
+          "søknadIkkeGodkjent": "Søknaden din om AAP er ikke innvilget.",
+          "søknadTrukket": "Du har trukket din søknad",
           "seDetaljerLenketekst": "Les hele svaret og se detaljene her."
         },
         "tag": {

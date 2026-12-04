@@ -2,13 +2,7 @@ import type { BehandlingHendelse, BehandlingHendelseNavn } from 'lib/types/apiin
 
 type HendelseStatus<T> = T extends { status?: infer Status } ? Status : never;
 
-export type StatusTagStatus =
-  | HendelseStatus<BehandlingHendelse>
-  | 'SØKNAD_GODKJENT'
-  | 'SØKNAD_IKKE_GODKJENT'
-  | 'SØKNAD_FERDIG_BEHANDLET';
-// SØKNAD_TRUKKET - avklares i samarbeid med AAP
-// PURRET_PÅ_LEGERERKLÆRING - skriveleif
+export type StatusTagStatus = HendelseStatus<BehandlingHendelse>;
 
 interface StatusVisning {
   tag?: string;
@@ -61,14 +55,14 @@ export const statusConfig: Record<
     MOTTATT_INFORMASJON_FRA_UTENLANDSKE_MYNDIGHETER: null,
   },
   FERDIG_BEHANDLET: {
-    SØKNAD_GODKJENT: {
+    INNVILGELSE: {
       beskrivelse: 'ferdigBehandlet.status.beskrivelse.søknadGodkjent',
     },
-    SØKNAD_IKKE_GODKJENT: {
+    AVSLAG: {
       beskrivelse: 'ferdigBehandlet.status.beskrivelse.søknadIkkeGodkjent',
     },
-    SØKNAD_FERDIG_BEHANDLET: {
-      tag: 'ferdigBehandlet.status.tag.søknadFerdigBehandlet',
+    SØKNAD_TRUKKET: {
+      beskrivelse: 'ferdigBehandlet.status.beskrivelse.søknadTrukket',
     },
   },
 };

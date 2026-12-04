@@ -1,4 +1,4 @@
-import { BodyLong } from '@navikt/ds-react';
+import { BodyLong, BodyShort } from '@navikt/ds-react';
 import type { BehandlingHendelseFerdigBehandlet } from 'lib/types/apiinternTypes';
 import { useTranslations } from 'next-intl';
 import { StatusTagOgBeskrivelse } from '../../StatusTagOgBeskrivelse/StatusTagOgBeskrivelse';
@@ -11,15 +11,16 @@ export interface FerdigBehandletProps {
 }
 
 //TODO: Avklare hvor dato skal hentes fra og legge til i beskrivelse
-//TODO: Logikk for switch mellom søknadGodkjent og søknadIkkeGodkjent, avventer API
-export function FerdigBehandlet(props: FerdigBehandletProps) {
+export function FerdigBehandlet({ steg, hendelse }: FerdigBehandletProps) {
   const t = useTranslations('statusisak.ferdigBehandlet');
+  const title =
+    hendelse.status === 'SØKNAD_TRUKKET'
+      ? t('tittel.trukket')
+      : t(hendelse.progresjon === 'FULLFØRT' ? 'tittel.fullført' : 'tittel.aktivOgIkkePåbegynt');
   return (
-    <TidslinjeSteg
-      {...props}
-      title={t(props.hendelse.progresjon === 'FULLFØRT' ? 'tittel.fullført' : 'tittel.aktivOgIkkePåbegynt')}
-    >
-      <StatusTagOgBeskrivelse navn={props.hendelse.navn} />
+    <TidslinjeSteg {...{ steg, hendelse }} title={title}>
+      <StatusTagOgBeskrivelse navn={hendelse.navn} status={hendelse.status} />
+      {hendelse.progresjon === 'FULLFØRT' && <BodyShort>{t('status.tag.søknadFerdigBehandlet')}</BodyShort>}
       <BodyLong>{t('beskrivelse')}</BodyLong>
     </TidslinjeSteg>
   );
