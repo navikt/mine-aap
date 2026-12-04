@@ -14,7 +14,7 @@ export function SoknadMottatt(props: SoknadMottattProps) {
 
   return (
     <TidslinjeSteg {...props} title={t('tittel.fullført')}>
-      <StatusTagOgBeskrivelse navn={props.hendelse.navn} />
+      <StatusTagOgBeskrivelse navn={props.hendelse.navn} status={null} />
       <BodyLong>{t('beskrivelse')}</BodyLong>
     </TidslinjeSteg>
   );

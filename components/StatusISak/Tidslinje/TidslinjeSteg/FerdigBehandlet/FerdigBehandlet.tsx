@@ -20,7 +20,7 @@ export function FerdigBehandlet({ steg, hendelse }: FerdigBehandletProps) {
       : t(hendelse.progresjon === 'FULLFØRT' ? 'tittel.fullført' : 'tittel.aktivOgIkkePåbegynt');
   return (
     <TidslinjeSteg {...{ steg, hendelse }} title={title}>
-      <StatusTagOgBeskrivelse navn={hendelse.navn} />
+      <StatusTagOgBeskrivelse navn={hendelse.navn} status={hendelse.status} />
       {hendelse.progresjon === 'FULLFØRT' && <BodyShort>{t('status.tag.søknadFerdigBehandlet')}</BodyShort>}
       <BodyLong>{t('beskrivelse')}</BodyLong>
     </TidslinjeSteg>
