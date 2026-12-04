@@ -1,10 +1,10 @@
 import { Heading } from '@navikt/ds-react';
 import { VedleggsLenke } from 'components/StatusISak/Dokumentvisning/vedlegg/VedleggsLenke';
-import type { DokumentProps } from '../JournalpostInterfaces';
+import type { JournalpostVedlegg } from 'lib/types/types';
 import styles from './Vedlegg.module.css';
 
 interface Props {
-  vedleggsListe: DokumentProps[] | undefined;
+  vedleggsListe: JournalpostVedlegg[] | undefined;
   journalpostId: string | undefined;
 }
 
@@ -21,7 +21,7 @@ const Vedlegg = ({ vedleggsListe }: Props) => {
           Vedlegg
         </Heading>
       </div>
-      {vedleggsListe?.map((vedlegg: DokumentProps) => (
+      {vedleggsListe?.map((vedlegg: JournalpostVedlegg) => (
         <VedleggsLenke
           url={`${baseUrl}/${vedlegg.dokumentInfoId}`}
           tittel={vedlegg.tittel}

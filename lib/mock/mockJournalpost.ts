@@ -1,6 +1,7 @@
-import type { JournalpostProps } from 'components/StatusISak/Dokumentvisning/JournalpostInterfaces';
+import type { Journalpost } from 'lib/types/types';
 
-const mockJournalpost: JournalpostProps = {
+const mockJournalpost: Journalpost = {
+  sorteringsdato: '2015-05-28T14:07:17Z',
   journalpostId: '598134457',
   temakode: 'OMS',
   temanavn: 'Arbeidsavklaringspenger',
@@ -16,6 +17,7 @@ const mockJournalpost: JournalpostProps = {
     filstorrelse: 12345678,
     brukerHarTilgang: false,
     tilgangssperre: 'SkannetDokument',
+    sladdetVisning: false,
   },
   vedlegg: [
     {
@@ -25,6 +27,7 @@ const mockJournalpost: JournalpostProps = {
       filstorrelse: 12345678,
       filtype: 'PDF',
       tilgangssperre: null,
+      sladdetVisning: false,
     },
     {
       dokumentInfoId: '624878937',
@@ -33,6 +36,7 @@ const mockJournalpost: JournalpostProps = {
       filstorrelse: 1845678,
       filtype: 'PDF',
       tilgangssperre: null,
+      sladdetVisning: false,
     },
     {
       dokumentInfoId: '624879907',
@@ -41,6 +45,7 @@ const mockJournalpost: JournalpostProps = {
       filstorrelse: 12345678,
       filtype: 'PDF',
       tilgangssperre: null,
+      sladdetVisning: false,
     },
     {
       dokumentInfoId: '644878907',
@@ -49,6 +54,7 @@ const mockJournalpost: JournalpostProps = {
       filstorrelse: 12345678,
       filtype: 'PDF',
       tilgangssperre: null,
+      sladdetVisning: false,
     },
     {
       dokumentInfoId: '674878907',
@@ -57,6 +63,7 @@ const mockJournalpost: JournalpostProps = {
       filstorrelse: 12345678,
       filtype: 'PDF',
       tilgangssperre: null,
+      sladdetVisning: false,
     },
   ],
 };
