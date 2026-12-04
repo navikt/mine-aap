@@ -26,6 +26,7 @@ const sakerMedBehandlingerMock: SakerMedBehandlingerResponse = [
           { sistEndret: null, progresjon: 'IKKE_PÅBEGYNT', status: null, navn: 'NAY' },
           { sistEndret: null, progresjon: 'IKKE_PÅBEGYNT', navn: 'FERDIG_BEHANDLET' },
         ],
+        opprettet: '2022-08-30T08:53:47.000Z',
       },
     ],
   },
