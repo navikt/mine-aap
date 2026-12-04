@@ -1,10 +1,9 @@
 import 'server-only';
 
-import type { JournalpostProps } from 'components/StatusISak/Dokumentvisning/JournalpostInterfaces';
 import { mockDokumenter } from 'lib/mock/mockDokumenter';
 import mockJournalpost from 'lib/mock/mockJournalpost';
 import { fetchPdf, fetchProxy } from 'lib/services/fetchProxy';
-import type { HentDokumenterResponse } from 'lib/types/types';
+import type { HentDokumenterResponse, HentDokumenterV2Response, Journalpost } from 'lib/types/types';
 import type { FetchResponse } from 'lib/utils/api-fetch';
 import { isMock } from 'lib/utils/environments';
 
@@ -27,9 +26,11 @@ export async function hentDokument(journalPostId: string, dokumentInfoId: string
   return await fetchPdf(url, oppslagAudience);
 }
 
-export async function hentJournalpost(): Promise<FetchResponse<JournalpostProps>> {
-  return {
-    type: 'SUCCESS',
-    data: mockJournalpost,
-  };
+export async function hentJournalposter(): Promise<FetchResponse<HentDokumenterV2Response>> {
+  if (isMock()) {
+    return { type: 'SUCCESS', status: 200, data: [mockJournalpost] };
+    // return { type: 'ERROR', status: 500, apiException: { message: 'error' } };
+  }
+  const url = `${oppslagApiBaseUrl}/v2/dokumenter`;
+  return await fetchProxy<HentDokumenterV2Response>(url, oppslagAudience, 'GET');
 }

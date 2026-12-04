@@ -3,7 +3,7 @@ import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import SingleJournalpost from 'components/StatusISak/Dokumentvisning/SingleJournalpost';
 import { TilbakeLink } from 'components/StatusISak/TilbakeLink/TilbakeLink';
 import { redirect } from 'i18n/routing';
-import { hentJournalpost } from 'lib/services/oppslagService';
+import { hentJournalposter } from 'lib/services/oppslagService';
 import { isError } from 'lib/utils/api-fetch';
 import { isProduction } from 'lib/utils/environments';
 
@@ -19,10 +19,9 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       locale,
     });
   }
-  //TODO: json format og navngiving av "journalpost", gitt at vi ønsker lik funksjonalitet som i dokumentarkivet
-  const journalpost = await hentJournalpost();
+  const journalposter = await hentJournalposter();
 
-  if (isError(journalpost)) {
+  if (isError(journalposter)) {
     return <Alert variant={'error'}>{'Noe gikk galt ved henting av dokumenter'}</Alert>;
   }
 
@@ -34,7 +33,9 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
           { label: 'Oversikt', href: '/aap/mine-aap/nb/oversikt/' },
         ]}
       />
-      <SingleJournalpost journalpost={journalpost.data} />
+      {journalposter.data.map((journalpost) => (
+        <SingleJournalpost key={journalpost.journalpostId} journalpost={journalpost} />
+      ))}
       <TilbakeLink />
     </VStack>
   );
