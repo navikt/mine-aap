@@ -325,7 +325,7 @@
         "beskrivelse": {
           "søknadGodkjent": "Søknaden din om AAP er godkjend.",
           "søknadIkkeGodkjent": "Søknaden din om AAP er ikkje godkjend.",
-          "søknadTrukket": "Søkar har trukket sin søknad",
+          "søknadTrukket": "Du har trukket din søknad",
           "seDetaljerLenketekst": "Les heile svaret og sjå detaljane her."
         },
         "tag": {

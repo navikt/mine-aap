@@ -11,7 +11,6 @@ export interface FerdigBehandletProps {
 }
 
 //TODO: Avklare hvor dato skal hentes fra og legge til i beskrivelse
-//TODO: Logikk for switch mellom søknadGodkjent og søknadIkkeGodkjent, avventer API
 export function FerdigBehandlet({ steg, hendelse }: FerdigBehandletProps) {
   const t = useTranslations('statusisak.ferdigBehandlet');
   const title =
