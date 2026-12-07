@@ -1,11 +1,14 @@
 .background {
   margin: 0;
-  font-family: "Nav", sans-serif;
-  background: var(--bg-page, #f8f6f6);
+  background: #f8f6f6;
+}
+.layout {
+  padding: var(--ax-space-32);
 }
 
 @media (min-width: 1024px) {
   .layout {
+    padding: 0;
     max-width: 30vw;
     margin: auto;
   }

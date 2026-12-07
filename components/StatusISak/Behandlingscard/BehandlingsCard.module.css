@@ -28,14 +28,6 @@
   align-items: center;
   width: 100%;
   color: var(--ax-text-brand-beige);
-  font-feature-settings:
-    "liga" off,
-    "clig" off;
-  font-family: "Source Sans 3", sans-serif;
-  font-size: 20px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 24px; /* 120% */
 }
 
 .process {
@@ -44,23 +36,11 @@
 
 .event {
   color: rgba(60, 31, 21, 0.75);
-  font-feature-settings:
-    "liga" off,
-    "clig" off;
-  font-family: "Source Sans 3", sans-serif;
-  font-size: 15px;
-  font-style: normal;
-  font-weight: 380;
-  line-height: 24px; /* 160% */
 }
 
 .link {
   display: flex;
-  color: var(--linkprimary, #a60017);
-  font-feature-settings:
-    "liga" off,
-    "clig" off;
-  font-family: "Source Sans 3", sans-serif;
+  color: #a60017;
   font-size: 18px;
   font-style: normal;
   font-weight: 600;
