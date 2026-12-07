@@ -3,19 +3,18 @@
 }
 
 .heading {
-  color: var(--ax-text-neutral);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 24px;
-  margin-bottom: var(--ax-space-16);
-  text-transform: uppercase;
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .panel {
   padding: var(--ax-space-48) var(--ax-space-24) var(--ax-space-40);
-  border: 1px solid var(--ax-border-neutral-subtleA);
   border-radius: var(--ax-radius-12);
-  background-color: var(--ax-bg-raised);
+  background-color: #e3eff6;
   text-align: center;
 }
 
@@ -39,6 +38,14 @@
 .illustration svg {
   inline-size: 100%;
   block-size: 100%;
+}
+
+.illustration circle {
+  fill: #fff;
+}
+
+.illustration svg > g:first-of-type {
+  stroke: #fff;
 }
 
 .card .title {
@@ -86,7 +93,8 @@
 
 @media (forced-colors: active) {
   .panel {
-    border-color: CanvasText;
+    border: 1px solid CanvasText;
+    background-color: Canvas;
   }
 
   .panel .readMore {

@@ -7,8 +7,11 @@
   margin-block-end: var(--ax-space-20);
 }
 
-.tag {
+.container .tag {
   max-inline-size: 100%;
+  background-color: #477f9d;
+  border-color: #477f9d;
+  color: #fff;
   white-space: normal;
   overflow-wrap: anywhere;
 }
@@ -16,7 +19,7 @@
 .beskrivelse {
   margin: 0;
   padding-inline-start: var(--ax-space-12);
-  border-inline-start: 1px solid var(--ax-border-neutral-subtle);
+  border-inline-start: 1px solid #477f9d;
   color: var(--timeline-muted, var(--ax-text-neutral-subtle));
   font-size: 1.125rem;
   line-height: 1.5;
@@ -24,6 +27,12 @@
 }
 
 @media (forced-colors: active) {
+  .container .tag {
+    background-color: Canvas;
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+
   .beskrivelse {
     border-color: CanvasText;
     color: CanvasText;

@@ -1,4 +1,3 @@
-import { ArrowRightIcon } from '@navikt/aksel-icons';
 import { Heading, Tag } from '@navikt/ds-react';
 import {
   LinkCard,
@@ -13,23 +12,19 @@ import styles from './BehandlingsLinkCard.module.css';
 export interface BehandlingsLinkCardProps {
   href: string;
   title: string;
-  mottatt: string;
   ferdigBehandlet: string;
   status: string;
   heading?: string;
-  mottattLabel?: string;
   ferdigBehandletLabel?: string;
 }
 
 export function BehandlingsLinkCard({
   href,
   title,
-  mottatt,
   ferdigBehandlet,
   status,
   heading = 'Under behandling',
-  mottattLabel = 'Mottatt',
-  ferdigBehandletLabel = 'Ferdig behandlet',
+  ferdigBehandletLabel = 'Du får svar innen',
 }: BehandlingsLinkCardProps) {
   const headingId = useId();
 
@@ -43,13 +38,7 @@ export function BehandlingsLinkCard({
           <LinkCardAnchor href={href}>{title}</LinkCardAnchor>
         </LinkCardTitle>
         <LinkCardDescription className={styles.description}>
-          <span>
-            {mottattLabel} {mottatt}
-          </span>
-          <ArrowRightIcon aria-hidden className={styles.dateArrow} />
-          <span>
-            {ferdigBehandletLabel} {ferdigBehandlet}
-          </span>
+          {ferdigBehandletLabel} {ferdigBehandlet}
         </LinkCardDescription>
         <LinkCardFooter className={styles.footer}>
           <Tag className={styles.status} variant="info" size="medium">

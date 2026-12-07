@@ -26,7 +26,7 @@ const SingleJournalpost = ({ journalpost }: Props) => {
     if (journalpost.dokument.tilgangssperre === 'SkannetDokument')
       return (
         <div className={styles.tilgangssperre}>
-          <span className={styles.tilgangssperre}>{t('tilgangssperreSkannet')}</span>
+          <span>{t('tilgangssperreSkannet')}</span>
         </div>
       );
     if (journalpost.dokument.tilgangssperre === 'Tredjepart')
@@ -50,12 +50,12 @@ const SingleJournalpost = ({ journalpost }: Props) => {
   const isInngaaendeJournalpost = journalpost.journalposttype.toLowerCase() === 'inn';
 
   return (
-    <>
-      <Heading level="1" size="large" lang="nb">
+    <article className={styles.document}>
+      <Heading level="1" size="xlarge" lang="nb" className={styles.heading}>
         {journalpost?.tittel}
       </Heading>
       <HovedDokument journalpost={journalpost} hovedDokumentUrl={hovedDokumentUrl} />
-      <div className={styles.temalenke}>{tilgangsSperreInfo()}</div>
+      {!journalpost.dokument.brukerHarTilgang && tilgangsSperreInfo()}
       <div className={styles.details}>
         <div className={styles.detailTitle}>
           <Heading level="2" size="xsmall">
@@ -80,7 +80,7 @@ const SingleJournalpost = ({ journalpost }: Props) => {
       <div className={styles.vedlegg}>
         <Vedlegg vedleggsListe={veddleggsListe} journalpostId={journalpost?.journalpostId} />
       </div>
-    </>
+    </article>
   );
 };
 

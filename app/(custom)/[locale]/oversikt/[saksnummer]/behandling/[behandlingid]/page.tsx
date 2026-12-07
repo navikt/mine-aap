@@ -1,6 +1,6 @@
 import { Alert, Heading, HStack, VStack } from '@navikt/ds-react';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
-import DatoOgReferansenummer from 'components/StatusISak/DatoOgReferansenummer/DatoOgReferansenummer';
+import ForventetSaksbehandlingstid from 'components/StatusISak/ForventetSaksbehandlingstid/ForventetSaksbehandlingstid';
 import { KlageInformasjonstekst } from 'components/StatusISak/KlageInformasjonstekst/KlageInformasjonstekst';
 import { Tidslinje } from 'components/StatusISak/Tidslinje/Tidslinje';
 import { redirect } from 'i18n/routing';
@@ -31,8 +31,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
     return <Alert variant={'warning'}>{'Ingen behandling funnet'}</Alert>;
   }
 
-  //TODO: Faste regler for undefined og null. Ville nok gjort dato opprettet til eget felt i API-responsen.
-  const datoOpprettet = behandling.data.hendelser.find((hendelse) => hendelse.navn === 'SØKNAD_MOTTATT')?.sistEndret;
+  const ferdigBehandletDato = '2026-04-15T22:00:00Z';
 
   return (
     <HStack justify={'center'}>
@@ -40,17 +39,13 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         <Breadcrumbs
           breadcrumbItems={[
             { label: 'Min side', href: '/minside' },
-            { label: 'Oversikt', href: `/aap/mine-aap/${locale}/oversikt` },
-            {
-              label: 'Behandling',
-              href: `/aap/mine-aap/${locale}/oversikt/${saksnummer}/behandling/${behandlingid}`,
-            },
+            { label: 'AAP', href: `/aap/mine-aap/${locale}/oversikt` },
           ]}
         />
         <Heading level={'1'} size={'xlarge'} spacing>
           {mapBehandlingstypeTilHeading(behandling.data.behandlingType)}
         </Heading>
-        <DatoOgReferansenummer dato={datoOpprettet} referansenummer={behandling.data.behandlingReferanse} />
+        <ForventetSaksbehandlingstid ferdigBehandletDato={ferdigBehandletDato} />
         <Tidslinje behandling={behandling.data} />
         <KlageInformasjonstekst />
       </VStack>

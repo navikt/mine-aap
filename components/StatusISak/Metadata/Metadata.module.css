@@ -1,10 +1,11 @@
 .metadata {
   margin: 0;
-  padding: 0;
+  padding: var(--ax-space-4) var(--ax-space-16);
   inline-size: 100%;
-  background: transparent;
-  color: var(--ax-text-neutral-subtle);
-  border-block-start: 1px solid var(--ax-border-neutral-subtle);
+  box-sizing: border-box;
+  background-color: #236b8e;
+  color: #fff;
+  border-radius: var(--ax-radius-16);
 }
 
 .row {
@@ -12,14 +13,15 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   align-items: center;
   gap: var(--ax-space-16);
-  min-block-size: 4rem;
-  padding-block: var(--ax-space-16);
-  border-block-end: 1px solid var(--ax-border-neutral-subtle);
-  box-sizing: border-box;
+  padding-block: var(--ax-space-12);
+}
+
+.row + .row {
+  border-block-start: 1px solid rgb(255 255 255 / 20%);
 }
 
 .label {
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: var(--ax-font-weight-regular);
   line-height: 1.5;
   text-transform: uppercase;
@@ -29,15 +31,34 @@
 .value {
   min-inline-size: 0;
   margin: 0;
-  font-size: 1.125rem;
+  font-size: 1rem;
+  font-weight: var(--ax-font-weight-bold);
   line-height: 1.5;
   text-align: end;
   overflow-wrap: anywhere;
 }
 
-.status {
+.value .status {
   max-inline-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
   white-space: normal;
   overflow-wrap: anywhere;
-  text-align: start;
+  text-align: end;
+}
+
+@media (forced-colors: active) {
+  .metadata {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .row + .row {
+    border-color: CanvasText;
+  }
 }
