@@ -1,11 +1,11 @@
 import { EyeSlashIcon, FilePdfIcon } from '@navikt/aksel-icons';
 import { BodyShort, Detail } from '@navikt/ds-react';
-import type { JournalpostProps } from 'components/StatusISak/Dokumentvisning/JournalpostInterfaces';
 import { readableFileSize } from 'components/StatusISak/Dokumentvisning/readableFilesize';
+import type { Journalpost } from 'lib/types/types';
 import styles from './SingleJournalpost.module.css';
 
 interface Props {
-  journalpost: JournalpostProps;
+  journalpost: Journalpost;
   hovedDokumentUrl: string;
 }
 export const HovedDokument = ({ journalpost, hovedDokumentUrl }: Props) => {

@@ -1,15 +1,15 @@
 import { BodyShort, Heading } from '@navikt/ds-react';
 import { HovedDokument } from 'components/StatusISak/Dokumentvisning/HovedDokument';
 import { format } from 'date-fns';
+import type { Journalpost } from 'lib/types/types';
 import { useTranslations } from 'next-intl';
 import DokumentNotFound from './finner-ikke-dokument/DokumentNotFound';
-import type { JournalpostProps } from './JournalpostInterfaces';
 import styles from './SingleJournalpost.module.css';
 import { setAvsenderMottaker } from './setAvsenderMottaker';
 import Vedlegg from './vedlegg/Vedlegg';
 
 interface Props {
-  journalpost: JournalpostProps;
+  journalpost: Journalpost;
 }
 
 //TODO: Avklare om vi vil ha identisk funksjonalitet som dokumentarkiv sin enkeltvisning, samt fikse json struktur og endepunkter deretter

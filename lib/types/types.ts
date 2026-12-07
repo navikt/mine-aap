@@ -3,6 +3,13 @@ import type { components as oppslagComponents, paths as oppslagPaths } from './o
 
 export type HentDokumenterResponse =
   oppslagPaths['/dokumenter']['get']['responses']['200']['content']['application/json'];
+
+export type HentDokumenterV2Response =
+  oppslagPaths['/v2/dokumenter']['get']['responses']['200']['content']['application/json'];
+
+export type Journalpost = oppslagComponents['schemas']['Journalpost'];
+export type JournalpostVedlegg = oppslagComponents['schemas']['DokumentHeader'];
+
 export type Dokument = oppslagComponents['schemas']['Dokument'];
 
 export type VedleggType = 'ARBEIDSGIVER' | 'STUDIER' | 'ANDREBARN' | 'OMSORG' | 'UTLAND' | 'ANNET';
