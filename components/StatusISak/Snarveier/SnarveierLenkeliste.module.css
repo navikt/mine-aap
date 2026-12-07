@@ -1,55 +1,81 @@
 .container {
-  margin-bottom: 2rem;
+  min-inline-size: 0;
+  margin-bottom: var(--ax-space-32);
 }
 
 .heading {
-  color: var(--ax-text-brand-beige);
-  font-feature-settings:
-    "liga" off,
-    "clig" off;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
+  color: var(--ax-text-neutral);
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 24px;
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--ax-space-16);
+  text-transform: uppercase;
 }
 
 .list {
   list-style: none;
   padding: 0;
   margin: 0;
+  border: 1px solid #dceaf2;
+  border-radius: var(--ax-radius-12);
+  background-color: var(--ax-bg-raised);
 }
 
 .card {
-  background-color: transparent;
+  padding: var(--ax-space-12);
   border: none;
   border-radius: 0;
+  background-color: transparent;
 }
 
-.list li {
-  border-top: 1px solid var(--ax-border-neutral-subtleA);
+.list li + li {
+  border-top: 1px solid #dceaf2;
 }
 
-.list li:last-of-type {
-  border-bottom: 1px solid var(--ax-border-neutral-subtleA);
+.list li:first-child .card {
+  border-start-start-radius: var(--ax-radius-12);
+  border-start-end-radius: var(--ax-radius-12);
 }
 
-.title {
-  color: var(--link-secondary, #002459);
-  font-feature-settings:
-    "liga" off,
-    "clig" off;
-  font-family: "Source Sans 3", sans-serif;
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 500;
-  line-height: 28px; /* 155.556% */
-  letter-spacing: -0.018px;
-  text-decoration-line: underline;
-  text-decoration-style: solid;
-  text-decoration-skip-ink: auto;
-  text-decoration-color: var(--link-underline, rgba(0, 22, 48, 0.19));
-  text-decoration-thickness: 6%; /* 1.08px */
-  text-underline-offset: 16%; /* 2.88px */
-  text-underline-position: from-font;
+.list li:last-child .card {
+  border-end-start-radius: var(--ax-radius-12);
+  border-end-end-radius: var(--ax-radius-12);
+}
+
+.card .icon {
+  inline-size: var(--ax-space-40);
+  block-size: var(--ax-space-40);
+  margin-inline-end: var(--ax-space-12);
+  border-radius: var(--ax-radius-12);
+  background-color: var(--ax-bg-neutral-soft);
+  color: var(--ax-text-neutral);
+  font-size: 1.25rem;
+}
+
+.card .title {
+  color: #002b40;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: #4b8199;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.card:hover .title {
+  text-decoration-thickness: 2px;
+}
+
+@media (forced-colors: active) {
+  .list,
+  .list li + li {
+    border-color: CanvasText;
+  }
+
+  .card .title {
+    color: LinkText;
+    text-decoration-color: LinkText;
+  }
 }

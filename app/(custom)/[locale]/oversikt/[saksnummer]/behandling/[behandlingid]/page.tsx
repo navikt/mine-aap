@@ -1,8 +1,7 @@
 import { Alert, Heading, HStack, VStack } from '@navikt/ds-react';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import DatoOgReferansenummer from 'components/StatusISak/DatoOgReferansenummer/DatoOgReferansenummer';
-import { Hjelpetekst } from 'components/StatusISak/Hjelpetekst/Hjelpetekst';
-import { SøknadshjelpLinkcard } from 'components/StatusISak/SøknadshjelpLinkcard/SøknadshjelpCard';
+import { KlageInformasjonstekst } from 'components/StatusISak/KlageInformasjonstekst/KlageInformasjonstekst';
 import { Tidslinje } from 'components/StatusISak/Tidslinje/Tidslinje';
 import { redirect } from 'i18n/routing';
 import { hentBehandling } from 'lib/services/apiInternServiceNew';
@@ -51,10 +50,9 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         <Heading level={'1'} size={'xlarge'} spacing>
           {mapBehandlingstypeTilHeading(behandling.data.behandlingType)}
         </Heading>
-        <Tidslinje behandling={behandling.data} />
-        <Hjelpetekst />
-        <SøknadshjelpLinkcard />
         <DatoOgReferansenummer dato={datoOpprettet} referansenummer={behandling.data.behandlingReferanse} />
+        <Tidslinje behandling={behandling.data} />
+        <KlageInformasjonstekst />
       </VStack>
     </HStack>
   );

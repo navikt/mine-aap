@@ -1,0 +1,77 @@
+.container {
+  min-inline-size: 0;
+}
+
+.heading {
+  color: var(--ax-text-neutral);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 24px;
+  margin-bottom: var(--ax-space-16);
+  text-transform: uppercase;
+}
+
+.card {
+  padding: var(--ax-space-24);
+  border: 1px solid #dceaf2;
+  border-radius: var(--ax-radius-16);
+  background-color: var(--ax-bg-raised);
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--ax-space-4);
+  background-color: #1c6b89;
+}
+
+.card .title {
+  max-inline-size: 22ch;
+  color: #002b40;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card .description {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ax-space-4) var(--ax-space-8);
+  margin-block-start: var(--ax-space-12);
+  color: var(--ax-text-neutral-subtle);
+  overflow-wrap: anywhere;
+}
+
+.dateArrow {
+  flex-shrink: 0;
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.card .footer {
+  margin-block-start: var(--ax-space-24);
+}
+
+.status {
+  max-inline-size: 100%;
+  border-color: #176787;
+  background-color: #176787;
+  color: #fff;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .card::before {
+    background-color: CanvasText;
+  }
+
+  .card .title,
+  .status {
+    color: CanvasText;
+  }
+}

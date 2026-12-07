@@ -1,0 +1,95 @@
+.container {
+  min-inline-size: 0;
+}
+
+.heading {
+  color: var(--ax-text-neutral);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 24px;
+  margin-bottom: var(--ax-space-16);
+  text-transform: uppercase;
+}
+
+.panel {
+  padding: var(--ax-space-48) var(--ax-space-24) var(--ax-space-40);
+  border: 1px solid var(--ax-border-neutral-subtleA);
+  border-radius: var(--ax-radius-12);
+  background-color: var(--ax-bg-raised);
+  text-align: center;
+}
+
+.panel .card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.card .illustration {
+  align-self: center;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  margin: 0 0 var(--ax-space-20);
+}
+
+.illustration svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.card .title {
+  color: var(--ax-text-neutral);
+  font-size: 1.25rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card .description {
+  max-inline-size: 34ch;
+  margin-block-start: var(--ax-space-8);
+  color: var(--ax-text-neutral-subtle);
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.card .footer {
+  align-self: center;
+  justify-content: center;
+  margin-block-start: var(--ax-space-20);
+}
+
+.card .button[data-color="accent"] {
+  padding-inline: var(--ax-space-24);
+  color: var(--ax-text-contrast);
+  text-decoration: none;
+}
+
+.panel .readMore {
+  display: inline-block;
+  margin-block-start: var(--ax-space-20);
+  color: #0067c5;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.panel .readMore:hover,
+.panel .readMore:active {
+  color: var(--ax-text-accent-subtle);
+}
+
+@media (forced-colors: active) {
+  .panel {
+    border-color: CanvasText;
+  }
+
+  .panel .readMore {
+    color: LinkText;
+  }
+}

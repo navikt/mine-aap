@@ -1,7 +1,6 @@
 import { Alert, VStack } from '@navikt/ds-react';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import SingleJournalpost from 'components/StatusISak/Dokumentvisning/SingleJournalpost';
-import { TilbakeLink } from 'components/StatusISak/TilbakeLink/TilbakeLink';
 import { redirect } from 'i18n/routing';
 import { hentJournalpost } from 'lib/services/oppslagService';
 import { isError } from 'lib/utils/api-fetch';
@@ -35,7 +34,6 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         ]}
       />
       <SingleJournalpost journalpost={journalpost.data} />
-      <TilbakeLink />
     </VStack>
   );
 };

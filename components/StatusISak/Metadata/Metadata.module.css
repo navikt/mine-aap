@@ -1,0 +1,43 @@
+.metadata {
+  margin: 0;
+  padding: 0;
+  inline-size: 100%;
+  background: transparent;
+  color: var(--ax-text-neutral-subtle);
+  border-block-start: 1px solid var(--ax-border-neutral-subtle);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--ax-space-16);
+  min-block-size: 4rem;
+  padding-block: var(--ax-space-16);
+  border-block-end: 1px solid var(--ax-border-neutral-subtle);
+  box-sizing: border-box;
+}
+
+.label {
+  font-size: 1rem;
+  font-weight: var(--ax-font-weight-regular);
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.value {
+  min-inline-size: 0;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
