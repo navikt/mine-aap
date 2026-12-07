@@ -54,6 +54,8 @@ spec:
     - name: {{this.name }}
       value: {{this.value}}
   {{/each}}
+  envFrom:
+    - secret: kelvin-unleash-api-token
   tokenx:
     enabled: true
   accessPolicy:

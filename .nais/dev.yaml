@@ -6,3 +6,4 @@ env:
     value: "https://aap-mine-aap.ansatt.dev.nav.no"
 externals:
   - "dekoratoren.dev.nav.no"
+  - "aap-unleash-api.nav.cloud.nais.io"
