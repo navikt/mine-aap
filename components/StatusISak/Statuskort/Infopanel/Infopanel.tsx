@@ -1,5 +1,6 @@
 'use client';
 
+import { BodyShort, VStack } from '@navikt/ds-react';
 import { Detail } from 'node_modules/@navikt/ds-react/esm/typography/Detail';
 import styles from './Infopanel.module.css';
 
@@ -19,7 +20,7 @@ export const Infopanel = ({ saksNummer, betalerTil, nesteUtbetaling, utbetalings
           <Detail uppercase>Saksnummer</Detail>
         </dt>
         <dd>
-          <Detail className={styles.detail}>{saksNummer}</Detail>
+          <BodyShort weight={'semibold'}>{saksNummer}</BodyShort>
         </dd>
       </div>
       <div className={styles.listItem}>
@@ -27,7 +28,7 @@ export const Infopanel = ({ saksNummer, betalerTil, nesteUtbetaling, utbetalings
           <Detail uppercase>Betaler til</Detail>
         </dt>
         <dd>
-          <Detail className={styles.detail}>{betalerTil}</Detail>
+          <BodyShort weight={'semibold'}>{betalerTil}</BodyShort>
         </dd>
       </div>
       <div className={styles.listItem}>
@@ -35,7 +36,7 @@ export const Infopanel = ({ saksNummer, betalerTil, nesteUtbetaling, utbetalings
           <Detail uppercase>Neste utbetaling</Detail>
         </dt>
         <dd>
-          <Detail className={styles.detail}>{nesteUtbetaling}</Detail>
+          <BodyShort weight={'semibold'}>{nesteUtbetaling}</BodyShort>
         </dd>
       </div>
       <div className={styles.listItem}>
@@ -43,7 +44,7 @@ export const Infopanel = ({ saksNummer, betalerTil, nesteUtbetaling, utbetalings
           <Detail uppercase>Utbetalingsdato</Detail>
         </dt>
         <dd>
-          <Detail className={styles.detail}>{utbetalingsdato}</Detail>
+          <BodyShort weight={'semibold'}>{utbetalingsdato}</BodyShort>
         </dd>
       </div>
     </dl>

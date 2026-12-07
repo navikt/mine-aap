@@ -19,17 +19,3 @@
   width: 40%;
   margin: 0.75rem 0;
 }
-
-.detail {
-  margin-top: 0.25rem;
-  color: var(--ax-text-neutral);
-  font-feature-settings:
-    "liga" off,
-    "clig" off;
-  font-family: "Source Sans 3", sans-serif;
-  font-size: 18px;
-  font-style: normal;
-  font-weight: 600;
-  line-height: 130%; /* 23.4px */
-  letter-spacing: -0.018px;
-}
