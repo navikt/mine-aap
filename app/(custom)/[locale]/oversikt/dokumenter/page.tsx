@@ -36,7 +36,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       <Heading level={'1'} size={'xlarge'}>
         {'Dokumenter'}
       </Heading>
-      <BodyLong>{'Her ser du alle dokumenter i AAP-saken din som er registrert på Charlie Jensen'}</BodyLong>
+      <BodyLong>{'Her ser du alle dokumenter i AAP-saken din.'}</BodyLong>
       <DokumentList alleJournalposter={alleJournalposter.data} locale={locale} />
     </VStack>
   );
