@@ -1,19 +1,12 @@
 'use client';
 
-import {
-  onBreadcrumbClick,
-  onLanguageSelect,
-  setAvailableLanguages,
-  setBreadcrumbs,
-} from '@navikt/nav-dekoratoren-moduler';
+import { onLanguageSelect, setAvailableLanguages } from '@navikt/nav-dekoratoren-moduler';
 import { usePathname, useRouter } from 'i18n/routing';
-import { useTranslations } from 'next-intl';
 import { useEffect } from 'react';
 
-const BASE_PATH = '/aap/mine-aap/';
-
+//TODO: avklare om dette er eneste alternative måten å fjerne innebygget språkvelger fra nav-dekoratoren
+//TODO: Et alternativ er å gå over til ny brødsmulesti i gammel versjon av siden, slik at de kan bruke samme instans av dekoratør
 export const NavDecorator = ({ children }: { children: React.ReactNode }) => {
-  const t = useTranslations('breadcrumbs');
   const router = useRouter();
   const pathname = usePathname();
 
@@ -32,29 +25,6 @@ export const NavDecorator = ({ children }: { children: React.ReactNode }) => {
 
   onLanguageSelect((language) => {
     router.push(pathname, { locale: language.locale });
-  });
-
-  useEffect(() => {
-    const breadcrumbs = [{ title: t('mineAAP'), url: BASE_PATH, handleInApp: true }];
-    if (pathname.endsWith('ettersendelse/')) {
-      breadcrumbs.push({
-        title: t('ettersending'),
-        url: pathname,
-        handleInApp: true,
-      });
-    }
-    if (pathname.endsWith('soknader/')) {
-      breadcrumbs.push({
-        title: t('mineAAPSoknader'),
-        url: pathname,
-        handleInApp: true,
-      });
-    }
-    setBreadcrumbs(breadcrumbs);
-  }, [t, pathname]);
-
-  onBreadcrumbClick((breadcrumb) => {
-    router.push(breadcrumb.url.replace(BASE_PATH, '/'));
   });
 
   return <>{children}</>;

@@ -1,3 +1,6 @@
+.breadcrumb {
+  padding-left: var(--ax-space-16);
+}
 .breadcrumbList {
   display: flex;
   flex-wrap: wrap;

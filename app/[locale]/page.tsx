@@ -7,8 +7,10 @@ import { Meldekortlenke } from 'components/Meldekortlenke/Meldekortlenke';
 import { NyttigÅViteServer } from 'components/NyttigÅVite/NyttigÅViteServer';
 import { PageComponentFlexContainer } from 'components/PageComponentFlexContainer/PageComponentFlexContainer';
 import { SoknadMedDatafetching } from 'components/Soknad/SoknadMedDatafetching';
+import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { hentSøknader } from 'lib/services/innsendingService';
 import { isError, isSuccess } from 'lib/utils/api-fetch';
+import { getRequiredEnv } from 'lib/utils/environments';
 import { getTranslations } from 'next-intl/server';
 
 const Page = async () => {
@@ -19,6 +21,12 @@ const Page = async () => {
   const sisteSøknadInnsendingNy = isSuccess(søknader) ? søknader.data[0] : null;
   return (
     <div>
+      <Breadcrumbs
+        breadcrumbItems={[
+          { label: 'Min side', href: getRequiredEnv('MIN_SIDE') },
+          { label: 'AAP', href: `/aap/mine-aap/` },
+        ]}
+      />
       <PageComponentFlexContainer>
         <Heading level="1" size="large" spacing>
           {t('appTittelMedSkille')}
