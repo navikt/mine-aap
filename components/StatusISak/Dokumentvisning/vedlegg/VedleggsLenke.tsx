@@ -21,14 +21,14 @@ export const VedleggsLenke = ({ url, tittel, brukerHarTilgang, filstorrelse }: V
           {tittelMedPdfTag}
         </a>
       </div>
-      <Detail>{readableFileSize(filstorrelse)}</Detail>
+      <Detail className={styles.size}>{readableFileSize(filstorrelse)}</Detail>
     </div>
   ) : (
     <div className={styles.container}>
       <div className={styles.vedleggIngenTilgang} lang="nb">
         {tittelMedPdfTag}
       </div>
-      <Detail>{readableFileSize(filstorrelse)}</Detail>
+      <Detail className={styles.size}>{readableFileSize(filstorrelse)}</Detail>
     </div>
   );
 };

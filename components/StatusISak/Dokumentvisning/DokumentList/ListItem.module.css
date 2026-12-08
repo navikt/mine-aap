@@ -1,0 +1,87 @@
+.item {
+  border-block-start: 1px solid var(--ax-border-neutral-subtleA);
+}
+
+.item:last-child {
+  border-block-end: 1px solid var(--ax-border-neutral-subtleA);
+}
+
+.link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--ax-space-8) var(--ax-space-24);
+  padding-block: var(--ax-space-24);
+  color: #0067c5;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.metadata {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: var(--ax-space-8);
+  min-inline-size: 0;
+  color: var(--ax-text-neutral-subtle);
+  font-size: 0.875rem;
+}
+
+.metadata time,
+.separator {
+  flex-shrink: 0;
+}
+
+.sender {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.1em;
+}
+
+.chevron {
+  inline-size: var(--ax-space-24);
+  block-size: var(--ax-space-24);
+  transition: transform 200ms;
+}
+
+.item:hover .chevron {
+  transform: translateX(4px);
+}
+
+.link:hover {
+  color: var(--ax-text-accent-subtle);
+}
+
+.link:hover .title {
+  text-decoration-thickness: 2px;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--ax-border-focus);
+  outline-offset: 3px;
+  border-radius: var(--ax-radius-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .item {
+    border-color: CanvasText;
+  }
+
+  .link {
+    color: LinkText;
+  }
+}

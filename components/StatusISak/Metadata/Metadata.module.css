@@ -1,0 +1,64 @@
+.metadata {
+  margin: 0;
+  padding: var(--ax-space-4) var(--ax-space-16);
+  inline-size: 100%;
+  box-sizing: border-box;
+  background-color: #236b8e;
+  color: #fff;
+  border-radius: var(--ax-radius-16);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: var(--ax-space-16);
+  padding-block: var(--ax-space-12);
+}
+
+.row + .row {
+  border-block-start: 1px solid rgb(255 255 255 / 20%);
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: var(--ax-font-weight-regular);
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.value {
+  min-inline-size: 0;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: var(--ax-font-weight-bold);
+  line-height: 1.5;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.value .status {
+  max-inline-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: end;
+}
+
+@media (forced-colors: active) {
+  .metadata {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .row + .row {
+    border-color: CanvasText;
+  }
+}

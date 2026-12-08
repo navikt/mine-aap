@@ -357,6 +357,23 @@
         "temaTitle": "Tema",
         "finnerIkkeDokument": "Kunne ikkje finne dokument"
       }
+    },
+    "metadata": {
+      "statusTittel": "Status",
+      "godkjentFra": "Godkjend frå",
+      "saksnummer": "Saksnummer",
+      "status": {
+        "søknadMottatt": "Søknad motteken",
+        "aktivSak": "Du har AAP",
+        "avsluttetSak": "Du har ikkje AAP"
+      }
+    },
+    "snarveier": {
+      "snarveierTittel": "Snarveier",
+      "meldekort": "Sjå, sende og endre meldekort",
+      "ettersendDokumentasjon": "Ettersend dokumentasjon",
+      "meldFraOmEndring": "Meld frå om endring",
+      "sendKlage": "Send klage"
     }
   }
 }

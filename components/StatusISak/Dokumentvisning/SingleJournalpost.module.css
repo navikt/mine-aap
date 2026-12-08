@@ -1,91 +1,37 @@
-.container {
-  display: flex;
-  flex-direction: row;
-  gap: 1rem;
-  color: var(--ax-text-neutral);
-  background-color: var(--ax-bg-sunken);
-  border-radius: 8px;
-  padding: 1rem;
-  margin-top: 2rem;
-  text-decoration: none;
-  position: relative;
+.document {
+  min-inline-size: 0;
 }
 
-.kanIkkeVises {
-  align-items: center;
-}
-
-.content {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-}
-
-.icon {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 2.5rem;
-  width: 2.5rem;
-  padding: 0.5rem;
-  border-radius: 8px;
-  color: var(--ax-text-accent-subtle);
-  background-color: var(--ax-bg-default);
-  line-height: 0;
-}
-
-.iconKanIkkeVises {
-  color: var(--ax-text-neutral);
-}
-
-.link {
-  margin: 0;
-  text-decoration: underline;
-  color: var(--ax-text-accent-subtle);
-  text-wrap: balance;
-}
-
-.link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.tittelIkkeTilgang {
-  margin: 0.2rem 0;
-  text-decoration: none;
-  color: var(--ax-text-neutral-subtle);
-  text-wrap: balance;
-}
-
-.link:hover {
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.temalenke {
-  margin-top: 2rem;
+.heading {
+  overflow-wrap: anywhere;
 }
 
 .details {
-  margin-top: 2rem;
+  margin-block-start: var(--ax-space-32);
 }
 
 .detailTitle {
   display: flex;
-  padding: 0.75rem 0;
+  padding-block-end: var(--ax-space-8);
 }
 
 .detail {
   display: flex;
   justify-content: space-between;
-  padding: 0.75rem 0;
+  align-items: baseline;
+  gap: var(--ax-space-16);
+  padding-block: var(--ax-space-8);
   border-top: 1px solid var(--ax-border-neutral-subtle);
 }
 
+.detail > :last-child {
+  min-inline-size: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
 .vedlegg {
-  margin: 2rem 0;
+  margin-block: var(--ax-space-32);
 }
 
 .kanIkkeViseDokument {
@@ -96,5 +42,5 @@
 }
 
 .tilgangssperre {
-  margin-bottom: 1rem;
+  margin-block-start: var(--ax-space-16);
 }

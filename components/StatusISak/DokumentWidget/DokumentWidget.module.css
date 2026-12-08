@@ -1,0 +1,36 @@
+.widget {
+  min-inline-size: 0;
+  margin-block-end: 2rem;
+}
+
+.heading {
+  margin-block-end: var(--ax-space-20);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+}
+
+.widget > ul {
+  margin-block-end: var(--ax-space-16);
+}
+
+.link {
+  color: #0067c5;
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-underline-offset: 0.1em;
+}
+
+.link:hover {
+  color: var(--ax-text-accent-subtle);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--ax-border-focus);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .link {
+    color: LinkText;
+  }
+}

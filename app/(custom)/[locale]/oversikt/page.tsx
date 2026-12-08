@@ -1,12 +1,13 @@
 import { Alert, Heading, VStack } from '@navikt/ds-react';
-import { BehandlingsCard } from 'components/StatusISak/Behandlingscard/BehandlingsCard';
+import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingsLinkCard/BehandlingsLinkCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
-import { MeldekortlenkeNy } from 'components/StatusISak/MeldekortlenkeNy/MeldekortlenkeNy';
+import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
+import { Metadata } from 'components/StatusISak/Metadata/Metadata';
 import { SnarveierLenkeliste } from 'components/StatusISak/Snarveier/SnarveierLenkeliste';
-import { Statuskort } from 'components/StatusISak/Statuskort/Statuskort';
-import { TilbakeLink } from 'components/StatusISak/TilbakeLink/TilbakeLink';
+import { SoknadLinkCard } from 'components/StatusISak/SoknadLinkCard/SoknadLinkCard';
 import { redirect } from 'i18n/routing';
 import { hentSakerMedBehandlinger } from 'lib/services/apiInternServiceNew';
+import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import type { Behandling } from 'lib/types/apiinternTypes';
 import { isError } from 'lib/utils/api-fetch';
 import { isProduction } from 'lib/utils/environments';
@@ -26,39 +27,39 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
 
   const sakerMedBehandlinger = await hentSakerMedBehandlinger();
 
+  const alleJournalposter = await hentAlleJournalposter();
+
   if (isError(sakerMedBehandlinger)) {
     return <Alert variant={'error'}>{'Noe gikk galt ved henting av behandlinger'}</Alert>;
   }
+  if (isError(alleJournalposter)) {
+    return <Alert variant={'error'}>{'Noe gikk galt ved henting av dokumenter'}</Alert>;
+  }
   const aktivSak = sakerMedBehandlinger.data.find((sak) => sak.sakStatus === 'SOKNAD_UNDER_BEHANDLING');
+
+  //TODO: behandlingscard trenger saksnr i href
 
   return (
     <VStack gap={'space-16'}>
-      <Breadcrumbs
-        breadcrumbItems={[
-          { label: 'Min side', href: '/minside' },
-          { label: 'Oversikt', href: '/aap/mine-aap/nb/oversikt/' },
-        ]}
-      />
+      <Breadcrumbs breadcrumbItems={[{ label: 'Min side', href: '/minside' }]} />
       <Heading level={'1'} size={'xlarge'} spacing>
         {'Arbeidsavklaringspenger'}
       </Heading>
-      <Statuskort
-        status={'aktiv'}
-        saksNummer={'123 456 789'}
-        betalerTil={'Arbeidsgiver'}
-        nesteUtbetalingSum={'35 500kr etter trekk'}
-        utbetalingsdato={'25. September'}
-      />
+      {aktivSak && (
+        <Metadata status="SØKNAD_MOTTATT" godkjentFra="2. september 2026" saksnummer={aktivSak.saksnummer} />
+      )}
+      <SoknadLinkCard href={`/soknad/${aktivSak?.saksnummer}`} lesMerHref={`/informasjon/${aktivSak?.saksnummer}`} />
       {aktivSak?.behandlinger.filter(ikkeVedtatteBehandling).map((behandling) => (
-        <BehandlingsCard
+        <BehandlingsLinkCard
           key={behandling.behandlingReferanse}
-          saksnummer={aktivSak.saksnummer}
-          behandling={behandling}
+          href={`/aap/mine-aap/${locale}/oversikt/sak1/behandling/${behandling.behandlingReferanse}`}
+          title="Søknad om arbeidsavklaringspenger"
+          ferdigBehandlet="16. april"
+          status="Søknaden står i kø"
         />
       ))}
-      <MeldekortlenkeNy />
       <SnarveierLenkeliste />
-      <TilbakeLink />
+      <DokumentWidget alleJournalposter={alleJournalposter.data} locale={locale} />
     </VStack>
   );
 };

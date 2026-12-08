@@ -1,20 +1,19 @@
 .container {
-  padding: 0.75rem 0;
+  padding-block: var(--ax-space-8);
   border-top: 1px solid var(--ax-border-neutral-subtle);
   position: relative;
 }
 
 .title {
-  padding: 0.75rem 0;
+  padding-block-end: var(--ax-space-8);
 }
 
 .vedlegg {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  color: var(--ax-text-accent-subtle);
+  color: #0067c5;
   text-decoration: underline;
-  padding-bottom: 0.2rem;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .vedlegg::before {
@@ -44,6 +43,15 @@
 }
 
 .linkWIthIcon {
-  display: flex;
-  gap: 1rem;
+  margin-block-end: var(--ax-space-4);
+}
+
+.container .size {
+  font-size: 1rem;
+  color: var(--ax-text-neutral-subtle);
+}
+
+.vedlegg:focus-visible {
+  outline: 3px solid var(--ax-border-focus);
+  outline-offset: 3px;
 }

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { mockDokumenter } from 'lib/mock/mockDokumenter';
 import mockJournalpost from 'lib/mock/mockJournalpost';
+import mockJournalposter from 'lib/mock/mockJournalposter';
 import { fetchPdf, fetchProxy } from 'lib/services/fetchProxy';
 import type { HentDokumenterResponse, HentDokumenterV2Response, Journalpost } from 'lib/types/types';
 import type { FetchResponse } from 'lib/utils/api-fetch';
@@ -33,4 +34,13 @@ export async function hentJournalposter(): Promise<FetchResponse<HentDokumenterV
   }
   const url = `${oppslagApiBaseUrl}/v2/dokumenter`;
   return await fetchProxy<HentDokumenterV2Response>(url, oppslagAudience, 'GET');
+}
+
+export async function hentAlleJournalposter(): Promise<FetchResponse<Journalpost[]>> {
+  if (isMock()) {
+    return { type: 'SUCCESS', status: 200, data: mockJournalposter };
+    // return { type: 'ERROR', status: 500, apiException: { message: 'error' } };
+  }
+  const url = `${oppslagApiBaseUrl}/v2/dokumenter`;
+  return await fetchProxy<Journalpost[]>(url, oppslagAudience, 'GET');
 }
