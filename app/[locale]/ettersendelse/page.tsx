@@ -5,9 +5,11 @@ import LucaGuidePanel from 'components/LucaGuidePanel';
 import { PageHeader } from 'components/PageHeader';
 import ScanningGuide from 'components/ScanningGuide';
 import { Section } from 'components/Section/Section';
+import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { Link, redirect } from 'i18n/routing';
 import { hentSøknader } from 'lib/services/innsendingService';
 import { isError } from 'lib/utils/api-fetch';
+import { getRequiredEnv } from 'lib/utils/environments';
 import { getTranslations } from 'next-intl/server';
 
 interface PageParams {
@@ -42,6 +44,12 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
 
   return (
     <>
+      <Breadcrumbs
+        breadcrumbItems={[
+          { label: 'Min side', href: getRequiredEnv('MIN_SIDE') },
+          { label: 'AAP', href: `/aap/mine-aap/` },
+        ]}
+      />
       <PageHeader>{t('ettersendelse.appTittelMedSkille')}</PageHeader>
 
       <VStack marginBlock="space-0 space-48">
@@ -77,7 +85,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
 
         <Section>
           <div>
-            <Link href="/">
+            <Link href="/public">
               <ArrowLeftIcon />
               {t('tilbakeTilMineAAPKnapp')}
             </Link>
