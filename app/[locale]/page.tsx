@@ -8,13 +8,37 @@ import { NyttigÅViteServer } from 'components/NyttigÅVite/NyttigÅViteServer';
 import { PageComponentFlexContainer } from 'components/PageComponentFlexContainer/PageComponentFlexContainer';
 import { SoknadMedDatafetching } from 'components/Soknad/SoknadMedDatafetching';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
+import { redirect } from 'i18n/routing';
+import { logWarning } from 'lib/server/logger';
+import { hentSakerMedBehandlinger } from 'lib/services/apiInternServiceNew';
 import { hentSøknader } from 'lib/services/innsendingService';
+import { unleashService } from 'lib/services/unleash/unleashService';
+import type { SakMedBehandlinger } from 'lib/types/apiinternTypes';
 import { isError, isSuccess } from 'lib/utils/api-fetch';
 import { getRequiredEnv } from 'lib/utils/environments';
 import { getTranslations } from 'next-intl/server';
 
-const Page = async () => {
+const Page = async ({ params }: { params: Promise<{ locale: string }> }) => {
+  const { locale } = await params;
   const t = await getTranslations('');
+  let sakerMedBehandlinger: SakMedBehandlinger[] = [];
+  try {
+    if (unleashService.isEnabled('StatusISak')) {
+      const sakerMedBehandlingerRes = await hentSakerMedBehandlinger();
+      if (isSuccess(sakerMedBehandlingerRes)) {
+        sakerMedBehandlinger = sakerMedBehandlingerRes.data;
+      }
+    }
+  } catch (e) {
+    logWarning('feil i StatusISak fordelingsjekk', e);
+  }
+
+  if (sakerMedBehandlinger.length > 0) {
+    redirect({
+      href: '/oversikt',
+      locale,
+    });
+  }
 
   const søknader = await hentSøknader();
 
