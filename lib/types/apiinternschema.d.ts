@@ -947,7 +947,7 @@ export interface paths {
              *         {
              *           "status": "LØPENDE",
              *           "saksnummer": "4MGL8LS",
-             *           "vedtaksdato": "2026-12-04",
+             *           "vedtaksdato": "2026-12-08",
              *           "periode": {
              *             "fraOgMedDato": "2021-01-01",
              *             "tilOgMedDato": "2021-01-31"
@@ -2746,6 +2746,8 @@ export interface components {
       /** @enum {string} */
       sakStatus: 'FERDIGBEHANDLET' | 'REVURDERING_UNDER_BEHANDLING' | 'SOKNAD_UNDER_BEHANDLING';
       saksnummer: string;
+      /** @enum {string} */
+      ytelsesstatus: 'AVSLUTTET' | 'FOR_VEDTAK' | 'LOPENDE';
     };
     'no.nav.aap.arenaoppslag.kontrakt.apiv1.Oppgave': {
       arbeidsbenk?: string | null;
@@ -3180,7 +3182,7 @@ export interface components {
        */
       tom: string;
     };
-    'no.nav.aap.behandlingsflyt.kontrakt.sak.Saksnummer': Record<string, never>;
+    'no.nav.aap.behandlingsflyt.kontrakt.sak.Saksnummer': string;
     'no.nav.aap.komponenter.type.Periode': {
       /**
        * Format: date

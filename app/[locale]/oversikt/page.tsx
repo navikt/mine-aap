@@ -10,7 +10,9 @@ import { hentSakerMedBehandlinger } from 'lib/services/apiInternServiceNew';
 import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import type { Behandling } from 'lib/types/apiinternTypes';
 import { isError } from 'lib/utils/api-fetch';
+import { søknadBehandling } from 'lib/utils/behandling';
 import { isProduction } from 'lib/utils/environments';
+import { sakTilSakVisningStatus } from 'lib/utils/sak';
 
 interface PageParams {
   locale: string;
@@ -35,9 +37,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   if (isError(alleJournalposter)) {
     return <Alert variant={'error'}>{'Noe gikk galt ved henting av dokumenter'}</Alert>;
   }
-  const aktivSak = sakerMedBehandlinger.data.find((sak) => sak.sakStatus === 'SOKNAD_UNDER_BEHANDLING');
-
-  //TODO: behandlingscard trenger saksnr i href
+  const aktivSak = sakerMedBehandlinger.data.find((sak) => ['FOR_VEDTAK', 'LOPENDE'].includes(sak.ytelsesstatus));
 
   return (
     <VStack gap={'space-16'}>
@@ -45,14 +45,12 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       <Heading level={'1'} size={'xlarge'} spacing>
         {'Arbeidsavklaringspenger'}
       </Heading>
-      {aktivSak && (
-        <Metadata status="SØKNAD_MOTTATT" godkjentFra="2. september 2026" saksnummer={aktivSak.saksnummer} />
-      )}
-      <SoknadLinkCard href={`/soknad/${aktivSak?.saksnummer}`} lesMerHref={`/informasjon/${aktivSak?.saksnummer}`} />
-      {aktivSak?.behandlinger.filter(ikkeVedtatteBehandling).map((behandling) => (
+      <Metadata status={sakTilSakVisningStatus(aktivSak)} saksnummer={aktivSak?.saksnummer} />
+      {!aktivSak && <SoknadLinkCard />}
+      {aktivSak?.behandlinger.filter(søknadBehandling).map((behandling) => (
         <BehandlingsLinkCard
           key={behandling.behandlingReferanse}
-          href={`/aap/mine-aap/${locale}/oversikt/sak1/behandling/${behandling.behandlingReferanse}`}
+          href={`/aap/mine-aap//oversikt/${aktivSak.saksnummer}/behandling/${behandling.behandlingReferanse}`}
           title="Søknad om arbeidsavklaringspenger"
           ferdigBehandlet="16. april"
           status="Søknaden står i kø"
@@ -63,9 +61,5 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
     </VStack>
   );
 };
-
-function ikkeVedtatteBehandling(behandling: Behandling) {
-  return !behandling.avsluttet;
-}
 
 export default Page;

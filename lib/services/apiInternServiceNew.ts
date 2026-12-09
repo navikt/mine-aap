@@ -1,4 +1,4 @@
-import sakerMedBehandlingerMock from 'lib/mock/mockbehandlinger';
+import { sakMedSøknadBehandlingMock } from 'lib/mock/mockbehandlinger';
 import { fetchProxy } from 'lib/services/fetchProxy';
 import type { Behandling, SakerMedBehandlingerResponse, SakMedBehandlinger } from 'lib/types/apiinternTypes';
 import { type FetchResponse, isError } from 'lib/utils/api-fetch';
@@ -12,7 +12,7 @@ export async function hentSakerMedBehandlinger(): Promise<FetchResponse<SakerMed
     return {
       type: 'SUCCESS',
       status: 200,
-      data: sakerMedBehandlingerMock,
+      data: sakMedSøknadBehandlingMock,
     };
   }
   return fetchProxy<SakerMedBehandlingerResponse>(
@@ -21,29 +21,7 @@ export async function hentSakerMedBehandlinger(): Promise<FetchResponse<SakerMed
     'GET'
   );
 }
-export async function hentSakMedBehandlinger(
-  saksnummer: string
-): Promise<FetchResponse<SakMedBehandlinger | undefined>> {
-  if (isMock()) {
-    return {
-      type: 'SUCCESS',
-      data: sakerMedBehandlingerMock.find((e: SakMedBehandlinger) => e.saksnummer === saksnummer),
-    };
-  }
-  const sakerMedBehandlinger = await fetchProxy<SakerMedBehandlingerResponse>(
-    `${apiInternBaseUrl}/mine-aap/saker-med-behandlinger`,
-    apiInternAudience,
-    'GET'
-  );
-  if (isError(sakerMedBehandlinger)) {
-    return sakerMedBehandlinger;
-  }
-  const sak = sakerMedBehandlinger.data.find((sak) => sak.saksnummer === saksnummer);
-  return {
-    type: 'SUCCESS',
-    data: sak,
-  };
-}
+
 export async function hentBehandling(
   saksnummer: string,
   behandlingReferanse: string
@@ -51,7 +29,7 @@ export async function hentBehandling(
   if (isMock()) {
     return {
       type: 'SUCCESS',
-      data: sakerMedBehandlingerMock
+      data: sakMedSøknadBehandlingMock
         .find((e: SakMedBehandlinger) => e.saksnummer === saksnummer)
         ?.behandlinger.find((behandling: Behandling) => behandling.behandlingReferanse === behandlingReferanse),
     };
