@@ -1,11 +1,11 @@
 import 'server-only';
 import { logError, logWarning } from 'lib/server/logger';
 import { isLocal } from 'lib/utils/environments';
-import { Unleash } from 'unleash-client';
+import { type Context, Unleash } from 'unleash-client';
 import { FLAGS, type FlagNames, type Flags, mockedFlags } from './unleashToggles';
 
 export interface IUnleash {
-  isEnabled(flagName: FlagNames): boolean;
+  isEnabled(flagName: FlagNames, context?: Context): boolean;
 }
 
 const mockedUnleash: IUnleash = {
@@ -56,7 +56,7 @@ function getUnleashService(): IUnleash {
 }
 
 export const unleashService: IUnleash = {
-  isEnabled: (flagName) => getUnleashService().isEnabled(flagName),
+  isEnabled: (flagName, context) => getUnleashService().isEnabled(flagName, context),
 };
 
 export function getAllFlags(): Flags {
