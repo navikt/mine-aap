@@ -72,7 +72,6 @@
 
 .tittelIkkeTilgang {
   margin: 0.2rem 0;
-  text-decoration: none;
   color: var(--ax-text-neutral-subtle);
   text-wrap: balance;
 }

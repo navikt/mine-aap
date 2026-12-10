@@ -1,7 +1,3 @@
-.container {
-  min-inline-size: 0;
-}
-
 .heading {
   color: var(--ax-text-neutral);
   font-size: 0.875rem;
@@ -48,10 +44,8 @@
 
 .status {
   max-inline-size: 100%;
-  border-color: #176787;
   background-color: #176787;
   color: #fff;
-  white-space: normal;
   overflow-wrap: anywhere;
 }
 

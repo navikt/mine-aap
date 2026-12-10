@@ -17,9 +17,12 @@
   gap: 0.5rem;
 }
 
-.breadcrumbItem:not(:last-child)::after {
-  content: "›";
+.separator {
   color: var(--ax-text-neutral-subtle);
+}
+
+.breadcrumbItem:last-child .separator {
+  display: none;
 }
 
 .link {

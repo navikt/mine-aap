@@ -6,6 +6,7 @@ import {
   LinkCardFooter,
   LinkCardTitle,
 } from '@navikt/ds-react/LinkCard';
+import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 import styles from './BehandlingsLinkCard.module.css';
 
@@ -18,27 +19,21 @@ export interface BehandlingsLinkCardProps {
   ferdigBehandletLabel?: string;
 }
 
-export function BehandlingsLinkCard({
-  href,
-  title,
-  ferdigBehandlet,
-  status,
-  heading = 'Under behandling',
-  ferdigBehandletLabel = 'Du får svar innen',
-}: BehandlingsLinkCardProps) {
+export function BehandlingsLinkCard({ href, title, ferdigBehandlet, status }: BehandlingsLinkCardProps) {
   const headingId = useId();
+  const t = useTranslations('statusisak.behandlingLinkCard');
 
   return (
-    <section className={styles.container} aria-labelledby={headingId}>
+    <section aria-labelledby={headingId}>
       <Heading id={headingId} level="2" size="xsmall" className={styles.heading}>
-        {heading}
+        {t('tittel')}
       </Heading>
       <LinkCard className={styles.card}>
         <LinkCardTitle as="h3" className={styles.title}>
           <LinkCardAnchor href={href}>{title}</LinkCardAnchor>
         </LinkCardTitle>
         <LinkCardDescription className={styles.description}>
-          {ferdigBehandletLabel} {ferdigBehandlet}
+          {t('svarDatoTekst')} {ferdigBehandlet}
         </LinkCardDescription>
         <LinkCardFooter className={styles.footer}>
           <Tag className={styles.status} variant="info" size="medium">

@@ -7,6 +7,7 @@ import {
   LinkCardIcon,
   LinkCardTitle,
 } from '@navikt/ds-react/LinkCard';
+import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 import { SoknadIllustrasjon } from './SoknadIllustrasjon';
 import styles from './SoknadLinkCard.module.css';
@@ -24,18 +25,14 @@ export interface SoknadLinkCardProps {
 export function SoknadLinkCard({
   href = 'https://www.nav.no/aap#sok',
   lesMerHref = 'https://www.nav.no/aap',
-  heading = 'Dine muligheter',
-  title = 'Søk om AAP',
-  description = 'Trenger du hjelp fra Nav på grunn av sykdom eller skade, kan AAP være aktuelt for deg.',
-  sokLabel = 'Søk her',
-  lesMerLabel = 'Les mer om AAP',
 }: SoknadLinkCardProps) {
   const headingId = useId();
+  const t = useTranslations('statusisak.soknadLinkCard');
 
   return (
-    <section className={styles.container} aria-labelledby={headingId}>
+    <section aria-labelledby={headingId}>
       <Heading id={headingId} level="2" size="xsmall" className={styles.heading}>
-        {heading}
+        {t('heading')}
       </Heading>
       <div className={styles.panel}>
         <LinkCard className={styles.card} arrow={false}>
@@ -43,19 +40,19 @@ export function SoknadLinkCard({
             <SoknadIllustrasjon />
           </LinkCardIcon>
           <LinkCardTitle as="h3" className={styles.title}>
-            {title}
+            {t('tittel')}
           </LinkCardTitle>
-          <LinkCardDescription className={styles.description}>{description}</LinkCardDescription>
+          <LinkCardDescription className={styles.description}>{t('beskrivelse')}</LinkCardDescription>
           <LinkCardFooter className={styles.footer}>
             <LinkCardAnchor asChild>
               <Button as="a" role="link" href={href} variant="primary" data-color="accent" className={styles.button}>
-                {sokLabel}
+                {t('sokLabel')}
               </Button>
             </LinkCardAnchor>
           </LinkCardFooter>
         </LinkCard>
         <Link href={lesMerHref} className={styles.readMore}>
-          {lesMerLabel}
+          {t('lesMerLabel')}
         </Link>
       </div>
     </section>
