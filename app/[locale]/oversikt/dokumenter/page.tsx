@@ -1,4 +1,4 @@
-import { Alert, BodyLong, Heading, VStack } from '@navikt/ds-react';
+import { BodyLong, Heading, LocalAlert, VStack } from '@navikt/ds-react';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentList } from 'components/StatusISak/Dokumentvisning/DokumentList/DokumentList';
 import { redirect } from 'i18n/routing';
@@ -22,7 +22,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const alleJournalposter = await hentAlleJournalposter();
 
   if (isError(alleJournalposter)) {
-    return <Alert variant={'error'}>{'Noe gikk galt ved henting av behandlinger'}</Alert>;
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av behandlinger'}</LocalAlert>;
   }
 
   return (

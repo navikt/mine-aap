@@ -1,8 +1,6 @@
 .metadata {
   margin: 0;
   padding: var(--ax-space-4) var(--ax-space-16);
-  inline-size: 100%;
-  box-sizing: border-box;
   background-color: #236b8e;
   color: #fff;
   border-radius: var(--ax-radius-16);
@@ -42,13 +40,9 @@
   max-inline-size: 100%;
   min-block-size: 0;
   padding: 0;
-  border: none;
   background-color: transparent;
   color: inherit;
   font: inherit;
-  white-space: normal;
-  overflow-wrap: anywhere;
-  text-align: end;
 }
 
 @media (forced-colors: active) {

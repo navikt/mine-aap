@@ -2,6 +2,5 @@
   list-style: none;
   margin: 0 0 2rem;
   padding: 0;
-  min-inline-size: 0;
   background-color: var(--ax-bg-raised);
 }

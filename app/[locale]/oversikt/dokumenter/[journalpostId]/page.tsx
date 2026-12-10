@@ -1,11 +1,11 @@
-import { Alert, Box, VStack } from '@navikt/ds-react';
+import { Box, LocalAlert, VStack } from '@navikt/ds-react';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
+import DokumentNotFound from 'components/StatusISak/Dokumentvisning/DokumentNotFound/DokumentNotFound';
 import SingleJournalpost from 'components/StatusISak/Dokumentvisning/SingleJournalpost';
 import { redirect } from 'i18n/routing';
 import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { isError } from 'lib/utils/api-fetch';
 import { isProduction } from 'lib/utils/environments';
-import { notFound } from 'next/navigation';
 
 interface PageParams {
   locale: string;
@@ -22,14 +22,10 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
   const alleJournalposter = await hentAlleJournalposter();
 
   if (isError(alleJournalposter)) {
-    return <Alert variant="error">Noe gikk galt ved henting av dokumenter</Alert>;
+    return <LocalAlert status="error">Noe gikk galt ved henting av dokumenter</LocalAlert>;
   }
 
   const journalpost = alleJournalposter.data.find((item) => item.journalpostId === journalpostId);
-
-  if (!journalpost) {
-    notFound();
-  }
 
   return (
     <Box asChild paddingBlock="space-24" paddingInline="space-16" background="raised">
@@ -41,7 +37,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
             { label: 'Dokumenter', href: `/aap/mine-aap/${locale}/oversikt/dokumenter/` },
           ]}
         />
-        <SingleJournalpost journalpost={journalpost} />
+        {journalpost ? <SingleJournalpost journalpost={journalpost} /> : <DokumentNotFound />}
       </VStack>
     </Box>
   );

@@ -1,4 +1,4 @@
-import { Alert, Heading, VStack } from '@navikt/ds-react';
+import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
 import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingsLinkCard/BehandlingsLinkCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
@@ -30,10 +30,10 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const alleJournalposter = await hentAlleJournalposter();
 
   if (isError(sakerMedBehandlinger)) {
-    return <Alert variant={'error'}>{'Noe gikk galt ved henting av behandlinger'}</Alert>;
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av behandlinger'}</LocalAlert>;
   }
   if (isError(alleJournalposter)) {
-    return <Alert variant={'error'}>{'Noe gikk galt ved henting av dokumenter'}</Alert>;
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av dokumenter'}</LocalAlert>;
   }
   const aktivSak = sakerMedBehandlinger.data.find((sak) => sak.sakStatus === 'SOKNAD_UNDER_BEHANDLING');
 

@@ -3,7 +3,6 @@ import { HovedDokument } from 'components/StatusISak/Dokumentvisning/HovedDokume
 import { format } from 'date-fns';
 import type { Journalpost } from 'lib/types/types';
 import { useTranslations } from 'next-intl';
-import DokumentNotFound from './finner-ikke-dokument/DokumentNotFound';
 import styles from './SingleJournalpost.module.css';
 import { setAvsenderMottaker } from './setAvsenderMottaker';
 import Vedlegg from './vedlegg/Vedlegg';
@@ -16,10 +15,6 @@ interface Props {
 //TODO: Splitte opp komponent i mindre mer håndterbare komponenter
 const SingleJournalpost = ({ journalpost }: Props) => {
   const t = useTranslations('statusisak.hendelse.dokument');
-
-  if (!journalpost) {
-    return <DokumentNotFound />;
-  }
 
   const tilgangsSperreInfo = () => {
     if (journalpost.dokument.tilgangssperre === null) return null;
