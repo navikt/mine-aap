@@ -1,7 +1,3 @@
-.container {
-  min-inline-size: 0;
-}
-
 .heading {
   position: absolute;
   inline-size: 1px;

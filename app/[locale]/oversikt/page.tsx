@@ -1,8 +1,7 @@
-import { Alert, BodyShort, Heading, VStack } from '@navikt/ds-react';
+import { BodyShort, Heading, LocalAlert, VStack } from '@navikt/ds-react';
 import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingsLinkCard/BehandlingsLinkCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
-import { MetaDataItem } from 'components/StatusISak/Metadata/MetaDataItem';
 import { Metadata } from 'components/StatusISak/Metadata/Metadata';
 import { SnarveierLenkeliste } from 'components/StatusISak/Snarveier/SnarveierLenkeliste';
 import { SoknadLinkCard } from 'components/StatusISak/SoknadLinkCard/SoknadLinkCard';
@@ -41,10 +40,10 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const rolloutGruppe = unleashService.isEnabled('StatusISak', unleashContext) ? 'TILTAK' : 'KONTROLL';
 
   if (isError(sakerMedBehandlinger)) {
-    return <Alert variant={'error'}>{'Noe gikk galt ved henting av behandlinger'}</Alert>;
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av behandlinger'}</LocalAlert>;
   }
   if (isError(alleJournalposter)) {
-    return <Alert variant={'error'}>{'Noe gikk galt ved henting av dokumenter'}</Alert>;
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av dokumenter'}</LocalAlert>;
   }
   const aktivSak = sakerMedBehandlinger.data.find((sak) => ['FOR_VEDTAK', 'LOPENDE'].includes(sak.ytelsesstatus));
 

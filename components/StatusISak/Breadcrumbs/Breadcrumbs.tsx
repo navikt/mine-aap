@@ -21,6 +21,9 @@ export const Breadcrumbs = ({ breadcrumbItems }: Props) => {
             <Link className={styles.link} href={href}>
               {label}
             </Link>
+            <span className={styles.separator} aria-hidden="true">
+              ›
+            </span>
           </li>
         ))}
       </ol>

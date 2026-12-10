@@ -1,4 +1,4 @@
-import { Alert, Heading, HStack, VStack } from '@navikt/ds-react';
+import { Heading, HStack, LocalAlert, VStack } from '@navikt/ds-react';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import ForventetSaksbehandlingstid from 'components/StatusISak/ForventetSaksbehandlingstid/ForventetSaksbehandlingstid';
 import { KlageInformasjonstekst } from 'components/StatusISak/KlageInformasjonstekst/KlageInformasjonstekst';
@@ -24,11 +24,11 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const behandling = await hentBehandling(saksnummer, behandlingid);
 
   if (isError(behandling)) {
-    return <Alert variant={'error'}>{'Noe gikk galt ved henting av behandlingen'}</Alert>;
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av behandlingen'}</LocalAlert>;
   }
 
   if (!behandling.data) {
-    return <Alert variant={'warning'}>{'Ingen behandling funnet'}</Alert>;
+    return <LocalAlert status="error">{'Ingen behandling funnet'}</LocalAlert>;
   }
 
   const ferdigBehandletDato = '2026-04-15T22:00:00Z';

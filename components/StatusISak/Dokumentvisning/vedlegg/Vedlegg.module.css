@@ -29,17 +29,10 @@
 
 .vedleggIngenTilgang {
   display: flex;
-  flex-direction: row;
   align-items: center;
   gap: 1rem;
   color: var(--ax-text-neutral-subtle);
-  text-decoration: none;
   padding-bottom: 0.2rem;
-}
-
-.veddleggsListe {
-  padding: 0.75rem;
-  color: var(--ax-text-neutral);
 }
 
 .linkWIthIcon {

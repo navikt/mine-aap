@@ -377,6 +377,26 @@
       "ettersendDokumentasjon": "Ettersend dokumentasjon",
       "meldFraOmEndring": "Meld fra om endring",
       "sendKlage": "Send klage"
+    },
+    "behandlingLinkCard": {
+      "tittel": "Under behandling",
+      "svarDatoTekst": "Du får svar innen "
+    },
+    "dokumentWidget": {
+      "sisteDokumenterTittel": "3 siste dokumenter",
+      "seAlleDokumenter": "Se alle dokumenter"
+    },
+    "forventetSaksbehandlingstid": "Du kan forvente svar på søknaden din innen {dato}",
+    "klageInformasjonstekst": {
+      "klageTittel": "Klage",
+      "klageInformasjonstekst": "Du kan klage hvis du mener svaret fra oss (vedtaket) er feil. I vedtaket står det hvordan du går fram for å klage. Klagefristen er vanligvis seks uker fra du fikk svar fra oss."
+    },
+    "soknadLinkCard": {
+      "heading": "Dine muligheter",
+      "tittel": "Søk om AAP",
+      "beskrivelse": "Trenger du hjelp fra Nav på grunn av sykdom eller skade, kan AAP være aktuelt for deg.",
+      "sokLabel": "Søk her",
+      "lesMerLabel": "Les mer om AAP"
     }
   }
 }

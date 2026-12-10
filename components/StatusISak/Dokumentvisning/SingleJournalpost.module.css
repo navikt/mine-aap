@@ -11,7 +11,6 @@
 }
 
 .detailTitle {
-  display: flex;
   padding-block-end: var(--ax-space-8);
 }
 
@@ -32,13 +31,6 @@
 
 .vedlegg {
   margin-block: var(--ax-space-32);
-}
-
-.kanIkkeViseDokument {
-  background-color: var(--ax-bg-sunken);
-  margin-top: 2rem;
-  padding: 2rem 1rem;
-  border-radius: 8px;
 }
 
 .tilgangssperre {
