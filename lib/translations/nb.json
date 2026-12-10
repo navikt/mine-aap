@@ -254,6 +254,9 @@
     }
   },
   "statusisak": {
+    "forside": {
+      "duFårSvar": "Du får svar innen {date}"
+    },
     "soknadMottatt": {
       "tittel": {
         "fullført": "Søknaden din er mottatt"

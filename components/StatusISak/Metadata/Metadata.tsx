@@ -2,10 +2,10 @@ import { useTranslations } from 'next-intl';
 import { MetaDataItem } from './MetaDataItem';
 import styles from './Metadata.module.css';
 
-type SakStatus = 'SØKNAD_MOTTATT' | 'AKTIV_SAK' | 'AVSLUTTET_SAK';
+export type SakVisningStatus = 'SØKNAD_MOTTATT' | 'AKTIV_SAK' | 'AVSLUTTET_SAK' | 'INGEN_SAK';
 
 export interface MetadataProps {
-  status: SakStatus;
+  status: SakVisningStatus;
   godkjentFra?: string;
   saksnummer?: string;
 }
@@ -13,11 +13,12 @@ export interface MetadataProps {
 export function Metadata({ status, godkjentFra, saksnummer }: MetadataProps) {
   const t = useTranslations('statusisak.metadata');
 
-  const sakStatusMapping = (sakStatus: SakStatus) => {
-    const mapping: Record<SakStatus, string> = {
+  const sakStatusMapping = (sakStatus: SakVisningStatus) => {
+    const mapping: Record<SakVisningStatus, string> = {
       SØKNAD_MOTTATT: t('status.søknadMottatt'),
       AKTIV_SAK: t('status.aktivSak'),
       AVSLUTTET_SAK: t('status.avsluttetSak'),
+      INGEN_SAK: t('status.avsluttetSak'),
     };
 
     return mapping[sakStatus];

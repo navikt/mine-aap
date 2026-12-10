@@ -2,6 +2,9 @@ import 'vitest';
 import 'vitest-canvas-mock';
 import type { AxeMatchers } from 'vitest-axe/matchers';
 
+// Samme tidssone som serveren, slik at datoformatering blir lik lokalt og i CI
+process.env.TZ = 'Europe/Oslo';
+
 // --- for å få typescript til å fungere på axe matcheren 'toHaveNoViolations'
 declare module 'vitest' {
   export interface Assertion extends AxeMatchers {}

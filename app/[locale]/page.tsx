@@ -15,7 +15,6 @@ import { getTranslations } from 'next-intl/server';
 
 const Page = async () => {
   const t = await getTranslations('');
-
   const søknader = await hentSøknader();
 
   const sisteSøknadInnsendingNy = isSuccess(søknader) ? søknader.data[0] : null;
