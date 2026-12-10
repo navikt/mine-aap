@@ -11,7 +11,7 @@ import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { hentUnleashContext } from 'lib/services/unleash/unleashContext';
 import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError } from 'lib/utils/api-fetch';
-import { søknadBehandling, søknadbehandlingForventetFerdigbehandletDato } from 'lib/utils/behandling';
+import { søknadbehandlingForventetFerdigbehandletDato, åpenSøknadBehandling } from 'lib/utils/behandling';
 import { formatDate } from 'lib/utils/date';
 import { isProduction } from 'lib/utils/environments';
 import { sakTilSakVisningStatus } from 'lib/utils/sak';
@@ -55,7 +55,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       </Heading>
       <Metadata status={sakTilSakVisningStatus(aktivSak)} saksnummer={aktivSak?.saksnummer} />
       {!aktivSak && <SoknadLinkCard />}
-      {aktivSak?.behandlinger.filter(søknadBehandling).map((behandling) => {
+      {aktivSak?.behandlinger.filter(åpenSøknadBehandling).map((behandling) => {
         return rolloutGruppe === 'TILTAK' ? (
           <BehandlingsLinkCard
             key={behandling.behandlingReferanse}

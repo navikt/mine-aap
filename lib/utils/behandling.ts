@@ -3,8 +3,8 @@ import type { Behandling } from 'lib/types/apiinternTypes';
 
 export const SAKSBEHANDLINGSTID_UKER = 17;
 
-export function søknadBehandling(behandling: Behandling) {
-  return behandling.behandlingType === 'SØKNAD';
+export function åpenSøknadBehandling(behandling: Behandling) {
+  return behandling.behandlingType === 'SØKNAD' && !behandling.avsluttet;
 }
 export function søknadbehandlingForventetFerdigbehandletDato(behandling: Behandling) {
   if (behandling.behandlingType === 'SØKNAD') {
