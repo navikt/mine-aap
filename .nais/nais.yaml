@@ -56,6 +56,7 @@ spec:
   {{/each}}
   envFrom:
     - secret: kelvin-unleash-api-token
+    - secret: innsyn-unleash-user-id
   tokenx:
     enabled: true
   accessPolicy:

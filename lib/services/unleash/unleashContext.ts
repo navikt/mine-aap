@@ -1,14 +1,24 @@
 import 'server-only';
+import { createHmac } from 'node:crypto';
 import { getToken, validateIdportenToken } from '@navikt/oasis';
-import { logWarning } from 'lib/server/logger';
+import { logError, logWarning } from 'lib/server/logger';
 import { isLocal } from 'lib/utils/environments';
 import { headers } from 'next/headers';
 import type { Context } from 'unleash-client';
 
-// Bruker ID-porten sitt `sub` claim som userId til unleash, slik at gradvis utrulling er sticky per innlogget bruker
-// uten at fødselsnummer sendes inn i Unleash-konteksten.
+const LOKAL_USER_ID = 'lokal-bruker';
+
+// userId er en HMAC av fødselsnummeret (pid) med en hemmelig nøkkel. Det gir en stabil id per bruker, slik at
+// gradvis utrulling er sticky, uten at fødselsnummeret havner i Unleash-konteksten.
+// Ikke logg verdien: den identifiserer fortsatt en bestemt person.
 export async function hentUnleashContext(): Promise<Context> {
   if (isLocal()) {
+    return { userId: LOKAL_USER_ID };
+  }
+
+  const nøkkel = process.env.UNLEASH_USER_ID_SECRET;
+  if (!nøkkel) {
+    logError('UNLEASH_USER_ID_SECRET mangler, kan ikke lage userId for Unleash-kontekst');
     return {};
   }
 
@@ -23,5 +33,14 @@ export async function hentUnleashContext(): Promise<Context> {
     return {};
   }
 
-  return validation.payload.sub ? { userId: validation.payload.sub } : {};
+  const pid = validation.payload.pid;
+  if (!pid) {
+    return {};
+  }
+
+  return { userId: lagUnleashUserId(pid, nøkkel) };
+}
+
+export function lagUnleashUserId(pid: string, nøkkel: string): string {
+  return createHmac('sha256', nøkkel).update(pid).digest('hex');
 }
