@@ -1563,10 +1563,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rolldown/pluginutils@npm:^1.0.0, @rolldown/pluginutils@npm:^1.0.1":
+"@rolldown/pluginutils@npm:^1.0.0":
   version: 1.0.1
   resolution: "@rolldown/pluginutils@npm:1.0.1"
   checksum: 10c0/99d9b06d90196823e4d8c841f258db7a16e5dbba5824a2962b05d907b79f1ba929d56f22dd744fd530936e568c865ee56a719dc31e57e13bc0a8eb4764a8d8dd
+  languageName: node
+  linkType: hard
+
+"@rolldown/pluginutils@npm:^1.1.1":
+  version: 1.1.1
+  resolution: "@rolldown/pluginutils@npm:1.1.1"
+  checksum: 10c0/ee35ab757a5b6cc296a13abfd3b1f998ef141a6bf302f2d25eee53ab9cb1aea265bea0d55495664f02e91c38c3995c79773ea8e14213089d9c31c1821997b606
   languageName: node
   linkType: hard
 
@@ -1795,12 +1802,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@testing-library/user-event@npm:^14.6.13":
-  version: 14.6.13
-  resolution: "@testing-library/user-event@npm:14.6.13"
+"@testing-library/user-event@npm:^14.6.14":
+  version: 14.6.14
+  resolution: "@testing-library/user-event@npm:14.6.14"
   peerDependencies:
     "@testing-library/dom": ">=7.21.4"
-  checksum: 10c0/29cb1c17275ac8b0be3800fbcbcfd3b87c2fc7134aa91df4dc404e3962c4204e720c2286d654d15669eb9e0ee9428a9e246e162149ef9704ea6082b5e303ba85
+  checksum: 10c0/98eb0926471aa6c5db751d7338aa5f64cd92281499be54fa7208a49a86c150f8c0fdf38112af9b3c05cc40d2e0f9eaa2f3351e6fef285b36d2cfd8ca24b01b57
   languageName: node
   linkType: hard
 
@@ -1869,11 +1876,11 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@vitejs/plugin-react@npm:6.3.0":
-  version: 6.3.0
-  resolution: "@vitejs/plugin-react@npm:6.3.0"
+"@vitejs/plugin-react@npm:6.3.1":
+  version: 6.3.1
+  resolution: "@vitejs/plugin-react@npm:6.3.1"
   dependencies:
-    "@rolldown/pluginutils": "npm:^1.0.1"
+    "@rolldown/pluginutils": "npm:^1.1.1"
   peerDependencies:
     "@rolldown/plugin-babel": ^0.1.7 || ^0.2.0 || ^0.3.0
     babel-plugin-react-compiler: ^1.0.0
@@ -1886,7 +1893,7 @@ __metadata:
       optional: true
     oxc-transform-react:
       optional: true
-  checksum: 10c0/4a938ca2deda70f25738ae6c2397f03b22a0690205f1a519b84fb175542912d4a9db2343b5505c113bf5c7ab5975a504f8ff75a817f1c6716db0e12338289dbc
+  checksum: 10c0/1a73b6621e2d118bf374f1d55b29202dcaeadafb713646d67abf744d579cb47120f38a3134ddcc28be728be6be9edff0eee3f223d4bbe73bd24153c377cf6a66
   languageName: node
   linkType: hard
 
@@ -2019,12 +2026,12 @@ __metadata:
     "@testing-library/dom": "npm:^10.4.2"
     "@testing-library/jest-dom": "npm:6.9.1"
     "@testing-library/react": "npm:^16.3.3"
-    "@testing-library/user-event": "npm:^14.6.13"
+    "@testing-library/user-event": "npm:^14.6.14"
     "@types/node": "npm:24.4.0"
     "@types/react": "npm:19.2.2"
     "@types/react-dom": "npm:^19.2.2"
     "@types/uuid": "npm:^10.0.0"
-    "@vitejs/plugin-react": "npm:6.3.0"
+    "@vitejs/plugin-react": "npm:6.3.1"
     "@vitest/coverage-v8": "npm:4.1.12"
     csp-header: "npm:^6.4.0"
     date-fns: "npm:^4.4.0"
