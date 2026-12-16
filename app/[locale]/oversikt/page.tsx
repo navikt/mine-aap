@@ -37,7 +37,8 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
     hentSakerMedBehandlinger(),
     hentAlleJournalposter(),
   ]);
-  const rolloutGruppe = unleashService.isEnabled('StatusISak', unleashContext) ? 'TILTAK' : 'KONTROLL';
+  const rolloutGruppe =
+    unleashContext.userId && unleashService.isEnabled('StatusISak', unleashContext) ? 'TILTAK' : 'KONTROLL';
 
   if (isError(sakerMedBehandlinger)) {
     return <LocalAlert status="error">{'Noe gikk galt ved henting av behandlinger'}</LocalAlert>;
