@@ -5,7 +5,6 @@ import { KlageInformasjonstekst } from 'components/StatusISak/KlageInformasjonst
 import { Tidslinje } from 'components/StatusISak/Tidslinje/Tidslinje';
 import { hentBehandling } from 'lib/services/apiInternServiceNew';
 import { isError } from 'lib/utils/api-fetch';
-import { isProduction } from 'lib/utils/environments';
 
 interface PageParams {
   locale: string;

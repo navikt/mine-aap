@@ -4,7 +4,6 @@ import DokumentNotFound from 'components/StatusISak/Dokumentvisning/DokumentNotF
 import SingleJournalpost from 'components/StatusISak/Dokumentvisning/SingleJournalpost';
 import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { isError } from 'lib/utils/api-fetch';
-import { isProduction } from 'lib/utils/environments';
 
 interface PageParams {
   locale: string;
