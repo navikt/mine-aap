@@ -947,7 +947,7 @@ export interface paths {
              *         {
              *           "status": "LØPENDE",
              *           "saksnummer": "4MGL8LS",
-             *           "vedtaksdato": "2026-12-08",
+             *           "vedtaksdato": "2026-12-15",
              *           "periode": {
              *             "fraOgMedDato": "2021-01-01",
              *             "tilOgMedDato": "2021-01-31"
@@ -1798,6 +1798,46 @@ export interface paths {
           };
           content: {
             'application/json': components['schemas']['no.nav.aap.api.mineaap.SakMedBehandlingerVisning'][];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  '/mine-aap/arena/person/vedtak/lopende': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: {
+          /** @description callId */
+          'nav-callid'?: string;
+          /** @description correlation id */
+          'x-correlation-id'?: string;
+        };
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': boolean;
           };
         };
       };

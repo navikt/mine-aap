@@ -10,6 +10,7 @@ type RequestOfPut<Url extends keyof paths> = RequestBody<paths[Url]['put']>;
 type ResponseOfPost<Url extends keyof paths> = ResponseBody<paths[Url]['post']>;
 
 export type SakerMedBehandlingerResponse = ResponseOfGet<'/mine-aap/saker-med-behandlinger'>;
+export type ArenaLopendeVedtakResponse = ResponseOfGet<'/mine-aap/arena/person/vedtak/lopende'>;
 export type SakMedBehandlinger = components['schemas']['no.nav.aap.api.mineaap.SakMedBehandlingerVisning'];
 export type Behandling = components['schemas']['no.nav.aap.api.mineaap.BehandlingVisningResponse'];
 export type BehandlingHendelseNavn = components['schemas']['no.nav.aap.api.mineaap.BehandlingHendelseResponse']['navn'];

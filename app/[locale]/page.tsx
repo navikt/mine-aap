@@ -8,13 +8,29 @@ import { NyttigÅViteServer } from 'components/NyttigÅVite/NyttigÅViteServer';
 import { PageComponentFlexContainer } from 'components/PageComponentFlexContainer/PageComponentFlexContainer';
 import { SoknadMedDatafetching } from 'components/Soknad/SoknadMedDatafetching';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
+import { redirect } from 'i18n/routing';
+import { harLøpendeArenaVedtak } from 'lib/services/apiInternServiceNew';
 import { hentSøknader } from 'lib/services/innsendingService';
+import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError, isSuccess } from 'lib/utils/api-fetch';
 import { getRequiredEnv } from 'lib/utils/environments';
 import { getTranslations } from 'next-intl/server';
 
-const Page = async () => {
+interface PageParams {
+  locale: string;
+}
+const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
+  const { locale } = await params;
   const t = await getTranslations('');
+  if (unleashService.isEnabled('StatusISakLansering')) {
+    const løpendeArenaVedtak = await harLøpendeArenaVedtak();
+    if (isSuccess(løpendeArenaVedtak) && løpendeArenaVedtak.data === false) {
+      redirect({
+        href: `/oversikt`,
+        locale,
+      });
+    }
+  }
   const søknader = await hentSøknader();
 
   const sisteSøknadInnsendingNy = isSuccess(søknader) ? søknader.data[0] : null;

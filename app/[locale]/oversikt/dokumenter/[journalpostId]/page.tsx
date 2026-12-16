@@ -2,10 +2,8 @@ import { Box, LocalAlert, VStack } from '@navikt/ds-react';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import DokumentNotFound from 'components/StatusISak/Dokumentvisning/DokumentNotFound/DokumentNotFound';
 import SingleJournalpost from 'components/StatusISak/Dokumentvisning/SingleJournalpost';
-import { redirect } from 'i18n/routing';
 import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { isError } from 'lib/utils/api-fetch';
-import { isProduction } from 'lib/utils/environments';
 
 interface PageParams {
   locale: string;
@@ -14,10 +12,6 @@ interface PageParams {
 
 export default async function Page({ params }: { params: Promise<PageParams> }) {
   const { locale, journalpostId } = await params;
-
-  if (isProduction()) {
-    redirect({ href: '/', locale });
-  }
 
   const alleJournalposter = await hentAlleJournalposter();
 

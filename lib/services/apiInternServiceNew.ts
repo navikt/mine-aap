@@ -1,6 +1,11 @@
 import { sakMedSøknadBehandlingMock } from 'lib/mock/mockbehandlinger';
 import { fetchProxy } from 'lib/services/fetchProxy';
-import type { Behandling, SakerMedBehandlingerResponse, SakMedBehandlinger } from 'lib/types/apiinternTypes';
+import type {
+  ArenaLopendeVedtakResponse,
+  Behandling,
+  SakerMedBehandlingerResponse,
+  SakMedBehandlinger,
+} from 'lib/types/apiinternTypes';
 import { type FetchResponse, isError } from 'lib/utils/api-fetch';
 import { isMock } from 'lib/utils/environments';
 
@@ -49,4 +54,18 @@ export async function hentBehandling(
     type: 'SUCCESS',
     data: behandling,
   };
+}
+export async function harLøpendeArenaVedtak(): Promise<FetchResponse<ArenaLopendeVedtakResponse>> {
+  if (isMock()) {
+    return {
+      type: 'SUCCESS',
+      status: 200,
+      data: false,
+    };
+  }
+  return fetchProxy<ArenaLopendeVedtakResponse>(
+    `${apiInternBaseUrl}/mine-aap/arena/person/vedtak/lopende`,
+    apiInternAudience,
+    'GET'
+  );
 }
