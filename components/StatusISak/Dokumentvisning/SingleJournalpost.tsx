@@ -38,7 +38,7 @@ const SingleJournalpost = ({ journalpost }: Props) => {
       );
   };
 
-  const hovedDokumentUrl = `api/journalpost/${journalpost.journalpostId}/${journalpost.dokument.dokumentInfoId}`;
+  const hovedDokumentUrl = `api/dokument/${journalpost.journalpostId}/${journalpost.dokument.dokumentInfoId}`;
   const avsenderText = setAvsenderMottaker(journalpost);
   const dato = format(new Date(journalpost.opprettet), 'dd.MM.yyyy');
   const veddleggsListe = journalpost.vedlegg;
