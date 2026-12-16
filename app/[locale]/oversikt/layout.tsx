@@ -12,7 +12,7 @@ export default async function OversiktLayout({
 }) {
   const { locale } = await params;
   if (!unleashService.isEnabled('StatusISakLansering')) {
-    redirect('/', locale);
+    redirect({ href: '/', locale });
   }
   return (
     <PageBlock width="md" gutters>
