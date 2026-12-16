@@ -5,7 +5,6 @@ import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWid
 import { Metadata } from 'components/StatusISak/Metadata/Metadata';
 import { SnarveierLenkeliste } from 'components/StatusISak/Snarveier/SnarveierLenkeliste';
 import { SoknadLinkCard } from 'components/StatusISak/SoknadLinkCard/SoknadLinkCard';
-import { redirect } from 'i18n/routing';
 import { hentSakerMedBehandlinger } from 'lib/services/apiInternServiceNew';
 import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { hentUnleashContext } from 'lib/services/unleash/unleashContext';
@@ -13,7 +12,6 @@ import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError } from 'lib/utils/api-fetch';
 import { søknadbehandlingForventetFerdigbehandletDato, åpenSøknadBehandling } from 'lib/utils/behandling';
 import { formatDate } from 'lib/utils/date';
-import { isProduction } from 'lib/utils/environments';
 import { sakTilSakVisningStatus } from 'lib/utils/sak';
 import { getTranslations } from 'next-intl/server';
 
@@ -24,12 +22,6 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const { locale } = await params;
   const t = await getTranslations('statusisak.forside');
 
-  if (isProduction()) {
-    redirect({
-      href: '/',
-      locale,
-    });
-  }
   //TODO: sjekk etter aktiv sak i arena, hvis ja -> redirect til en /sak side med statisk info
 
   const [unleashContext, sakerMedBehandlinger, alleJournalposter] = await Promise.all([

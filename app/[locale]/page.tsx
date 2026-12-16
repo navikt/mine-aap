@@ -25,7 +25,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   if (unleashService.isEnabled('StatusISakLansering')) {
     const løpendeArenaVedtak = await harLøpendeArenaVedtak();
     if (isSuccess(løpendeArenaVedtak) && løpendeArenaVedtak.data === false) {
-      return redirect({
+      redirect({
         href: `/oversikt`,
         locale,
       });

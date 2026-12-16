@@ -3,7 +3,6 @@ import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import ForventetSaksbehandlingstid from 'components/StatusISak/ForventetSaksbehandlingstid/ForventetSaksbehandlingstid';
 import { KlageInformasjonstekst } from 'components/StatusISak/KlageInformasjonstekst/KlageInformasjonstekst';
 import { Tidslinje } from 'components/StatusISak/Tidslinje/Tidslinje';
-import { redirect } from 'i18n/routing';
 import { hentBehandling } from 'lib/services/apiInternServiceNew';
 import { isError } from 'lib/utils/api-fetch';
 import { isProduction } from 'lib/utils/environments';
@@ -15,12 +14,6 @@ interface PageParams {
 }
 const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const { locale, saksnummer, behandlingid } = await params;
-  if (isProduction()) {
-    redirect({
-      href: '/',
-      locale,
-    });
-  }
   const behandling = await hentBehandling(saksnummer, behandlingid);
 
   if (isError(behandling)) {
