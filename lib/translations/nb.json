@@ -255,7 +255,8 @@
   },
   "statusisak": {
     "forside": {
-      "duFårSvar": "Du får svar innen {date}"
+      "duFårSvar": "Du kan forvente svar innen {date}",
+      "duFårSvarForsinket": "Søknadsbehandlingen er forsinket."
     },
     "soknadMottatt": {
       "tittel": {

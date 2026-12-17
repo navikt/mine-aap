@@ -1,7 +1,10 @@
 import { parseISO } from 'date-fns';
-import type { Behandling } from 'lib/types/apiinternTypes';
-import { søknadbehandlingForventetFerdigbehandletDato } from 'lib/utils/behandling';
+import messagesNb from 'lib/translations/nb.json';
+import messagesNn from 'lib/translations/nn.json';
+import type { Behandling, BehandlingHendelse } from 'lib/types/apiinternTypes';
+import { behandlingAktivStatus, søknadbehandlingForventetFerdigbehandletDato } from 'lib/utils/behandling';
 import { formatDate } from 'lib/utils/date';
+import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 
 function lagBehandling(overstyringer: Partial<Behandling> = {}): Behandling {
@@ -20,6 +23,41 @@ describe('søknadbehandlingForventetFerdigbehandletDato', () => {
     const resultat = søknadbehandlingForventetFerdigbehandletDato(lagBehandling());
 
     expect(resultat).toEqual(parseISO('2025-07-29T14:30:00+02:00'));
+  });
+
+  describe('behandlingAktivStatus', () => {
+    it.each([
+      { locale: 'nb', messages: messagesNb, forventet: 'Purret på legeerklæring' },
+      { locale: 'nn', messages: messagesNn, forventet: 'Purra på legeerklæring' },
+    ])('finner oversettelsen til statusen for $locale', ({ locale, messages, forventet }) => {
+      const status = behandlingAktivStatus(
+        lagBehandling({
+          hendelser: [{ navn: 'NAV_KONTOR', progresjon: 'AKTIV', status: 'PURRET_PÅ_LEGEERKLÆRING' }],
+        })
+      );
+      const t = createTranslator({ locale, messages, namespace: 'statusisak' });
+      const statusNøkkel = 'navKontor.status.tag.purretPåLegeerklæring';
+
+      expect(status).toBe(statusNøkkel);
+      expect(t(statusNøkkel)).toBe(forventet);
+    });
+
+    it.each<{ hendelser: BehandlingHendelse[] }>([
+      { hendelser: [{ navn: 'NAV_KONTOR', progresjon: 'FULLFØRT', status: 'MOTTATT_LEGEERKLÆRING' }] },
+      { hendelser: [{ navn: 'SØKNAD_MOTTATT', progresjon: 'AKTIV', sistEndret: '2025-04-01T14:30:00+02:00' }] },
+      { hendelser: [{ navn: 'NAV_KONTOR', progresjon: 'AKTIV', status: null }] },
+      {
+        hendelser: [
+          {
+            navn: 'ALDER_LOVVALG_MEDLEMSKAP',
+            progresjon: 'AKTIV',
+            status: 'MOTTATT_INFORMASJON_FRA_UTENLANDSKE_MYNDIGHETER',
+          },
+        ],
+      },
+    ])('returnerer ingen statusnøkkel for $hendelser', ({ hendelser }) => {
+      expect(behandlingAktivStatus(lagBehandling({ hendelser }))).toBeUndefined();
+    });
   });
 
   it('returnerer opprettet-tidspunkt pluss 17 uker for søknadsbehandling for tidspunkt rett etter midnatt utc', () => {

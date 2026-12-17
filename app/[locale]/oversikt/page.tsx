@@ -1,7 +1,8 @@
-import { BodyShort, Heading, LocalAlert, VStack } from '@navikt/ds-react';
+import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
 import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingsLinkCard/BehandlingsLinkCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
+import ForventetSaksbehandlingstid from 'components/StatusISak/ForventetSaksbehandlingstid/ForventetSaksbehandlingstid';
 import { Metadata } from 'components/StatusISak/Metadata/Metadata';
 import { SnarveierLenkeliste } from 'components/StatusISak/Snarveier/SnarveierLenkeliste';
 import { SoknadLinkCard } from 'components/StatusISak/SoknadLinkCard/SoknadLinkCard';
@@ -10,7 +11,11 @@ import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { hentUnleashContext } from 'lib/services/unleash/unleashContext';
 import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError } from 'lib/utils/api-fetch';
-import { søknadbehandlingForventetFerdigbehandletDato, åpenSøknadBehandling } from 'lib/utils/behandling';
+import {
+  behandlingAktivStatus,
+  søknadbehandlingForventetFerdigbehandletDato,
+  åpenSøknadBehandling,
+} from 'lib/utils/behandling';
 import { formatDate } from 'lib/utils/date';
 import { sakTilSakVisningStatus } from 'lib/utils/sak';
 import { getTranslations } from 'next-intl/server';
@@ -20,9 +25,7 @@ interface PageParams {
 }
 const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const { locale } = await params;
-  const t = await getTranslations('statusisak.forside');
-
-  //TODO: sjekk etter aktiv sak i arena, hvis ja -> redirect til en /sak side med statisk info
+  const t = await getTranslations('statusisak');
 
   const [unleashContext, sakerMedBehandlinger, alleJournalposter] = await Promise.all([
     hentUnleashContext(),
@@ -49,22 +52,20 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       <Metadata status={sakTilSakVisningStatus(aktivSak)} saksnummer={aktivSak?.saksnummer} />
       {!aktivSak && <SoknadLinkCard />}
       {aktivSak?.behandlinger.filter(åpenSøknadBehandling).map((behandling) => {
-        return rolloutGruppe === 'TILTAK' ? (
-          <BehandlingsLinkCard
-            key={behandling.behandlingReferanse}
-            href={`/aap/mine-aap/${locale}/oversikt/${aktivSak.saksnummer}/behandling/${behandling.behandlingReferanse}`}
-            title="Søknad om arbeidsavklaringspenger"
-            ferdigBehandlet={formatDate(søknadbehandlingForventetFerdigbehandletDato(behandling))}
-            status="Søknaden står i kø"
-          />
-        ) : (
-          // TODO: kontroll-komponent
-          <BodyShort key={behandling.behandlingReferanse} style={{ backgroundColor: 'hotpink' }}>
-            {t('duFårSvar', {
-              date: formatDate(søknadbehandlingForventetFerdigbehandletDato(behandling)),
-            })}
-          </BodyShort>
-        );
+        if (rolloutGruppe === 'TILTAK') {
+          const statusNøkkel = behandlingAktivStatus(behandling);
+          return (
+            <BehandlingsLinkCard
+              key={behandling.behandlingReferanse}
+              href={`/aap/mine-aap/${locale}/oversikt/${aktivSak.saksnummer}/behandling/${behandling.behandlingReferanse}`}
+              title="Søknad om arbeidsavklaringspenger"
+              ferdigBehandlet={formatDate(søknadbehandlingForventetFerdigbehandletDato(behandling))}
+              status={statusNøkkel ? t(statusNøkkel) : undefined}
+            />
+          );
+        }
+
+        return <ForventetSaksbehandlingstid key={behandling.behandlingReferanse} behandling={behandling} />;
       })}
 
       <SnarveierLenkeliste />

@@ -5,5 +5,5 @@ export type Flags = Record<FlagNames, boolean>;
 
 export const mockedFlags: Flags = {
   StatusISak: true,
-  StatusISakLansering: false,
+  StatusISakLansering: true,
 };
