@@ -14,7 +14,7 @@ export interface BehandlingsLinkCardProps {
   href: string;
   title: string;
   ferdigBehandlet: string;
-  status: string;
+  status?: string;
   heading?: string;
   ferdigBehandletLabel?: string;
 }
@@ -35,11 +35,13 @@ export function BehandlingsLinkCard({ href, title, ferdigBehandlet, status }: Be
         <LinkCardDescription className={styles.description}>
           {t('svarDatoTekst')} {ferdigBehandlet}
         </LinkCardDescription>
-        <LinkCardFooter className={styles.footer}>
-          <Tag className={styles.status} variant="info" size="medium">
-            {status}
-          </Tag>
-        </LinkCardFooter>
+        {status && (
+          <LinkCardFooter className={styles.footer}>
+            <Tag className={styles.status} variant="info" size="medium">
+              {status}
+            </Tag>
+          </LinkCardFooter>
+        )}
       </LinkCard>
     </section>
   );
