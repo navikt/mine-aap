@@ -1,7 +1,8 @@
-import { BodyShort, Heading, LocalAlert, VStack } from '@navikt/ds-react';
+import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
 import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingsLinkCard/BehandlingsLinkCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
+import ForventetSaksbehandlingstid from 'components/StatusISak/ForventetSaksbehandlingstid/ForventetSaksbehandlingstid';
 import { Metadata } from 'components/StatusISak/Metadata/Metadata';
 import { SnarveierLenkeliste } from 'components/StatusISak/Snarveier/SnarveierLenkeliste';
 import { SoknadLinkCard } from 'components/StatusISak/SoknadLinkCard/SoknadLinkCard';
@@ -64,14 +65,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
           );
         }
 
-        return (
-          // TODO: kontroll-komponent
-          <BodyShort key={behandling.behandlingReferanse} style={{ backgroundColor: 'hotpink' }}>
-            {t('forside.duFårSvar', {
-              date: formatDate(søknadbehandlingForventetFerdigbehandletDato(behandling)),
-            })}
-          </BodyShort>
-        );
+        return <ForventetSaksbehandlingstid key={behandling.behandlingReferanse} behandling={behandling} />;
       })}
 
       <SnarveierLenkeliste />

@@ -23,8 +23,6 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
     return <LocalAlert status="error">{'Ingen behandling funnet'}</LocalAlert>;
   }
 
-  const ferdigBehandletDato = '2026-04-15T22:00:00Z';
-
   return (
     <HStack justify={'center'}>
       <VStack gap={'space-16'}>
@@ -37,7 +35,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         <Heading level={'1'} size={'xlarge'} spacing>
           {mapBehandlingstypeTilHeading(behandling.data.behandlingType)}
         </Heading>
-        <ForventetSaksbehandlingstid ferdigBehandletDato={ferdigBehandletDato} />
+        <ForventetSaksbehandlingstid behandling={behandling.data} />
         <Tidslinje behandling={behandling.data} />
         <KlageInformasjonstekst />
       </VStack>
