@@ -1,5 +1,5 @@
 import { BodyShort } from '@navikt/ds-react';
-import { isBefore } from 'date-fns';
+import { isAfter } from 'date-fns';
 import type { Behandling } from 'lib/types/apiinternTypes';
 import { søknadbehandlingForventetFerdigbehandletDato } from 'lib/utils/behandling';
 import { formatDate } from 'lib/utils/date';
@@ -18,7 +18,7 @@ export default function ForventetSaksbehandlingstid({ behandling }: Props) {
     return null;
   }
   const tekst =
-    forventetFerdigDato && isBefore(forventetFerdigDato, new Date())
+    forventetFerdigDato && isAfter(forventetFerdigDato, new Date())
       ? t('forside.duFårSvar', {
           date: formatDate(forventetFerdigDato),
         })
