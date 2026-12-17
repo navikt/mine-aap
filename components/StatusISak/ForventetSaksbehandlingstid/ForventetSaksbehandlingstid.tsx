@@ -14,6 +14,9 @@ export default function ForventetSaksbehandlingstid({ behandling }: Props) {
   const t = useTranslations('statusisak');
 
   const forventetFerdigDato = søknadbehandlingForventetFerdigbehandletDato(behandling);
+  if (!forventetFerdigDato) {
+    return null;
+  }
   const tekst =
     forventetFerdigDato && isBefore(forventetFerdigDato, new Date())
       ? t('forside.duFårSvar', {
