@@ -11,11 +11,7 @@ import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { hentUnleashContext } from 'lib/services/unleash/unleashContext';
 import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError } from 'lib/utils/api-fetch';
-import {
-  behandlingAktivStatus,
-  søknadbehandlingForventetFerdigbehandletDato,
-  åpenSøknadBehandling,
-} from 'lib/utils/behandling';
+import { behandlingAktivStatus, søknadbehandlingForventetFerdigbehandletDato } from 'lib/utils/behandling';
 import { formatDate } from 'lib/utils/date';
 import { sakTilSakVisningStatus } from 'lib/utils/sak';
 import { getTranslations } from 'next-intl/server';
@@ -42,6 +38,11 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
     return <LocalAlert status="error">{'Noe gikk galt ved henting av dokumenter'}</LocalAlert>;
   }
   const aktivSak = sakerMedBehandlinger.data.find((sak) => ['FOR_VEDTAK', 'LOPENDE'].includes(sak.ytelsesstatus));
+  const sisteSøknadsbehandling = aktivSak?.behandlinger
+    .filter((behandling) => behandling.behandlingType === 'SØKNAD')
+    .toSorted((a, b) => new Date(b.opprettet).getTime() - new Date(a.opprettet).getTime())
+    .at(0);
+  const statusNøkkel = sisteSøknadsbehandling && behandlingAktivStatus(sisteSøknadsbehandling);
 
   return (
     <VStack gap={'space-16'}>
@@ -51,23 +52,17 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       </Heading>
       <Metadata status={sakTilSakVisningStatus(aktivSak)} saksnummer={aktivSak?.saksnummer} />
       {!aktivSak && <SoknadLinkCard />}
-      {aktivSak?.behandlinger.filter(åpenSøknadBehandling).map((behandling) => {
-        if (rolloutGruppe === 'TILTAK') {
-          const statusNøkkel = behandlingAktivStatus(behandling);
-          return (
-            <BehandlingsLinkCard
-              key={behandling.behandlingReferanse}
-              href={`/aap/mine-aap/${locale}/oversikt/${aktivSak.saksnummer}/behandling/${behandling.behandlingReferanse}`}
-              title="Søknad om arbeidsavklaringspenger"
-              ferdigBehandlet={formatDate(søknadbehandlingForventetFerdigbehandletDato(behandling))}
-              status={statusNøkkel ? t(statusNøkkel) : undefined}
-            />
-          );
-        }
-
-        return <ForventetSaksbehandlingstid key={behandling.behandlingReferanse} behandling={behandling} />;
-      })}
-
+      {aktivSak && sisteSøknadsbehandling && rolloutGruppe === 'TILTAK' && (
+        <BehandlingsLinkCard
+          href={`/aap/mine-aap/${locale}/oversikt/${aktivSak.saksnummer}/behandling/${sisteSøknadsbehandling.behandlingReferanse}`}
+          title="Søknad om arbeidsavklaringspenger"
+          ferdigBehandlet={formatDate(søknadbehandlingForventetFerdigbehandletDato(sisteSøknadsbehandling))}
+          status={statusNøkkel ? t(statusNøkkel) : undefined}
+        />
+      )}
+      {sisteSøknadsbehandling && rolloutGruppe === 'KONTROLL' && (
+        <ForventetSaksbehandlingstid behandling={sisteSøknadsbehandling} />
+      )}
       <SnarveierLenkeliste />
       <DokumentWidget alleJournalposter={alleJournalposter.data} locale={locale} />
     </VStack>
