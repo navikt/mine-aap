@@ -56,7 +56,13 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         <BehandlingsLinkCard
           href={`/aap/mine-aap/${locale}/oversikt/${aktivSak.saksnummer}/behandling/${sisteSøknadsbehandling.behandlingReferanse}`}
           title="Søknad om arbeidsavklaringspenger"
-          ferdigBehandlet={formatDate(søknadbehandlingForventetFerdigbehandletDato(sisteSøknadsbehandling))}
+          ferdigBehandlet={
+            sisteSøknadsbehandling.avsluttet
+              ? ''
+              : t('behandlingLinkCard.svarDatoTekst', {
+                  dato: formatDate(søknadbehandlingForventetFerdigbehandletDato(sisteSøknadsbehandling)),
+                })
+          }
           status={statusNøkkel ? t(statusNøkkel) : undefined}
         />
       )}
