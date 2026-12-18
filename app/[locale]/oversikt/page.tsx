@@ -60,7 +60,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
           status={statusNøkkel ? t(statusNøkkel) : undefined}
         />
       )}
-      {sisteSøknadsbehandling && rolloutGruppe === 'KONTROLL' && (
+      {sisteSøknadsbehandling && !sisteSøknadsbehandling.avsluttet && rolloutGruppe === 'KONTROLL' && (
         <ForventetSaksbehandlingstid behandling={sisteSøknadsbehandling} />
       )}
       <SnarveierLenkeliste />
