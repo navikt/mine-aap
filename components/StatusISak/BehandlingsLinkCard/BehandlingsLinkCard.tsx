@@ -32,9 +32,7 @@ export function BehandlingsLinkCard({ href, title, ferdigBehandlet, status }: Be
         <LinkCardTitle as="h3" className={styles.title}>
           <LinkCardAnchor href={href}>{title}</LinkCardAnchor>
         </LinkCardTitle>
-        <LinkCardDescription className={styles.description}>
-          {t('svarDatoTekst')} {ferdigBehandlet}
-        </LinkCardDescription>
+        <LinkCardDescription className={styles.description}>{ferdigBehandlet}</LinkCardDescription>
         {status && (
           <LinkCardFooter className={styles.footer}>
             <Tag className={styles.status} variant="info" size="medium">

@@ -381,7 +381,7 @@
     },
     "behandlingLinkCard": {
       "tittel": "Under behandling",
-      "svarDatoTekst": "Du får svar innen "
+      "svarDatoTekst": "Du får svar innen {dato}"
     },
     "dokumentWidget": {
       "sisteDokumenterTittel": "3 siste dokumenter",
