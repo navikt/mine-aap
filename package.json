@@ -32,8 +32,8 @@
     "html-react-parser": "^5.2.17",
     "install": "^0.13.0",
     "jsdom": "^26.1.0",
-    "next": "16.4.6",
-    "next-intl": "4.16.2",
+    "next": "16.5.1",
+    "next-intl": "4.17.3",
     "node-cache": "^5.1.2",
     "pino": "10.4.0",
     "react": "19.3.1",
@@ -42,7 +42,7 @@
     "unleash-client": "6.12.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.11",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "^16.3.3",
@@ -54,7 +54,7 @@
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/coverage-v8": "4.1.12",
     "json-diff": "^1.0.6",
-    "lefthook": "2.2.4",
+    "lefthook": "2.3.3",
     "openapi-typescript": "7.13.0",
     "patch-package": "^8.0.1",
     "typescript": "^5.9.3",
