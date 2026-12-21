@@ -1,4 +1,3 @@
-import { PageBlock } from '@navikt/ds-react/Page';
 import { redirect } from 'i18n/routing';
 import { unleashService } from 'lib/services/unleash/unleashService';
 import type { ReactNode } from 'react';
@@ -14,9 +13,5 @@ export default async function OversiktLayout({
   if (!unleashService.isEnabled('StatusISakLansering')) {
     redirect({ href: '/', locale });
   }
-  return (
-    <PageBlock width="md" gutters>
-      {children}
-    </PageBlock>
-  );
+  return <>{children}</>;
 }

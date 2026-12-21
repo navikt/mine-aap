@@ -2,7 +2,6 @@ import { Alert, BodyShort, Heading } from '@navikt/ds-react';
 import { Card } from 'components/Card/Card';
 import { ClientButton } from 'components/ClientButton';
 import { DokumentoversiktMedDatafetching } from 'components/DokumentoversiktNy/DokumentoversiktMedDatafetching';
-import { ForsideIngress } from 'components/Forside/Ingress/ForsideIngress';
 import { Meldekortlenke } from 'components/Meldekortlenke/Meldekortlenke';
 import { NyttigÅViteServer } from 'components/NyttigÅVite/NyttigÅViteServer';
 import { PageComponentFlexContainer } from 'components/PageComponentFlexContainer/PageComponentFlexContainer';
@@ -42,12 +41,9 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
           { label: 'AAP', href: `/aap/mine-aap/` },
         ]}
       />
-      <PageComponentFlexContainer>
-        <Heading level="1" size="large" spacing>
-          {t('appTittelMedSkille')}
-        </Heading>
-        <ForsideIngress>{t('appIngress')}</ForsideIngress>
-      </PageComponentFlexContainer>
+      <Heading level={'1'} size={'xlarge'} spacing>
+        {t('appTittelMedSkille')}
+      </Heading>
 
       {isError(søknader) && (
         <PageComponentFlexContainer>
