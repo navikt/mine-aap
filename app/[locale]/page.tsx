@@ -30,24 +30,8 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   }
   const [søknader, alleJournalposter] = await Promise.all([hentSøknader(), hentAlleJournalposter()]);
 
-  if (isError(søknader) || isError(alleJournalposter)) {
-    return (
-      <VStack gap={'space-16'}>
-        <Breadcrumbs
-          breadcrumbItems={[
-            { label: 'Min side', href: getRequiredEnv('MIN_SIDE') },
-            { label: 'AAP', href: `/aap/mine-aap/` },
-          ]}
-        />
-        <Heading level={'1'} size={'xlarge'} spacing>
-          {t('appTittelMedSkille')}
-        </Heading>
-        <LocalAlert status="error">{'Noe gikk galt ved henting av søknader eller dokumenter'}</LocalAlert>
-      </VStack>
-    );
-  }
-
-  const sisteSøknadInnsendingNy = søknader.data[0];
+  const isFetchError = isError(søknader) || isError(alleJournalposter);
+  const sisteSøknadInnsendingNy = isSuccess(søknader) ? søknader.data[0] : null;
   return (
     <VStack gap={'space-16'}>
       <Breadcrumbs
@@ -56,14 +40,22 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
           { label: 'AAP', href: `/aap/mine-aap/` },
         ]}
       />
+
       <Heading level={'1'} size={'xlarge'} spacing>
         {t('appTittelMedSkille')}
       </Heading>
 
+      {isFetchError && (
+        <LocalAlert status="error">{'Noe gikk galt ved henting av søknader eller dokumenter'}</LocalAlert>
+      )}
+
       {sisteSøknadInnsendingNy && <BehandlingInfoCard mottattDato={sisteSøknadInnsendingNy.mottattDato} />}
+
       <SnarveierLenkeliste />
+
       <ArenaLenkeliste />
-      <DokumentWidget alleJournalposter={alleJournalposter.data} locale={locale} />
+
+      {isSuccess(alleJournalposter) && <DokumentWidget alleJournalposter={alleJournalposter.data} locale={locale} />}
     </VStack>
   );
 };
