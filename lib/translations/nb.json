@@ -383,6 +383,13 @@
       "beskrivelse": "Trenger du hjelp fra Nav på grunn av sykdom eller skade, kan AAP være aktuelt for deg.",
       "sokLabel": "Søk her",
       "lesMerLabel": "Les mer om AAP"
+    },
+    "arenaLenkeliste": {
+      "tittel": "Søknader",
+      "innsendteSøknader": "Dine innsendte søknader",
+      "naarViHarFaattEnSoknad": "Når vi har fått en søknad",
+      "saksbehandlingstider": "Saksbehandlingstider",
+      "sokPaaNytt": "Søk på nytt"
     }
   }
 }
