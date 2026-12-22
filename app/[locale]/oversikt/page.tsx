@@ -1,5 +1,5 @@
 import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
-import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingsLinkCard/BehandlingsLinkCard';
+import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingLinkCard/BehandlingsLinkCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
 import ForventetSaksbehandlingstid from 'components/StatusISak/ForventetSaksbehandlingstid/ForventetSaksbehandlingstid';

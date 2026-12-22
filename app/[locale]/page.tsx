@@ -1,15 +1,12 @@
-import { Alert, BodyShort, Heading } from '@navikt/ds-react';
-import { Card } from 'components/Card/Card';
-import { ClientButton } from 'components/ClientButton';
-import { DokumentoversiktMedDatafetching } from 'components/DokumentoversiktNy/DokumentoversiktMedDatafetching';
-import { Meldekortlenke } from 'components/Meldekortlenke/Meldekortlenke';
-import { NyttigÅViteServer } from 'components/NyttigÅVite/NyttigÅViteServer';
-import { PageComponentFlexContainer } from 'components/PageComponentFlexContainer/PageComponentFlexContainer';
-import { SoknadMedDatafetching } from 'components/Soknad/SoknadMedDatafetching';
+import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
+import { BehandlingInfoCard } from 'components/StatusISak/BehandlingInfoCard/BehandlingInfoCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
+import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
+import { SnarveierLenkeliste } from 'components/StatusISak/Snarveier/SnarveierLenkeliste';
 import { redirect } from 'i18n/routing';
 import { harLøpendeArenaVedtak } from 'lib/services/apiInternServiceNew';
 import { hentSøknader } from 'lib/services/innsendingService';
+import { hentAlleJournalposter } from 'lib/services/oppslagService';
 import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError, isSuccess } from 'lib/utils/api-fetch';
 import { getRequiredEnv } from 'lib/utils/environments';
@@ -30,11 +27,18 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       });
     }
   }
-  const søknader = await hentSøknader();
+  const [søknader, alleJournalposter] = await Promise.all([hentSøknader(), hentAlleJournalposter()]);
 
-  const sisteSøknadInnsendingNy = isSuccess(søknader) ? søknader.data[0] : null;
+  if (isError(søknader)) {
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av søknader'}</LocalAlert>;
+  }
+  if (isError(alleJournalposter)) {
+    return <LocalAlert status="error">{'Noe gikk galt ved henting av dokumenter'}</LocalAlert>;
+  }
+
+  const sisteSøknadInnsendingNy = søknader.data[0];
   return (
-    <div>
+    <VStack gap={'space-16'}>
       <Breadcrumbs
         breadcrumbItems={[
           { label: 'Min side', href: getRequiredEnv('MIN_SIDE') },
@@ -45,57 +49,10 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         {t('appTittelMedSkille')}
       </Heading>
 
-      {isError(søknader) && (
-        <PageComponentFlexContainer>
-          <Alert variant={'error'}>{t('dineSøknader.noeGikkGalt')}</Alert>
-        </PageComponentFlexContainer>
-      )}
-
-      {sisteSøknadInnsendingNy && (
-        <>
-          <PageComponentFlexContainer subtleBackground>
-            <Heading level="2" size="medium" spacing>
-              {t('minSisteSøknad.heading')}
-            </Heading>
-            <Card>
-              <SoknadMedDatafetching søknad={sisteSøknadInnsendingNy} />
-            </Card>
-          </PageComponentFlexContainer>
-          <Meldekortlenke />
-        </>
-      )}
-      {!sisteSøknadInnsendingNy && (
-        <>
-          <DokumentoversiktMedDatafetching />
-          <Meldekortlenke />
-          <PageComponentFlexContainer>
-            <Heading level="2" size="medium" spacing>
-              {t('forside.ettersendelse.tittel')}
-            </Heading>
-            <Card subtleBlue>
-              <BodyShort spacing>{t('forside.ettersendelse.tekst')}</BodyShort>
-              <ClientButton url="/ettersendelse" text={t('forside.ettersendelse.knapp')}></ClientButton>
-            </Card>
-          </PageComponentFlexContainer>
-        </>
-      )}
-      <PageComponentFlexContainer>
-        <NyttigÅViteServer />
-      </PageComponentFlexContainer>
-      <PageComponentFlexContainer>
-        <Heading level="2" size="medium" spacing>
-          {t('forside.endretSituasjon.heading')}
-        </Heading>
-        <Card subtleBlue>
-          <BodyShort spacing>{t('forside.endretSituasjon.tekst')}</BodyShort>
-          <ClientButton
-            url="https://innboks.nav.no/s/beskjed-til-oss?category=Endring-aap"
-            text={t('forside.endretSituasjon.knapp')}
-          ></ClientButton>
-        </Card>
-      </PageComponentFlexContainer>
-      {sisteSøknadInnsendingNy && <DokumentoversiktMedDatafetching />}
-    </div>
+      {sisteSøknadInnsendingNy && <BehandlingInfoCard mottattDato={sisteSøknadInnsendingNy.mottattDato} />}
+      <SnarveierLenkeliste />
+      <DokumentWidget alleJournalposter={alleJournalposter.data} locale={locale} />
+    </VStack>
   );
 };
 

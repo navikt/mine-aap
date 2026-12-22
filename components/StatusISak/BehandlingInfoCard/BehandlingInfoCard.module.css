@@ -1,0 +1,29 @@
+.card {
+  position: relative;
+  padding: var(--ax-space-24);
+  outline: none;
+  background-color: var(--ax-brand-blue-200);
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--ax-space-4);
+  background-color: var(--ax-bg-brand-blue-strong-hover);
+}
+
+.status {
+  max-inline-size: 100%;
+  background-color: #176787;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .card::before {
+    background-color: CanvasText;
+  }
+}

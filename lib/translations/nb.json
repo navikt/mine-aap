@@ -16,24 +16,10 @@
       "tekst": "Når vi har mottatt en søknad (åpnes i ny fane)",
       "link": "https://www.nav.no/aap#etter-soknad"
     },
-    "ettersendelse": {
-      "tittel": "Ettersending",
-      "tekst": "Er det noe mer du vil ettersende til din AAP-sak, så kan du gjøre det her.",
-      "knapp": "Ettersend dokumenter"
-    },
     "endring": {
       "heading": "Vil du melde fra om en endring i din situasjon?",
       "tekst": "Her kan du gi beskjed om endringer og gi oss opplysninger du mener er viktig for saken din. Hvis du har en aktivitetsplan, benytter du denne.",
       "knapp": "Meld endring"
-    },
-    "endretSituasjon": {
-      "heading": "Situasjonen min har endret seg",
-      "tekst": "Her kan du gi beskjed om endringer og gi oss opplysninger du mener er viktig for saken din. Hvis du har en aktivitetsplan, benytter du denne.",
-      "knapp": "Meld endring"
-    },
-    "meldekort": {
-      "heading": "Meldekort",
-      "tekst": "Se, sende, eller endre meldekort"
     }
   },
   "minSisteSøknad": {
@@ -197,11 +183,6 @@
   "logoutModal": {
     "title": "Du har blitt logget ut",
     "buttonText": "Logg inn på nytt"
-  },
-  "nyttigÅVite": {
-    "title": "Nyttig å vite",
-    "saksbehandlingstider": "Forventede saksbehandlingstider (åpnes i ny fane)",
-    "søknader": "Alle dine innsendte søknader"
   },
   "dokumentOversikt": {
     "sorter": {
@@ -377,6 +358,11 @@
       "ettersendDokumentasjon": "Ettersend dokumentasjon",
       "meldFraOmEndring": "Meld fra om endring",
       "sendKlage": "Send klage"
+    },
+    "behandlingInfoCard": {
+      "tittel": "Søknad om arbeidsavklaringspenger",
+      "mottattDatoTekst": "Mottatt {dato}",
+      "statusTag": "Søknad mottatt"
     },
     "behandlingLinkCard": {
       "tittel": "Under behandling",

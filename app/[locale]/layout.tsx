@@ -50,7 +50,7 @@ export default async function LocaleLayout({
         <Decorator.Header />
         <NextIntlClientProvider messages={messages}>
           <NavDecorator>
-            <PageBlock width="md" gutters>
+            <PageBlock as={'main'} width="md" gutters>
               {children}
             </PageBlock>
           </NavDecorator>

@@ -32,7 +32,7 @@ export const SnarveierLenkeliste = () => {
               <UploadIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/ettersendelse">
+              <LinkCardAnchor className={styles.title} href="/aap/mine-aap/ettersendelse">
                 {t('ettersendDokumentasjon')}
               </LinkCardAnchor>
             </LinkCardTitle>
