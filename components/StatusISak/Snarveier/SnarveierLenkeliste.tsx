@@ -1,10 +1,9 @@
 import { CalendarIcon, TasklistSendIcon, UploadIcon } from '@navikt/aksel-icons';
 import { Heading } from '@navikt/ds-react';
 import { LinkCard, LinkCardAnchor, LinkCardIcon, LinkCardTitle } from '@navikt/ds-react/LinkCard';
+import { getRequiredEnv } from 'lib/utils/environments';
 import { useTranslations } from 'next-intl';
 import styles from './SnarveierLenkeliste.module.css';
-
-//TODO: Legge inn riktige URLer
 
 export const SnarveierLenkeliste = () => {
   const t = useTranslations('statusisak.snarveier');
@@ -21,7 +20,7 @@ export const SnarveierLenkeliste = () => {
               <CalendarIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
+              <LinkCardAnchor className={styles.title} href={getRequiredEnv('MELDEKORT_URL')}>
                 {t('meldekort')}
               </LinkCardAnchor>
             </LinkCardTitle>
@@ -33,7 +32,7 @@ export const SnarveierLenkeliste = () => {
               <UploadIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
+              <LinkCardAnchor className={styles.title} href="/ettersendelse">
                 {t('ettersendDokumentasjon')}
               </LinkCardAnchor>
             </LinkCardTitle>
@@ -45,7 +44,10 @@ export const SnarveierLenkeliste = () => {
               <TasklistSendIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
+              <LinkCardAnchor
+                className={styles.title}
+                href="https://innboks.nav.no/s/beskjed-til-oss?category=Endring-aap"
+              >
                 {t('meldFraOmEndring')}
               </LinkCardAnchor>
             </LinkCardTitle>
@@ -57,7 +59,7 @@ export const SnarveierLenkeliste = () => {
               <TasklistSendIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
+              <LinkCardAnchor className={styles.title} href="https://www.nav.no/aap#klage">
                 {t('sendKlage')}
               </LinkCardAnchor>
             </LinkCardTitle>
