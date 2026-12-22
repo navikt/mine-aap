@@ -19,6 +19,19 @@ export function DokumentWidget({ alleJournalposter, locale }: Props) {
     .sort((a, b) => new Date(b.sorteringsdato).getTime() - new Date(a.sorteringsdato).getTime())
     .slice(0, 3);
 
+  if (sisteJournalposter.length === 0) {
+    return (
+      <section className={styles.widget} aria-labelledby={headingId}>
+        <Heading id={headingId} level="2" size="xsmall" className={styles.heading}>
+          {t('ingenDokumenterTittel')}
+        </Heading>
+        <Link className={styles.link} href={`/${locale}/dokumenter/`}>
+          {t('seAlleDokumenter')}
+        </Link>
+      </section>
+    );
+  }
+
   return (
     <section className={styles.widget} aria-labelledby={headingId}>
       <Heading id={headingId} level="2" size="xsmall" className={styles.heading}>

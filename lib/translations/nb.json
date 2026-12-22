@@ -339,7 +339,8 @@
         "sendtTilTitle": "Sendt til",
         "datoTitle": "Dato opprettet",
         "temaTitle": "Tema",
-        "finnerIkkeDokument": "Kunne ikke finne dokument"
+        "finnerIkkeDokument": "Kunne ikke finne dokument",
+        "ingenDokumenter": "Ingen dokumenter funnet"
       }
     },
     "metadata": {
@@ -370,6 +371,7 @@
     },
     "dokumentWidget": {
       "sisteDokumenterTittel": "3 siste dokumenter",
+      "ingenDokumenterTittel": "Dokumenter",
       "seAlleDokumenter": "Se alle dokumenter"
     },
     "forventetSaksbehandlingstid": "Du kan forvente svar på søknaden din innen {dato}",
