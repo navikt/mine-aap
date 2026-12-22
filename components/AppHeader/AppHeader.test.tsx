@@ -8,7 +8,7 @@ describe('AppHeader', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Arbeidsavklarings­penger',
+        name: 'Arbeidsavklarings­penger (AAP)',
       })
     ).toBeVisible();
   });
