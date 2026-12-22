@@ -14,7 +14,7 @@ interface Props {
 
 export const Breadcrumbs = ({ breadcrumbItems }: Props) => {
   return (
-    <nav className={styles.breadcrumb} aria-label="breadcrumb">
+    <nav aria-label="breadcrumb">
       <ol className={styles.breadcrumbList}>
         {breadcrumbItems.map(({ href, label }) => (
           <li className={styles.breadcrumbItem} key={href}>
