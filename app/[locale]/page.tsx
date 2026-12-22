@@ -1,5 +1,6 @@
 import { Heading, VStack } from '@navikt/ds-react';
 import { FetchErrorAlert } from 'components/FetchErrorAlert/FetchErrorAlert';
+import { SidenErOppdatert } from 'components/SidenErOppdatert/SidenErOppdatert';
 import { ArenaLenkeliste } from 'components/StatusISak/ArenaLenkeliste/ArenaLenkeliste';
 import { BehandlingInfoCard } from 'components/StatusISak/BehandlingInfoCard/BehandlingInfoCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
@@ -45,6 +46,8 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       <Heading level={'1'} size={'xlarge'} spacing>
         {t('appTittelMedSkille')}
       </Heading>
+
+      <SidenErOppdatert />
 
       {isFetchError && <FetchErrorAlert message={'Noe gikk galt ved henting av søknader eller dokumenter'} />}
 
