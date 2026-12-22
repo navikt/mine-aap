@@ -1,7 +1,6 @@
 {
   "appTittel": "Mine arbeidsavklarings{shy}penger",
-  "appTittelMedSkille": "Mine arbeidsavklarings­penger",
-  "appIngress": "Se status på søknaden din, se innsendte dokumenter, ettersend dokumenter eller gi beskjed om eventuelle endringer.",
+  "appTittelMedSkille": "Arbeidsavklarings­penger (AAP)",
   "forside": {
     "heading": "Velkommen til Mine AAP!",
     "introListe": {
@@ -17,24 +16,10 @@
       "tekst": "Når vi har mottatt en søknad (åpnes i ny fane)",
       "link": "https://www.nav.no/aap#etter-soknad"
     },
-    "ettersendelse": {
-      "tittel": "Ettersending",
-      "tekst": "Er det noe mer du vil ettersende til din AAP-sak, så kan du gjøre det her.",
-      "knapp": "Ettersend dokumenter"
-    },
     "endring": {
       "heading": "Vil du melde fra om en endring i din situasjon?",
       "tekst": "Her kan du gi beskjed om endringer og gi oss opplysninger du mener er viktig for saken din. Hvis du har en aktivitetsplan, benytter du denne.",
       "knapp": "Meld endring"
-    },
-    "endretSituasjon": {
-      "heading": "Situasjonen min har endret seg",
-      "tekst": "Her kan du gi beskjed om endringer og gi oss opplysninger du mener er viktig for saken din. Hvis du har en aktivitetsplan, benytter du denne.",
-      "knapp": "Meld endring"
-    },
-    "meldekort": {
-      "heading": "Meldekort",
-      "tekst": "Se, sende, eller endre meldekort"
     }
   },
   "minSisteSøknad": {
@@ -199,11 +184,6 @@
     "title": "Du har blitt logget ut",
     "buttonText": "Logg inn på nytt"
   },
-  "nyttigÅVite": {
-    "title": "Nyttig å vite",
-    "saksbehandlingstider": "Forventede saksbehandlingstider (åpnes i ny fane)",
-    "søknader": "Alle dine innsendte søknader"
-  },
   "dokumentOversikt": {
     "sorter": {
       "label": "Sorter etter",
@@ -257,6 +237,10 @@
     "forside": {
       "duFårSvar": "Du kan forvente svar innen {date}",
       "duFårSvarForsinket": "Søknadsbehandlingen er forsinket."
+    },
+    "dokumentside": {
+      "tittel": "Dokumenter",
+      "ingress": "Her ser du alle dokumenter i AAP-saken din."
     },
     "soknadMottatt": {
       "tittel": {
@@ -359,7 +343,8 @@
         "sendtTilTitle": "Sendt til",
         "datoTitle": "Dato opprettet",
         "temaTitle": "Tema",
-        "finnerIkkeDokument": "Kunne ikke finne dokument"
+        "finnerIkkeDokument": "Kunne ikke finne dokument",
+        "ingenDokumenter": "Ingen dokumenter funnet"
       }
     },
     "metadata": {
@@ -379,12 +364,18 @@
       "meldFraOmEndring": "Meld fra om endring",
       "sendKlage": "Send klage"
     },
+    "behandlingInfoCard": {
+      "tittel": "Søknad om arbeidsavklaringspenger",
+      "mottattDatoTekst": "Mottatt {dato}",
+      "statusTag": "Søknad mottatt"
+    },
     "behandlingLinkCard": {
       "tittel": "Under behandling",
       "svarDatoTekst": "Du får svar innen {dato}"
     },
     "dokumentWidget": {
       "sisteDokumenterTittel": "3 siste dokumenter",
+      "ingenDokumenterTittel": "Dokumenter",
       "seAlleDokumenter": "Se alle dokumenter"
     },
     "forventetSaksbehandlingstid": "Du kan forvente svar på søknaden din innen {dato}",
@@ -398,6 +389,13 @@
       "beskrivelse": "Trenger du hjelp fra Nav på grunn av sykdom eller skade, kan AAP være aktuelt for deg.",
       "sokLabel": "Søk her",
       "lesMerLabel": "Les mer om AAP"
+    },
+    "arenaLenkeliste": {
+      "tittel": "Søknader",
+      "innsendteSøknader": "Dine innsendte søknader",
+      "naarViHarFaattEnSoknad": "Når vi har fått en søknad",
+      "saksbehandlingstider": "Saksbehandlingstider",
+      "sokPaaNytt": "Søk på nytt"
     }
   }
 }

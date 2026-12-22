@@ -18,7 +18,7 @@ export function ListItem({ journalpost, locale }: Props) {
 
   return (
     <li className={styles.item}>
-      <Link className={styles.link} href={`/${locale}/oversikt/dokumenter/${journalpost.journalpostId}/`}>
+      <Link className={styles.link} href={`/${locale}/dokumenter/${journalpost.journalpostId}/`}>
         <span className={styles.metadata}>
           <time dateTime={journalpost.opprettet}>{dato}</time>
           {(avsender || mottaker) && (

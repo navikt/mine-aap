@@ -1,5 +1,6 @@
-import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
-import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingsLinkCard/BehandlingsLinkCard';
+import { Heading, VStack } from '@navikt/ds-react';
+import { FetchErrorAlert } from 'components/FetchErrorAlert/FetchErrorAlert';
+import { BehandlingsLinkCard } from 'components/StatusISak/BehandlingLinkCard/BehandlingsLinkCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
 import ForventetSaksbehandlingstid from 'components/StatusISak/ForventetSaksbehandlingstid/ForventetSaksbehandlingstid';
@@ -32,10 +33,10 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
     unleashContext.userId && unleashService.isEnabled('StatusISak', unleashContext) ? 'TILTAK' : 'KONTROLL';
 
   if (isError(sakerMedBehandlinger)) {
-    return <LocalAlert status="error">{'Noe gikk galt ved henting av behandlinger'}</LocalAlert>;
+    return <FetchErrorAlert message={'Noe gikk galt ved henting av behandlinger'} />;
   }
   if (isError(alleJournalposter)) {
-    return <LocalAlert status="error">{'Noe gikk galt ved henting av dokumenter'}</LocalAlert>;
+    return <FetchErrorAlert message={'Noe gikk galt ved henting av dokumenter'} />;
   }
   const aktivSak = sakerMedBehandlinger.data.find((sak) => ['FOR_VEDTAK', 'LOPENDE'].includes(sak.ytelsesstatus));
   const sisteSøknadsbehandling = aktivSak?.behandlinger

@@ -1,4 +1,5 @@
 import '@navikt/ds-css';
+import { PageBlock } from '@navikt/ds-react/Page';
 import { fetchDecoratorReact } from '@navikt/nav-dekoratoren-moduler/ssr';
 import Faro from 'components/frontendobservability/faro';
 import { NavDecorator } from 'components/NavDecorator/NavDecorator';
@@ -49,7 +50,9 @@ export default async function LocaleLayout({
         <Decorator.Header />
         <NextIntlClientProvider messages={messages}>
           <NavDecorator>
-            <main>{children}</main>
+            <PageBlock as={'main'} width="md" gutters>
+              {children}
+            </PageBlock>
           </NavDecorator>
         </NextIntlClientProvider>
         <Decorator.Footer />

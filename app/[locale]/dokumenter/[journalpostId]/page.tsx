@@ -1,4 +1,5 @@
-import { Box, LocalAlert, VStack } from '@navikt/ds-react';
+import { Box, VStack } from '@navikt/ds-react';
+import { FetchErrorAlert } from 'components/FetchErrorAlert/FetchErrorAlert';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import DokumentNotFound from 'components/StatusISak/Dokumentvisning/DokumentNotFound/DokumentNotFound';
 import SingleJournalpost from 'components/StatusISak/Dokumentvisning/SingleJournalpost';
@@ -16,7 +17,7 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
   const alleJournalposter = await hentAlleJournalposter();
 
   if (isError(alleJournalposter)) {
-    return <LocalAlert status="error">Noe gikk galt ved henting av dokumenter</LocalAlert>;
+    return <FetchErrorAlert message={'Noe gikk galt ved henting av dokumenter'} />;
   }
 
   const journalpost = alleJournalposter.data.find((item) => item.journalpostId === journalpostId);
@@ -27,8 +28,8 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
         <Breadcrumbs
           breadcrumbItems={[
             { label: 'Min side', href: '/minside' },
-            { label: 'AAP', href: `/aap/mine-aap/${locale}/oversikt/` },
-            { label: 'Dokumenter', href: `/aap/mine-aap/${locale}/oversikt/dokumenter/` },
+            { label: 'AAP', href: `/aap/mine-aap/${locale}/` },
+            { label: 'Dokumenter', href: `/aap/mine-aap/${locale}/dokumenter/` },
           ]}
         />
         {journalpost ? <SingleJournalpost journalpost={journalpost} /> : <DokumentNotFound />}
