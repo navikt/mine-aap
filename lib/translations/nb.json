@@ -238,6 +238,10 @@
       "duFårSvar": "Du kan forvente svar innen {date}",
       "duFårSvarForsinket": "Søknadsbehandlingen er forsinket."
     },
+    "dokumentside": {
+      "tittel": "Dokumenter",
+      "ingress": "Her ser du alle dokumenter i AAP-saken din."
+    },
     "soknadMottatt": {
       "tittel": {
         "fullført": "Søknaden din er mottatt"
