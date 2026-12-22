@@ -27,8 +27,8 @@ export default async function Page({ params }: { params: Promise<PageParams> }) 
         <Breadcrumbs
           breadcrumbItems={[
             { label: 'Min side', href: '/minside' },
-            { label: 'AAP', href: `/aap/mine-aap/${locale}/oversikt/` },
-            { label: 'Dokumenter', href: `/aap/mine-aap/${locale}/oversikt/dokumenter/` },
+            { label: 'AAP', href: `/aap/mine-aap/${locale}/` },
+            { label: 'Dokumenter', href: `/aap/mine-aap/${locale}/dokumenter/` },
           ]}
         />
         {journalpost ? <SingleJournalpost journalpost={journalpost} /> : <DokumentNotFound />}

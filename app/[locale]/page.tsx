@@ -29,11 +29,21 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   }
   const [søknader, alleJournalposter] = await Promise.all([hentSøknader(), hentAlleJournalposter()]);
 
-  if (isError(søknader)) {
-    return <LocalAlert status="error">{'Noe gikk galt ved henting av søknader'}</LocalAlert>;
-  }
-  if (isError(alleJournalposter)) {
-    return <LocalAlert status="error">{'Noe gikk galt ved henting av dokumenter'}</LocalAlert>;
+  if (isError(søknader) || isError(alleJournalposter)) {
+    return (
+      <VStack gap={'space-16'}>
+        <Breadcrumbs
+          breadcrumbItems={[
+            { label: 'Min side', href: getRequiredEnv('MIN_SIDE') },
+            { label: 'AAP', href: `/aap/mine-aap/` },
+          ]}
+        />
+        <Heading level={'1'} size={'xlarge'} spacing>
+          {t('appTittelMedSkille')}
+        </Heading>
+        <LocalAlert status="error">{'Noe gikk galt ved henting av søknader eller dokumenter'}</LocalAlert>
+      </VStack>
+    );
   }
 
   const sisteSøknadInnsendingNy = søknader.data[0];

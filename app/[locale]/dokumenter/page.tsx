@@ -21,7 +21,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
       <Breadcrumbs
         breadcrumbItems={[
           { label: 'Min side', href: '/minside' },
-          { label: 'AAP', href: '/aap/mine-aap/nb/oversikt/' },
+          { label: 'AAP', href: `/aap/mine-aap/${locale}/` },
         ]}
       />
       <Heading level={'1'} size={'xlarge'}>

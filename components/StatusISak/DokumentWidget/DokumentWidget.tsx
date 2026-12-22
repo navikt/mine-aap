@@ -25,7 +25,7 @@ export function DokumentWidget({ alleJournalposter, locale }: Props) {
         {t('sisteDokumenterTittel')}
       </Heading>
       <DokumentList alleJournalposter={sisteJournalposter} locale={locale} />
-      <Link className={styles.link} href={`/${locale}/oversikt/dokumenter/`}>
+      <Link className={styles.link} href={`/${locale}/dokumenter/`}>
         {t('seAlleDokumenter')}
       </Link>
     </section>
