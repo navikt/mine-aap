@@ -1,4 +1,5 @@
-import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
+import { Heading, VStack } from '@navikt/ds-react';
+import { FetchErrorAlert } from 'components/FetchErrorAlert/FetchErrorAlert';
 import { ArenaLenkeliste } from 'components/StatusISak/ArenaLenkeliste/ArenaLenkeliste';
 import { BehandlingInfoCard } from 'components/StatusISak/BehandlingInfoCard/BehandlingInfoCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
@@ -45,9 +46,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         {t('appTittelMedSkille')}
       </Heading>
 
-      {isFetchError && (
-        <LocalAlert status="error">{'Noe gikk galt ved henting av søknader eller dokumenter'}</LocalAlert>
-      )}
+      {isFetchError && <FetchErrorAlert message={'Noe gikk galt ved henting av søknader eller dokumenter'} />}
 
       {sisteSøknadInnsendingNy && <BehandlingInfoCard mottattDato={sisteSøknadInnsendingNy.mottattDato} />}
 

@@ -1,4 +1,5 @@
-import { BodyLong, Heading, LocalAlert, VStack } from '@navikt/ds-react';
+import { BodyLong, Heading, VStack } from '@navikt/ds-react';
+import { FetchErrorAlert } from 'components/FetchErrorAlert/FetchErrorAlert';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentList } from 'components/StatusISak/Dokumentvisning/DokumentList/DokumentList';
 import IngenDokumenter from 'components/StatusISak/Dokumentvisning/DokumentNotFound/IngenDokumenter';
@@ -15,7 +16,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const alleJournalposter = await hentAlleJournalposter();
 
   if (isError(alleJournalposter)) {
-    return <LocalAlert status="error">{'Noe gikk galt ved henting av dokumenter'}</LocalAlert>;
+    return <FetchErrorAlert message={'Noe gikk galt ved henting av dokumenter'} />;
   }
 
   const ingenDokumenter = alleJournalposter.data?.length === 0;
