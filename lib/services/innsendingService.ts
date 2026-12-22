@@ -23,8 +23,7 @@ const innsendingAudience = process.env.INNSENDING_AUDIENCE ?? '';
 
 export async function hentSøknader(): Promise<FetchResponse<SoknadMedEttersendingerResponse>> {
   if (isMock()) {
-    // return { type: 'SUCCESS', status: 200, data: mockSøknerMedEttersending };
-    return { type: 'ERROR', status: 500, apiException: { message: 'neineine' } };
+    return { type: 'SUCCESS', status: 200, data: mockSøknerMedEttersending };
   }
   const url = `${innsendingApiBaseUrl}/innsending/søknadmedettersendinger`;
   const res = await fetchProxy<SoknadMedEttersendingerResponse>(url, innsendingAudience, 'GET');
