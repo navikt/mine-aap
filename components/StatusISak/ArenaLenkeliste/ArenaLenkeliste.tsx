@@ -1,18 +1,18 @@
 import { CalendarIcon, TasklistSendIcon, UploadIcon } from '@navikt/aksel-icons';
 import { Heading } from '@navikt/ds-react';
 import { LinkCard, LinkCardAnchor, LinkCardIcon, LinkCardTitle } from '@navikt/ds-react/LinkCard';
-import { useTranslations } from 'next-intl';
+import { getRequiredEnv } from 'lib/utils/environments';
+import { useLocale, useTranslations } from 'next-intl';
 import styles from './ArenaLenkeliste.module.css';
 
-//TODO: Legge inn riktige URLer
-
 export const ArenaLenkeliste = () => {
-  const t = useTranslations('statusisak.arenaLenkeliste');
+  const locale = useLocale();
+  const t = useTranslations('');
 
   return (
     <section className={styles.container}>
-      <Heading size="xsmall" level="4" className={styles.heading}>
-        {t('tittel')}
+      <Heading size="xsmall" level="2" className={styles.heading}>
+        {t('statusisak.arenaLenkeliste.tittel')}
       </Heading>
       <ul className={styles.list}>
         <li>
@@ -21,8 +21,8 @@ export const ArenaLenkeliste = () => {
               <CalendarIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
-                {t('innsendteSøknader')}
+              <LinkCardAnchor className={styles.title} href={`/aap/mine-aap/${locale}/soknader/`}>
+                {t('statusisak.arenaLenkeliste.innsendteSøknader')}
               </LinkCardAnchor>
             </LinkCardTitle>
           </LinkCard>
@@ -33,8 +33,8 @@ export const ArenaLenkeliste = () => {
               <UploadIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
-                {t('naarViHarFaattEnSoknad')}
+              <LinkCardAnchor className={styles.title} href={t('forside.mottattSøknad.link')}>
+                {t('statusisak.arenaLenkeliste.naarViHarFaattEnSoknad')}
               </LinkCardAnchor>
             </LinkCardTitle>
           </LinkCard>
@@ -45,8 +45,11 @@ export const ArenaLenkeliste = () => {
               <TasklistSendIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
-                {t('saksbehandlingstider')}
+              <LinkCardAnchor
+                className={styles.title}
+                href="https://www.nav.no/saksbehandlingstider#arbeidsavklaringspenger-aap"
+              >
+                {t('statusisak.arenaLenkeliste.saksbehandlingstider')}
               </LinkCardAnchor>
             </LinkCardTitle>
           </LinkCard>
@@ -57,8 +60,8 @@ export const ArenaLenkeliste = () => {
               <TasklistSendIcon aria-hidden />
             </LinkCardIcon>
             <LinkCardTitle>
-              <LinkCardAnchor className={styles.title} href="/eksempel">
-                {t('sokPaaNytt')}
+              <LinkCardAnchor className={styles.title} href={getRequiredEnv('SOKNAD_URL')}>
+                {t('statusisak.arenaLenkeliste.sokPaaNytt')}
               </LinkCardAnchor>
             </LinkCardTitle>
           </LinkCard>

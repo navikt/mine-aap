@@ -1,4 +1,5 @@
 import { Heading, LocalAlert, VStack } from '@navikt/ds-react';
+import { ArenaLenkeliste } from 'components/StatusISak/ArenaLenkeliste/ArenaLenkeliste';
 import { BehandlingInfoCard } from 'components/StatusISak/BehandlingInfoCard/BehandlingInfoCard';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { DokumentWidget } from 'components/StatusISak/DokumentWidget/DokumentWidget';
@@ -61,6 +62,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
 
       {sisteSøknadInnsendingNy && <BehandlingInfoCard mottattDato={sisteSøknadInnsendingNy.mottattDato} />}
       <SnarveierLenkeliste />
+      <ArenaLenkeliste />
       <DokumentWidget alleJournalposter={alleJournalposter.data} locale={locale} />
     </VStack>
   );
