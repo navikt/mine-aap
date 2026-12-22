@@ -2,6 +2,10 @@
   "appTittel": "Mine arbeidsavklarings{shy}pengar",
   "appTittelMedSkille": "Arbeidsavklarings­pengar (AAP)",
   "forside": {
+    "sidenErEndret": {
+      "message": "Informasjonen er plassert litt annleis, men du finn framleis den same informasjonen som før.",
+      "title": "Sida har blitt forbetra"
+    },
     "heading": "Velkommen til Mine AAP!",
     "introListe": {
       "tittel": "På denne sida kan du:",
