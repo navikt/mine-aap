@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, BodyShort, Button, Heading, HStack, Radio, RadioGroup, VStack } from '@navikt/ds-react';
+import { BodyShort, Button, Heading, HStack, LocalAlert, Radio, RadioGroup, VStack } from '@navikt/ds-react';
 import { FileUploadAksel, type FileWithId } from 'components/fileuploadaksel/FileUploadAksel';
 import type { Ettersendelse, SoknadMedEttersendinger } from 'lib/types/types';
 import { formatShortDate, formatTime } from 'lib/utils/date';
@@ -98,17 +98,22 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
         disabled={isUploading}
       />
       {lastetOppEttersendingOgIngenUsendte && (
-        <Alert variant="success">
-          <BodyShort>
-            Takk! Dokumentasjonen er nå sendt inn! Har du flere dokumenter du ønsker å sende, kan du laste de opp over.
-          </BodyShort>
-        </Alert>
+        <LocalAlert status="success">
+          <LocalAlert.Header>
+            <LocalAlert.Title as="h3">Takk! Dokumentasjonen er nå sendt inn!</LocalAlert.Title>
+          </LocalAlert.Header>
+          <LocalAlert.Content>Har du flere dokumenter du ønsker å sende, kan du laste de opp over.</LocalAlert.Content>
+        </LocalAlert>
       )}
       {harEttersendingError && (
-        <Alert variant="error">
-          Beklager, vi har litt rusk i Navet. Du kan prøve på nytt om et par minutter, eller sende inn dokumentasjonen
-          på papir.
-        </Alert>
+        <LocalAlert status="error">
+          <LocalAlert.Header>
+            <LocalAlert.Title as="h3">Beklager, vi har litt rusk i Navet.</LocalAlert.Title>
+          </LocalAlert.Header>
+          <LocalAlert.Content>
+            Du kan prøve på nytt om et par minutter, eller sende inn dokumentasjonen på papir.
+          </LocalAlert.Content>
+        </LocalAlert>
       )}
       {visSendInnKnapp && (
         <HStack>
