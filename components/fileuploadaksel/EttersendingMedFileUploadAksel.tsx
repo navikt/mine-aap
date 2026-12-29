@@ -19,6 +19,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
   const lastetOppEttersendingOgIngenUsendte = harLastetOppEttersending && uploadedFiles.length === 0;
   const [harEttersendingError, setHarEttersendingError] = useState<boolean>(false);
   const [isUploading, setIsUploading] = useState<boolean>(false);
+  const [antallOpplastingerIGang, setAntallOpplastingerIGang] = useState<number>(0);
   const [valgtInnsendingId, setValgtInnsendingId] = useState<string>(søknader.at(0)?.innsendingsId || 'ANNET');
   const visSendInnKnapp = !lastetOppEttersendingOgIngenUsendte && uploadedFiles.length > 0 && !isError;
 
@@ -31,6 +32,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
   const onSendInnClick = async () => {
     setIsUploading(true);
     setHarEttersendingError(false);
+    const sendteVedleggIder = new Set(uploadedFiles.map((file) => file.vedleggId));
 
     const ettersendelse: Ettersendelse = {
       ...(valgtInnsendingId !== 'ANNET' && { søknadId: valgtInnsendingId }),
@@ -51,7 +53,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
         body: JSON.stringify(ettersendelse),
       });
       if (response.ok) {
-        setUploadedFiles([]);
+        setUploadedFiles((prev) => prev.filter((file) => !sendteVedleggIder.has(file.vedleggId)));
         setHarLastetOppEttersending(true);
       } else {
         setHarEttersendingError(true);
@@ -95,6 +97,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
         uploadedFiles={uploadedFiles}
         setUploadedFiles={setUploadedFiles}
         setIsError={setIsError}
+        setAntallOpplastingerIGang={setAntallOpplastingerIGang}
         disabled={isUploading}
       />
       {lastetOppEttersendingOgIngenUsendte && (
@@ -117,7 +120,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
       )}
       {visSendInnKnapp && (
         <HStack>
-          <Button onClick={onSendInnClick} loading={isUploading}>
+          <Button onClick={onSendInnClick} loading={isUploading || antallOpplastingerIGang > 0}>
             Send inn
           </Button>
         </HStack>

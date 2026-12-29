@@ -11,7 +11,7 @@ import {
 import ScanningGuide from 'components/ScanningGuide';
 import { errorHasMessage } from 'lib/utils/error';
 import { useTranslations } from 'next-intl';
-import { type Dispatch, type SetStateAction, useState } from 'react';
+import { type Dispatch, type SetStateAction, useEffect, useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
 import styles from './FileUploadAksel.module.css';
 
@@ -32,9 +32,16 @@ interface Props {
   uploadedFiles: FileWithId[];
   setUploadedFiles: Dispatch<SetStateAction<FileWithId[]>>;
   setIsError: Dispatch<SetStateAction<boolean>>;
+  setAntallOpplastingerIGang: Dispatch<SetStateAction<number>>;
   disabled?: boolean;
 }
-export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError, disabled }: Props) => {
+export const FileUploadAksel = ({
+  uploadedFiles,
+  setUploadedFiles,
+  setIsError,
+  setAntallOpplastingerIGang,
+  disabled,
+}: Props) => {
   const t = useTranslations('filopplasting.fileinput');
   function feilmeldingForSubstatus(substatus: string) {
     switch (substatus) {
@@ -64,13 +71,15 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError, d
   const totalUploadedSize = uploadedFiles.reduce((acc, curr) => acc + curr.file.size, 0);
   const [rejectedFiles, setRejectedFiles] = useState<FileRejected[]>([]);
 
+  useEffect(() => {
+    setIsError(rejectedFiles.length !== 0);
+  }, [rejectedFiles, setIsError]);
+
   function removeRejectedFile(fileToRemove: FileObject) {
-    const newFileList = rejectedFiles.filter((file) => file !== fileToRemove);
-    setRejectedFiles(newFileList);
-    setIsError(newFileList.length !== 0);
+    setRejectedFiles((prev) => prev.filter((file) => file !== fileToRemove));
   }
   function removeUploadedFile(fileToRemove: FileWithId) {
-    setUploadedFiles(uploadedFiles.filter((file) => file.vedleggId !== fileToRemove.vedleggId));
+    setUploadedFiles((prev) => prev.filter((file) => file.vedleggId !== fileToRemove.vedleggId));
   }
 
   return (
@@ -92,44 +101,46 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError, d
             setRejectedFiles(
               accepted.map((file) => ({ error: true, file, reasons: ['Total filstørrelse er for stor'] }))
             );
-            setIsError(true);
             return;
           }
-          const uploadedNewFiles = await Promise.all(
-            accepted.map(async (file) => {
-              const uploadResult: FileWithId = {
-                vedleggId: uuidV4(),
-                errorMessage: '',
-                file: file,
-              };
-              const data = new FormData();
-              data.append('vedlegg', file);
-              try {
-                const res = await fetch('/aap/mine-aap/api/vedlegginnsending/lagre/', {
-                  method: 'POST',
-                  body: data,
-                });
-                const resData = res.headers.get('content-type')?.includes('application/json') ? await res.json() : {};
+          setAntallOpplastingerIGang((antall) => antall + 1);
+          try {
+            const uploadedNewFiles = await Promise.all(
+              accepted.map(async (file) => {
+                const uploadResult: FileWithId = {
+                  vedleggId: uuidV4(),
+                  errorMessage: '',
+                  file: file,
+                };
+                const data = new FormData();
+                data.append('vedlegg', file);
+                try {
+                  const res = await fetch('/aap/mine-aap/api/vedlegginnsending/lagre/', {
+                    method: 'POST',
+                    body: data,
+                  });
+                  const resData = res.headers.get('content-type')?.includes('application/json') ? await res.json() : {};
 
-                if (res.ok) {
-                  uploadResult.vedleggId = resData.filId;
-                } else {
-                  uploadResult.errorMessage = settFeilmelding(res.status, resData.substatus);
+                  if (res.ok) {
+                    uploadResult.vedleggId = resData.filId;
+                  } else {
+                    uploadResult.errorMessage = settFeilmelding(res.status, resData.substatus);
+                  }
+                } catch (err) {
+                  uploadResult.errorMessage = errorHasMessage(err) ? err.message : 'nettverksfeil';
                 }
-              } catch (err) {
-                uploadResult.errorMessage = errorHasMessage(err) ? err.message : 'nettverksfeil';
-              }
-              return uploadResult;
-            })
-          );
-          setUploadedFiles([...uploadedFiles, ...uploadedNewFiles.filter((f) => !f.errorMessage)]);
-          const errorFileObjects = [
-            ...newFiles.filter((f) => f.error),
-            ...uploadedNewFiles.filter((f) => f.errorMessage).map(mapToFileObject),
-          ];
-          const allErrors = [...rejectedFiles, ...errorFileObjects];
-          setRejectedFiles(allErrors);
-          setIsError(allErrors.length !== 0);
+                return uploadResult;
+              })
+            );
+            setUploadedFiles((prev) => [...prev, ...uploadedNewFiles.filter((f) => !f.errorMessage)]);
+            const errorFileObjects = [
+              ...newFiles.filter((f) => f.error),
+              ...uploadedNewFiles.filter((f) => f.errorMessage).map(mapToFileObject),
+            ];
+            setRejectedFiles((prev) => [...prev, ...errorFileObjects]);
+          } finally {
+            setAntallOpplastingerIGang((antall) => antall - 1);
+          }
         }}
       />
       {uploadedFiles.length > 0 && (
