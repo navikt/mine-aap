@@ -175,6 +175,30 @@ describe('EttersendingMedFileUploadAksel - filhåndtering', () => {
 
   const user = userEvent.setup();
 
+  it('viser fil med "Laster opp…" mens den lastes opp, og flytter den til klare vedlegg etterpå', async () => {
+    let fullførOpplasting!: () => void;
+    const opplasting = new Promise<{ body: string; status: number; headers: Record<string, string> }>((resolve) => {
+      fullførOpplasting = () =>
+        resolve({
+          body: JSON.stringify({ filId: uuidV4() }),
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+    });
+    fetchMock.mockResponseOnce(() => opplasting);
+    render(<EttersendingMedFileUploadAksel søknader={[]} />);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
+
+    expect(await screen.findByText('Laster opp…')).toBeVisible();
+    expect(screen.getByText(filnavn1)).toBeVisible();
+
+    fullførOpplasting();
+
+    expect(await screen.findByRole('button', { name: 'Send inn' })).toBeVisible();
+    expect(screen.queryByText('Laster opp…')).not.toBeInTheDocument();
+    expect(screen.getByText(filnavn1)).toBeVisible();
+  });
+
   it('opplastet fil kan slettes, og Send inn skjules når ingen filer gjenstår', async () => {
     mockUploadFile();
     render(<EttersendingMedFileUploadAksel søknader={[]} />);

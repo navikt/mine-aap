@@ -1,7 +1,7 @@
 'use client';
 
 import { BodyShort, Button, Heading, HStack, LocalAlert, Radio, RadioGroup, VStack } from '@navikt/ds-react';
-import { FileUploadAksel, type FileWithId } from 'components/fileuploadaksel/FileUploadAksel';
+import { FileUploadAksel, type FileWithId, type FilUnderOpplasting } from 'components/fileuploadaksel/FileUploadAksel';
 import type { Ettersendelse, SoknadMedEttersendinger } from 'lib/types/types';
 import { formatShortDate, formatTime } from 'lib/utils/date';
 import { useTranslations } from 'next-intl';
@@ -19,7 +19,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
   const lastetOppEttersendingOgIngenUsendte = harLastetOppEttersending && uploadedFiles.length === 0;
   const [harEttersendingError, setHarEttersendingError] = useState<boolean>(false);
   const [isUploading, setIsUploading] = useState<boolean>(false);
-  const [antallOpplastingerIGang, setAntallOpplastingerIGang] = useState<number>(0);
+  const [filerUnderOpplasting, setFilerUnderOpplasting] = useState<FilUnderOpplasting[]>([]);
   const [valgtInnsendingId, setValgtInnsendingId] = useState<string>(søknader.at(0)?.innsendingsId || 'ANNET');
   const visSendInnKnapp = !lastetOppEttersendingOgIngenUsendte && uploadedFiles.length > 0 && !isError;
 
@@ -97,7 +97,8 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
         uploadedFiles={uploadedFiles}
         setUploadedFiles={setUploadedFiles}
         setIsError={setIsError}
-        setAntallOpplastingerIGang={setAntallOpplastingerIGang}
+        filerUnderOpplasting={filerUnderOpplasting}
+        setFilerUnderOpplasting={setFilerUnderOpplasting}
         disabled={isUploading}
       />
       {lastetOppEttersendingOgIngenUsendte && (
@@ -120,7 +121,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
       )}
       {visSendInnKnapp && (
         <HStack>
-          <Button onClick={onSendInnClick} loading={isUploading || antallOpplastingerIGang > 0}>
+          <Button onClick={onSendInnClick} loading={isUploading || filerUnderOpplasting.length > 0}>
             Send inn
           </Button>
         </HStack>

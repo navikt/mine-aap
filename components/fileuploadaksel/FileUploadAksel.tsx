@@ -20,6 +20,10 @@ export interface FileWithId {
   vedleggId: string;
   errorMessage: string;
 }
+export interface FilUnderOpplasting {
+  id: string;
+  file: File;
+}
 const MAX_SIZE_MB = 50;
 const MAX_SIZE = MAX_SIZE_MB * 1024 * 1024; // 50mb
 const MAX_TOTAL_SIZE = MAX_SIZE_MB * 1024 * 1024; // 50mb
@@ -32,14 +36,16 @@ interface Props {
   uploadedFiles: FileWithId[];
   setUploadedFiles: Dispatch<SetStateAction<FileWithId[]>>;
   setIsError: Dispatch<SetStateAction<boolean>>;
-  setAntallOpplastingerIGang: Dispatch<SetStateAction<number>>;
+  filerUnderOpplasting: FilUnderOpplasting[];
+  setFilerUnderOpplasting: Dispatch<SetStateAction<FilUnderOpplasting[]>>;
   disabled?: boolean;
 }
 export const FileUploadAksel = ({
   uploadedFiles,
   setUploadedFiles,
   setIsError,
-  setAntallOpplastingerIGang,
+  filerUnderOpplasting,
+  setFilerUnderOpplasting,
   disabled,
 }: Props) => {
   const t = useTranslations('filopplasting.fileinput');
@@ -69,6 +75,7 @@ export const FileUploadAksel = ({
     }
   };
   const totalUploadedSize = uploadedFiles.reduce((acc, curr) => acc + curr.file.size, 0);
+  const totalUnderOpplastingSize = filerUnderOpplasting.reduce((acc, curr) => acc + curr.file.size, 0);
   const [rejectedFiles, setRejectedFiles] = useState<FileRejected[]>([]);
 
   useEffect(() => {
@@ -80,6 +87,32 @@ export const FileUploadAksel = ({
   }
   function removeUploadedFile(fileToRemove: FileWithId) {
     setUploadedFiles((prev) => prev.filter((file) => file.vedleggId !== fileToRemove.vedleggId));
+  }
+
+  async function lastOppFil(file: File): Promise<FileWithId> {
+    const uploadResult: FileWithId = {
+      vedleggId: uuidV4(),
+      errorMessage: '',
+      file: file,
+    };
+    const data = new FormData();
+    data.append('vedlegg', file);
+    try {
+      const res = await fetch('/aap/mine-aap/api/vedlegginnsending/lagre/', {
+        method: 'POST',
+        body: data,
+      });
+      const resData = res.headers.get('content-type')?.includes('application/json') ? await res.json() : {};
+
+      if (res.ok) {
+        uploadResult.vedleggId = resData.filId;
+      } else {
+        uploadResult.errorMessage = settFeilmelding(res.status, resData.substatus);
+      }
+    } catch (err) {
+      uploadResult.errorMessage = errorHasMessage(err) ? err.message : 'nettverksfeil';
+    }
+    return uploadResult;
   }
 
   return (
@@ -97,53 +130,31 @@ export const FileUploadAksel = ({
         disabled={disabled}
         onSelect={async (newFiles, { accepted }) => {
           const totalSizeNewFiles = accepted.reduce((acc, file) => acc + file.size, 0);
-          if (totalSizeNewFiles + totalUploadedSize > MAX_TOTAL_SIZE) {
+          if (totalSizeNewFiles + totalUploadedSize + totalUnderOpplastingSize > MAX_TOTAL_SIZE) {
             setRejectedFiles(
               accepted.map((file) => ({ error: true, file, reasons: ['Total filstørrelse er for stor'] }))
             );
             return;
           }
-          setAntallOpplastingerIGang((antall) => antall + 1);
-          try {
-            const uploadedNewFiles = await Promise.all(
-              accepted.map(async (file) => {
-                const uploadResult: FileWithId = {
-                  vedleggId: uuidV4(),
-                  errorMessage: '',
-                  file: file,
-                };
-                const data = new FormData();
-                data.append('vedlegg', file);
-                try {
-                  const res = await fetch('/aap/mine-aap/api/vedlegginnsending/lagre/', {
-                    method: 'POST',
-                    body: data,
-                  });
-                  const resData = res.headers.get('content-type')?.includes('application/json') ? await res.json() : {};
+          setRejectedFiles((prev) => [...prev, ...newFiles.filter((f): f is FileRejected => f.error)]);
 
-                  if (res.ok) {
-                    uploadResult.vedleggId = resData.filId;
-                  } else {
-                    uploadResult.errorMessage = settFeilmelding(res.status, resData.substatus);
-                  }
-                } catch (err) {
-                  uploadResult.errorMessage = errorHasMessage(err) ? err.message : 'nettverksfeil';
-                }
-                return uploadResult;
-              })
-            );
-            setUploadedFiles((prev) => [...prev, ...uploadedNewFiles.filter((f) => !f.errorMessage)]);
-            const errorFileObjects = [
-              ...newFiles.filter((f) => f.error),
-              ...uploadedNewFiles.filter((f) => f.errorMessage).map(mapToFileObject),
-            ];
-            setRejectedFiles((prev) => [...prev, ...errorFileObjects]);
-          } finally {
-            setAntallOpplastingerIGang((antall) => antall - 1);
-          }
+          const nyeFiler = accepted.map((file) => ({ id: uuidV4(), file }));
+          setFilerUnderOpplasting((prev) => [...prev, ...nyeFiler]);
+
+          await Promise.all(
+            nyeFiler.map(async ({ id, file }) => {
+              const resultat = await lastOppFil(file);
+              setFilerUnderOpplasting((prev) => prev.filter((f) => f.id !== id));
+              if (resultat.errorMessage) {
+                setRejectedFiles((prev) => [...prev, mapToFileObject(resultat)]);
+              } else {
+                setUploadedFiles((prev) => [...prev, resultat]);
+              }
+            })
+          );
         }}
       />
-      {uploadedFiles.length > 0 && (
+      {(uploadedFiles.length > 0 || filerUnderOpplasting.length > 0) && (
         <VStack gap="space-8">
           <Heading level="3" size="xsmall">
             {`Vedlegg som er klare til innsending (${uploadedFiles.length} filer, totalt ${(totalUploadedSize / (1024 * 1024)).toFixed(2)} MB)`}
@@ -163,6 +174,9 @@ export const FileUploadAksel = ({
                       }
                 }
               />
+            ))}
+            {filerUnderOpplasting.map(({ id, file }) => (
+              <FileUpload.Item as="li" key={id} file={file} status="uploading" />
             ))}
           </VStack>
         </VStack>
