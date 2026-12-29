@@ -947,7 +947,7 @@ export interface paths {
              *         {
              *           "status": "LØPENDE",
              *           "saksnummer": "4MGL8LS",
-             *           "vedtaksdato": "2026-11-06",
+             *           "vedtaksdato": "2026-12-15",
              *           "periode": {
              *             "fraOgMedDato": "2021-01-01",
              *             "tilOgMedDato": "2021-01-31"
@@ -1810,6 +1810,46 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/mine-aap/arena/person/vedtak/lopende': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: {
+          /** @description callId */
+          'nav-callid'?: string;
+          /** @description correlation id */
+          'x-correlation-id'?: string;
+        };
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        /** @description OK */
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': boolean;
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -2648,7 +2688,7 @@ export interface components {
       progresjon: 'AKTIV' | 'FULLFØRT' | 'IKKE_PÅBEGYNT';
       /**
        * Format: date-time
-       * @example 2025-04-01T12:30:00
+       * @example 2025-04-01T14:30:00+02:00
        */
       sistEndret?: string | null;
       /** @enum {string|null} */
@@ -2667,9 +2707,11 @@ export interface components {
       progresjon: 'AKTIV' | 'FULLFØRT' | 'IKKE_PÅBEGYNT';
       /**
        * Format: date-time
-       * @example 2025-04-01T12:30:00
+       * @example 2025-04-01T14:30:00+02:00
        */
       sistEndret?: string | null;
+      /** @enum {string|null} */
+      status?: 'AVSLAG' | 'INNVILGELSE' | 'SØKNAD_TRUKKET' | null;
     };
     'no.nav.aap.api.mineaap.BehandlingHendelseResponse.NavKontor': {
       /**
@@ -2681,11 +2723,16 @@ export interface components {
       progresjon: 'AKTIV' | 'FULLFØRT' | 'IKKE_PÅBEGYNT';
       /**
        * Format: date-time
-       * @example 2025-04-01T12:30:00
+       * @example 2025-04-01T14:30:00+02:00
        */
       sistEndret?: string | null;
       /** @enum {string|null} */
-      status?: 'MOTTATT_LEGEERKLÆRING' | 'PURRET_PÅ_LEGERERKLÆRING' | 'VENTER_PÅ_LEGEERKLÆRING' | null;
+      status?:
+        | 'MOTTATT_LEGEERKLÆRING'
+        | 'PURRET_PÅ_LEGEERKLÆRING'
+        | 'PURRET_PÅ_LEGERERKLÆRING'
+        | 'VENTER_PÅ_LEGEERKLÆRING'
+        | null;
     };
     'no.nav.aap.api.mineaap.BehandlingHendelseResponse.Nay': {
       /**
@@ -2697,13 +2744,15 @@ export interface components {
       progresjon: 'AKTIV' | 'FULLFØRT' | 'IKKE_PÅBEGYNT';
       /**
        * Format: date-time
-       * @example 2025-04-01T12:30:00
+       * @example 2025-04-01T14:30:00+02:00
        */
       sistEndret?: string | null;
       /** @enum {string|null} */
       status?:
         | 'MOTTATT_INFORMASJON_FRA_UTENLANDSKE_MYNDIGHETER'
+        | 'UNDER_BEHANDLING'
         | 'VENTER_PÅ_INFORMASJON_FRA_UTENLANDSKE_MYNDIGHETER'
+        | 'VENTER_PÅ_LEDIG_SAKSBEHANDLER'
         | null;
     };
     'no.nav.aap.api.mineaap.BehandlingHendelseResponse.S\u00F8knadMottatt': {
@@ -2716,7 +2765,7 @@ export interface components {
       progresjon: 'AKTIV' | 'FULLFØRT' | 'IKKE_PÅBEGYNT';
       /**
        * Format: date-time
-       * @example 2025-04-01T12:30:00
+       * @example 2025-04-01T14:30:00+02:00
        */
       sistEndret: string;
     };
@@ -2726,12 +2775,19 @@ export interface components {
       /** @enum {string} */
       behandlingType: 'KLAGE' | 'SØKNAD';
       hendelser: components['schemas']['no.nav.aap.api.mineaap.BehandlingHendelseResponse'][];
+      /**
+       * Format: date-time
+       * @example 2025-04-01T14:30:00+02:00
+       */
+      opprettet: string;
     };
     'no.nav.aap.api.mineaap.SakMedBehandlingerVisning': {
       behandlinger: components['schemas']['no.nav.aap.api.mineaap.BehandlingVisningResponse'][];
       /** @enum {string} */
       sakStatus: 'FERDIGBEHANDLET' | 'REVURDERING_UNDER_BEHANDLING' | 'SOKNAD_UNDER_BEHANDLING';
       saksnummer: string;
+      /** @enum {string} */
+      ytelsesstatus: 'AVSLUTTET' | 'FOR_VEDTAK' | 'LOPENDE';
     };
     'no.nav.aap.arenaoppslag.kontrakt.apiv1.Oppgave': {
       arbeidsbenk?: string | null;
@@ -2778,6 +2834,7 @@ export interface components {
       til?: string | null;
       /** Format: int32 */
       vedtakId: number;
+      vedtakstatuskode: string;
       vedtaktypeKode: string;
     };
     'no.nav.aap.arenaoppslag.kontrakt.intern.ManuellFordelingsgrunnlagRequest': {
@@ -2883,6 +2940,8 @@ export interface components {
        * @example 2025-04-01T12:30:00
        */
       sistEndret?: string | null;
+      /** @enum {string|null} */
+      status?: 'AVSLAG' | 'INNVILGELSE' | 'SØKNAD_TRUKKET' | null;
     };
     'no.nav.aap.behandlingsflyt.kontrakt.datadeling.BehandlingHendelse.NavKontor': {
       /**
@@ -2898,7 +2957,12 @@ export interface components {
        */
       sistEndret?: string | null;
       /** @enum {string|null} */
-      status?: 'MOTTATT_LEGEERKLÆRING' | 'PURRET_PÅ_LEGERERKLÆRING' | 'VENTER_PÅ_LEGEERKLÆRING' | null;
+      status?:
+        | 'MOTTATT_LEGEERKLÆRING'
+        | 'PURRET_PÅ_LEGEERKLÆRING'
+        | 'PURRET_PÅ_LEGERERKLÆRING'
+        | 'VENTER_PÅ_LEGEERKLÆRING'
+        | null;
     };
     'no.nav.aap.behandlingsflyt.kontrakt.datadeling.BehandlingHendelse.Nay': {
       /**
@@ -2916,7 +2980,9 @@ export interface components {
       /** @enum {string|null} */
       status?:
         | 'MOTTATT_INFORMASJON_FRA_UTENLANDSKE_MYNDIGHETER'
+        | 'UNDER_BEHANDLING'
         | 'VENTER_PÅ_INFORMASJON_FRA_UTENLANDSKE_MYNDIGHETER'
+        | 'VENTER_PÅ_LEDIG_SAKSBEHANDLER'
         | null;
     };
     'no.nav.aap.behandlingsflyt.kontrakt.datadeling.BehandlingHendelse.S\u00F8knadMottatt': {
@@ -2939,6 +3005,11 @@ export interface components {
       /** @enum {string} */
       behandlingType: 'KLAGE' | 'SØKNAD';
       hendelser: components['schemas']['no.nav.aap.behandlingsflyt.kontrakt.datadeling.BehandlingHendelse'][];
+      /**
+       * Format: date-time
+       * @example 2025-04-01T12:30:00
+       */
+      opprettet: string;
     };
     'no.nav.aap.behandlingsflyt.kontrakt.datadeling.BehandlingVisningRequest': {
       behandling: components['schemas']['no.nav.aap.behandlingsflyt.kontrakt.datadeling.BehandlingVisningDto'];
@@ -3151,7 +3222,7 @@ export interface components {
        */
       tom: string;
     };
-    'no.nav.aap.behandlingsflyt.kontrakt.sak.Saksnummer': Record<string, never>;
+    'no.nav.aap.behandlingsflyt.kontrakt.sak.Saksnummer': string;
     'no.nav.aap.komponenter.type.Periode': {
       /**
        * Format: date

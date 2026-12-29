@@ -1,0 +1,34 @@
+.breadcrumbList {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.breadcrumbItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.separator {
+  color: var(--ax-text-neutral-subtle);
+}
+
+.breadcrumbItem:last-child .separator {
+  display: none;
+}
+
+.link {
+  color: var(--link-secondary, #002459);
+  text-decoration-color: rgb(209, 209, 209);
+}
+
+@media print {
+  .pageHeader {
+    display: none;
+  }
+}

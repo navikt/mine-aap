@@ -56,6 +56,7 @@ export async function lagreVedlegg(
   req: Request
 ): Promise<NextResponse<LagreVedleggResponse> | NextResponse<{ error: string }>> {
   if (isMock()) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
     return new NextResponse<LagreVedleggResponse>(`{ filId: ${randomUUID()} }`, { status: 200 });
   }
   const url = `/mellomlagring/fil`;

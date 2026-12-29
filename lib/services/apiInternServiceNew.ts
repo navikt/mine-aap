@@ -1,6 +1,12 @@
+import { sakMedSøknadBehandlingMock } from 'lib/mock/mockbehandlinger';
 import { fetchProxy } from 'lib/services/fetchProxy';
-import type { SakerMedBehandlingerResponse } from 'lib/types/apiinternTypes';
-import type { FetchResponse } from 'lib/utils/api-fetch';
+import type {
+  ArenaLopendeVedtakResponse,
+  Behandling,
+  SakerMedBehandlingerResponse,
+  SakMedBehandlinger,
+} from 'lib/types/apiinternTypes';
+import { type FetchResponse, isError } from 'lib/utils/api-fetch';
 import { isMock } from 'lib/utils/environments';
 
 const apiInternBaseUrl = process.env.API_INTERN_URL;
@@ -11,7 +17,7 @@ export async function hentSakerMedBehandlinger(): Promise<FetchResponse<SakerMed
     return {
       type: 'SUCCESS',
       status: 200,
-      data: sakerMedBehandlingerMock,
+      data: sakMedSøknadBehandlingMock,
     };
   }
   return fetchProxy<SakerMedBehandlingerResponse>(
@@ -20,46 +26,46 @@ export async function hentSakerMedBehandlinger(): Promise<FetchResponse<SakerMed
     'GET'
   );
 }
-const sakerMedBehandlingerMock: SakerMedBehandlingerResponse = [
-  {
-    saksnummer: 'sak1',
-    sakStatus: 'SOKNAD_UNDER_BEHANDLING',
-    behandlinger: [
-      {
-        behandlingReferanse: '778bdf1c-e0ae-4197-bc46-13aa1cdd08e9',
-        avsluttet: false,
-        behandlingType: 'SØKNAD',
-        hendelser: [
-          {
-            sistEndret: '2025-04-01T12:30:00',
-            progresjon: 'FULLFØRT',
-            navn: 'SØKNAD_MOTTATT',
-          },
-          {
-            sistEndret: '2025-04-02T09:00:00',
-            progresjon: 'AKTIV',
-            status: 'VENTER_PÅ_INFORMASJON_FRA_UTENLANDSKE_MYNDIGHETER',
-            navn: 'ALDER_LOVVALG_MEDLEMSKAP',
-          },
-          {
-            sistEndret: null,
-            progresjon: 'IKKE_PÅBEGYNT',
-            status: null,
-            navn: 'NAV_KONTOR',
-          },
-          {
-            sistEndret: null,
-            progresjon: 'IKKE_PÅBEGYNT',
-            status: null,
-            navn: 'NAY',
-          },
-          {
-            sistEndret: null,
-            progresjon: 'IKKE_PÅBEGYNT',
-            navn: 'FERDIG_BEHANDLET',
-          },
-        ],
-      },
-    ],
-  },
-];
+
+export async function hentBehandling(
+  saksnummer: string,
+  behandlingReferanse: string
+): Promise<FetchResponse<Behandling | undefined>> {
+  if (isMock()) {
+    return {
+      type: 'SUCCESS',
+      data: sakMedSøknadBehandlingMock
+        .find((e: SakMedBehandlinger) => e.saksnummer === saksnummer)
+        ?.behandlinger.find((behandling: Behandling) => behandling.behandlingReferanse === behandlingReferanse),
+    };
+  }
+  const sakerMedBehandlinger = await fetchProxy<SakerMedBehandlingerResponse>(
+    `${apiInternBaseUrl}/mine-aap/saker-med-behandlinger`,
+    apiInternAudience,
+    'GET'
+  );
+  if (isError(sakerMedBehandlinger)) {
+    return sakerMedBehandlinger;
+  }
+  const behandling = sakerMedBehandlinger.data
+    .find((sak) => sak.saksnummer === saksnummer)
+    ?.behandlinger.find((behandling) => behandling.behandlingReferanse === behandlingReferanse);
+  return {
+    type: 'SUCCESS',
+    data: behandling,
+  };
+}
+export async function harLøpendeArenaVedtak(): Promise<FetchResponse<ArenaLopendeVedtakResponse>> {
+  if (isMock()) {
+    return {
+      type: 'SUCCESS',
+      status: 200,
+      data: false,
+    };
+  }
+  return fetchProxy<ArenaLopendeVedtakResponse>(
+    `${apiInternBaseUrl}/mine-aap/arena/person/vedtak/lopende`,
+    apiInternAudience,
+    'GET'
+  );
+}

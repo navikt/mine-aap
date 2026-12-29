@@ -76,6 +76,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  '/v2/dokumenter': {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get: {
+      parameters: {
+        query?: never;
+        header?: never;
+        path?: never;
+        cookie?: never;
+      };
+      requestBody?: never;
+      responses: {
+        200: {
+          headers: {
+            [name: string]: unknown;
+          };
+          content: {
+            'application/json': components['schemas']['Journalpost'][];
+          };
+        };
+      };
+    };
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   '/dokumenter': {
     parameters: {
       query?: never;
@@ -86,9 +120,7 @@ export interface paths {
     get: {
       parameters: {
         query?: never;
-        header?: {
-          Authorization?: string;
-        };
+        header?: never;
         path?: never;
         cookie?: never;
       };
@@ -122,9 +154,7 @@ export interface paths {
     get: {
       parameters: {
         query?: never;
-        header?: {
-          Authorization?: string;
-        };
+        header?: never;
         path: {
           journalpostid: string;
         };
@@ -160,9 +190,7 @@ export interface paths {
     get: {
       parameters: {
         query?: never;
-        header?: {
-          Authorization?: string;
-        };
+        header?: never;
         path: {
           journalpostid: string;
           dokumentid: string;
@@ -202,9 +230,7 @@ export interface paths {
     get: {
       parameters: {
         query?: never;
-        header?: {
-          Authorization?: string;
-        };
+        header?: never;
         path: {
           journalpostid: string;
         };
@@ -348,7 +374,9 @@ export interface paths {
     get: {
       parameters: {
         query?: never;
-        header?: never;
+        header?: {
+          Authorization?: string;
+        };
         path?: never;
         cookie?: never;
       };
@@ -494,8 +522,8 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
   schemas: {
-    /** KontaktInformasjon */
-    KontaktInformasjon: {
+    /** RegistrertBehandler.KontaktInformasjon */
+    'RegistrertBehandler.KontaktInformasjon': {
       kontor?: string | null;
       adresse?: string | null;
       telefon?: string | null;
@@ -504,12 +532,37 @@ export interface components {
     RegistrertBehandler: {
       navn: string;
       behandlerRef: string;
-      kontaktinformasjon: components['schemas']['KontaktInformasjon'];
+      kontaktinformasjon: components['schemas']['RegistrertBehandler.KontaktInformasjon'];
     };
     /** Kontaktinformasjon */
     Kontaktinformasjon: {
       epost?: string | null;
       mobil?: string | null;
+    };
+    /** DokumentHeader */
+    DokumentHeader: {
+      dokumentInfoId: string;
+      tittel: string;
+      filtype: string;
+      filstorrelse: number;
+      brukerHarTilgang: boolean;
+      sladdetVisning: boolean;
+      /** @enum {string|null} */
+      tilgangssperre?: 'Tredjepart' | 'SkannetDokument' | 'Annet' | null;
+    };
+    /** Journalpost */
+    Journalpost: {
+      journalpostId: string;
+      tittel: string;
+      temakode: string;
+      temanavn: string;
+      avsender?: string | null;
+      mottaker?: string | null;
+      journalposttype: string;
+      opprettet: string;
+      sorteringsdato: string;
+      dokument: components['schemas']['DokumentHeader'];
+      vedlegg: components['schemas']['DokumentHeader'][];
     };
     /** Dokument */
     Dokument: {

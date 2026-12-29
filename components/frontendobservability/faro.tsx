@@ -8,25 +8,26 @@ import { useEffect } from 'react';
 export default function Faro({ collectorUrl }: { collectorUrl?: string }) {
   useEffect(() => {
     try {
-      initializeFaro({
-        url: collectorUrl || 'https://telemetry.nav.no/collect',
-        paused: window.location.hostname === 'localhost',
-        app: {
-          name: 'innsyn',
-          namespace: 'aap',
-        },
-        instrumentations: [
-          ...getWebInstrumentations(),
-          new TracingInstrumentation({
-            instrumentationOptions: {
-              propagateTraceHeaderCorsUrls: [/https:\/\/[^/]+\.nav\.no\/.*/],
-            },
-          }),
-        ],
-        consoleInstrumentation: {
-          disabledLevels: [LogLevel.DEBUG, LogLevel.TRACE], // capture log, info, warn, error
-        },
-      });
+      if (window.location.hostname !== 'localhost') {
+        initializeFaro({
+          url: collectorUrl || 'https://telemetry.nav.no/collect',
+          app: {
+            name: 'innsyn',
+            namespace: 'aap',
+          },
+          instrumentations: [
+            ...getWebInstrumentations(),
+            new TracingInstrumentation({
+              instrumentationOptions: {
+                propagateTraceHeaderCorsUrls: [/https:\/\/[^/]+\.nav\.no\/.*/],
+              },
+            }),
+          ],
+          consoleInstrumentation: {
+            disabledLevels: [LogLevel.DEBUG, LogLevel.TRACE], // capture log, info, warn, error
+          },
+        });
+      }
     } catch (e) {
       console.warn('Faro initialization failed', e);
     }

@@ -5,3 +5,4 @@ env:
   value: "https://www.nav.no/aap/mine-aap"
 externals:
   - "www.nav.no"
+  - "aap-unleash-api.nav.cloud.nais.io"

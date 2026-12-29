@@ -1,0 +1,34 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ax-space-16);
+  margin-block-end: var(--ax-space-20);
+}
+
+.container .tag {
+  max-inline-size: 100%;
+  background-color: #477f9d;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+
+.beskrivelse {
+  padding-inline-start: var(--ax-space-12);
+  border-inline-start: 1px solid #477f9d;
+  color: var(--timeline-muted, var(--ax-text-neutral-subtle));
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .container .tag {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  .beskrivelse {
+    border-color: CanvasText;
+    color: CanvasText;
+  }
+}

@@ -1,8 +1,11 @@
 {
   "appTittel": "Mine arbeidsavklarings{shy}penger",
-  "appTittelMedSkille": "Mine arbeidsavklarings­penger",
-  "appIngress": "Se status på søknaden din, se innsendte dokumenter, ettersend dokumenter eller gi beskjed om eventuelle endringer.",
+  "appTittelMedSkille": "Arbeidsavklarings­penger (AAP)",
   "forside": {
+    "sidenErEndret": {
+      "message": "Informasjonen er plassert litt annerledes, men du finner fremdeles den samme informasjonen som før.",
+      "title": "Siden er blitt forbedret"
+    },
     "heading": "Velkommen til Mine AAP!",
     "introListe": {
       "tittel": "På denne siden finner du:",
@@ -17,24 +20,10 @@
       "tekst": "Når vi har mottatt en søknad (åpnes i ny fane)",
       "link": "https://www.nav.no/aap#etter-soknad"
     },
-    "ettersendelse": {
-      "tittel": "Ettersending",
-      "tekst": "Er det noe mer du vil ettersende til din AAP-sak, så kan du gjøre det her.",
-      "knapp": "Ettersend dokumenter"
-    },
     "endring": {
       "heading": "Vil du melde fra om en endring i din situasjon?",
       "tekst": "Her kan du gi beskjed om endringer og gi oss opplysninger du mener er viktig for saken din. Hvis du har en aktivitetsplan, benytter du denne.",
       "knapp": "Meld endring"
-    },
-    "endretSituasjon": {
-      "heading": "Situasjonen min har endret seg",
-      "tekst": "Her kan du gi beskjed om endringer og gi oss opplysninger du mener er viktig for saken din. Hvis du har en aktivitetsplan, benytter du denne.",
-      "knapp": "Meld endring"
-    },
-    "meldekort": {
-      "heading": "Meldekort",
-      "tekst": "Se, sende, eller endre meldekort"
     }
   },
   "minSisteSøknad": {
@@ -120,10 +109,13 @@
   "tilbakeTilMineAAPKnapp": "Tilbake til Mine Arbeidsavklaringspenger",
   "ettersendelse": {
     "appTittel": "Ettersending til arbeidsavklarings{shy}penger (AAP)",
-    "appTittelMedSkille": "Ettersending til arbeidsavklarings­penger (AAP)",
+    "appTittelMedSkille": "Ettersend dokumentasjon",
+    "ingress": "Last opp dokumentasjon til AAP-saken din. Du kan også <a>ettersende i posten</a>, eller levere dokumentasjon på ditt lokale Nav-kontor.",
+    "klage": "Hvis du skal sende en ny klage, kan du gjøre det på <a>nav.no/klage</a>.",
     "heading": "Ettersend dokumentasjon",
     "guide": "Her kan du ettersende dokumentasjon.",
     "guide2": "Du kan også <a>ettersende per post (åpnes i ny fane)</a>, eller levere dokumentasjon på ditt lokale Nav-kontor.",
+    "beholdAapVedUtenlandsopphold": "Hvis du skal søke om å beholde AAP mens du er i utlandet, kan du gjøre det på <a>nav.no/soknader</a>.",
     "slikTarDuBildeBeskrivelse": "Hvis du har vedlegg på papir og ikke har skanner, kan du for eksempel ta bilde av dokumentet med mobiltelefonen din.",
     "slikTarDuBilde": "Slik tar du et godt bilde av dokumentet",
     "annet": {
@@ -135,6 +127,8 @@
       "tekst": "Du kan likevel sende inn dokumentasjon du mener er relevant."
     },
     "gjeldendeSøknad": "Gjelder søknad sendt til oss {dateTime}",
+    "dokumentasjonTilSøknad": "Dokumentasjon til søknad sendt til oss {dato}, kl {klokkeslett}",
+    "ingenSøknaderÅKnytteTil": "Vi finner ingen innsendte søknader å knytte ettersendingen til, men du kan fortsatt ettersende dokumentasjon.",
     "manglerDokumentasjon": "Ut fra det du har svart i søknaden, mangler du følgende dokumentasjon for at vi kan ferdigbehandle søknaden din",
     "vedleggstyper": {
       "STUDIER": {
@@ -199,11 +193,6 @@
     "title": "Du har blitt logget ut",
     "buttonText": "Logg inn på nytt"
   },
-  "nyttigÅVite": {
-    "title": "Nyttig å vite",
-    "saksbehandlingstider": "Forventede saksbehandlingstider (åpnes i ny fane)",
-    "søknader": "Alle dine innsendte søknader"
-  },
   "dokumentOversikt": {
     "sorter": {
       "label": "Sorter etter",
@@ -251,6 +240,171 @@
         }
       },
       "vedvarer": "Hvis problemet vedvarer, kan du <a>kontakte oss (åpnes i ny fane)</a>"
+    }
+  },
+  "statusisak": {
+    "forside": {
+      "duFårSvar": "Du kan forvente svar innen {date}",
+      "duFårSvarForsinket": "Søknadsbehandlingen er forsinket."
+    },
+    "dokumentside": {
+      "tittel": "Dokumenter",
+      "ingress": "Her ser du alle dokumenter i AAP-saken din."
+    },
+    "soknadMottatt": {
+      "tittel": {
+        "fullført": "Søknaden din er mottatt"
+      },
+      "beskrivelse": "Vi har mottatt søknaden din."
+    },
+    "alderLovvalgMedlemskap": {
+      "tittel": {
+        "aktivOgIkkePåbegynt": "Vi sjekker søknaden din",
+        "fullført": "Vi har sjekket søknaden din"
+      },
+      "beskrivelse": "Vi vurderer alder, lovvalg og medlemskap i folketrygden.",
+      "oppfølging": "Du trenger ikke gjøre noe.",
+      "status": {
+        "beskrivelse": {
+          "venterPåInformasjonFraUtenlandskeMyndigheter": "Vi venter på informasjon fra utenlandske myndigheter."
+        },
+        "tag": {
+          "venterPåInformasjonFraUtenlandskeMyndigheter": "Venter på utenlandske myndigheter"
+        }
+      }
+    },
+    "navKontor": {
+      "tittel": {
+        "aktivOgIkkePåbegynt": "Vi kartlegger situasjonen din",
+        "fullført": "Vi har kartlagt situasjonen din"
+      },
+      "beskrivelse": "Vi henter inn medisinske opplysninger om deg hvis vi trenger det. Vi vil samarbeide med deg for å kartlegge hvordan skaden eller sykdommen påvirker mulighetene dine til å jobbe. Kartleggingen tar 1-2 måneder.",
+      "oppfølging": "Du hører fra oss hvis det trengs.",
+      "status": {
+        "beskrivelse": {
+          "venterPåLegeerklæring": "Vi har bedt legen din om legeerklæring.",
+          "purretPåLegeerklæring": "Vi har ikke fått legeerklæring fra fastlegen din, og har sendt en purring. Vi trenger legeerklæring for fullføre kartleggingen."
+        },
+        "tag": {
+          "venterPåLegeerklæring": "Venter på legeerklæring",
+          "purretPåLegeerklæring": "Purret på legeerklæring",
+          "mottattLegeerklæring": "Mottatt legeerklæring"
+        }
+      }
+    },
+    "underBehandling": {
+      "tittel": {
+        "aktivOgIkkePåbegynt": "Vi behandler siste del av søknaden din",
+        "fullført": "Vi har behandlet siste del av søknaden din"
+      },
+      "beskrivelse": "En saksbehandler vurderer om du får AAP, og regner ut hvor mye og hvor lenge du kan få.",
+      "oppfølging": "Vi tar kontakt med deg hvis vi trenger mer informasjon.",
+      "status": {
+        "beskrivelse": {
+          "søknadStårIKø": "Vi venter på en ledig saksbehandler, og dette tar vanligvis 6 uker.",
+          "venterPåInformasjonFraUtenlandskeMyndigheter": "Vi venter på dokumentasjon fra  utenlandske myndigheter. Vi trenger dokumentasjon for å ferdigbehandle søknaden."
+        },
+        "tag": {
+          "søknadStårIKø": "Søknaden din står i kø",
+          "søknadBehandles": "Søknaden behandles",
+          "venterPåInformasjonFraUtenlandskeMyndigheter": "Venter på utenlandske myndigheter"
+        }
+      }
+    },
+    "ferdigBehandlet": {
+      "tittel": {
+        "aktivOgIkkePåbegynt": "Du får svar ",
+        "fullført": "Ferdig behandlet ",
+        "trukket": "Trukket "
+      },
+      "beskrivelse": "Du kan forvente svar på søknaden din om AAP innen dato",
+      "status": {
+        "beskrivelse": {
+          "søknadGodkjent": "Søknaden din om AAP er innvilget.",
+          "søknadIkkeGodkjent": "Søknaden din om AAP er ikke innvilget.",
+          "søknadTrukket": "Du har trukket din søknad",
+          "seDetaljerLenketekst": "Les hele svaret og se detaljene her."
+        },
+        "tag": {
+          "søknadFerdigBehandlet": "Ferdig behandlet "
+        }
+      }
+    },
+    "hendelse": {
+      "progresjon": {
+        "aktiv": "Pågående steg",
+        "fullført": "Fullført steg",
+        "ikkePåbegynt": "Ikke påbegynt"
+      },
+      "navn": {
+        "søknadMottatt": "Dette steget gjelder mottak av søknaden din.",
+        "alderLovvalgMedlemskap": "Vi vurderer alder, lovvalg og medlemskap i folketrygden.",
+        "navKontor": "Vi henter inn medisinske opplysninger om deg hvis vi trenger det. Vi vil samarbeide med deg for å kartlegge hvordan skaden eller sykdommen påvirker mulighetene dine til å jobbe.",
+        "nay": "Dette steget gjelder den siste delen av behandlingen av søknaden din.",
+        "ferdigBehandlet": "Når søknaden er ferdig behandlet, får du svar i et vedtak."
+      },
+      "dokument": {
+        "tilgangssperreSkannet": "Du får ikke åpnet dokumenter du har sendt i papirpost. ",
+        "tilgangssperreTredjepart": "Du får ikke åpnet dette dokumentet fordi det er sendt av noen andre enn deg. ",
+        "tilgangssperreAnnet": "Du får ikke åpnet dette dokumentet. ",
+        "detaljerTitle": "Detaljer",
+        "sendtInnTitle": "Sendt inn av",
+        "sendtTilTitle": "Sendt til",
+        "datoTitle": "Dato opprettet",
+        "temaTitle": "Tema",
+        "finnerIkkeDokument": "Kunne ikke finne dokument",
+        "ingenDokumenter": "Ingen dokumenter funnet"
+      }
+    },
+    "metadata": {
+      "statusTittel": "Status",
+      "godkjentFra": "Godkjent fra",
+      "saksnummer": "Saksnummer",
+      "status": {
+        "søknadMottatt": "Søknad mottatt",
+        "aktivSak": "Du har AAP",
+        "avsluttetSak": "Du har ikke AAP"
+      }
+    },
+    "snarveier": {
+      "snarveierTittel": "Snarveier",
+      "meldekort": "Se, sende og endre meldekort",
+      "ettersendDokumentasjon": "Ettersend dokumentasjon",
+      "meldFraOmEndring": "Meld fra om endring",
+      "sendKlage": "Send klage"
+    },
+    "behandlingInfoCard": {
+      "tittel": "Søknad om arbeidsavklaringspenger",
+      "mottattDatoTekst": "Mottatt {dato}",
+      "statusTag": "Søknad mottatt"
+    },
+    "behandlingLinkCard": {
+      "tittel": "Under behandling",
+      "svarDatoTekst": "Du får svar innen {dato}"
+    },
+    "dokumentWidget": {
+      "sisteDokumenterTittel": "3 siste dokumenter",
+      "ingenDokumenterTittel": "Dokumenter",
+      "seAlleDokumenter": "Se alle dokumenter"
+    },
+    "forventetSaksbehandlingstid": "Du kan forvente svar på søknaden din innen {dato}",
+    "klageInformasjonstekst": {
+      "klageTittel": "Klage",
+      "klageInformasjonstekst": "Du kan klage hvis du mener svaret fra oss (vedtaket) er feil. I vedtaket står det hvordan du går fram for å klage. Klagefristen er vanligvis seks uker fra du fikk svar fra oss."
+    },
+    "soknadLinkCard": {
+      "heading": "Dine muligheter",
+      "tittel": "Søk om AAP",
+      "beskrivelse": "Trenger du hjelp fra Nav på grunn av sykdom eller skade, kan AAP være aktuelt for deg.",
+      "sokLabel": "Søk her",
+      "lesMerLabel": "Les mer om AAP"
+    },
+    "arenaLenkeliste": {
+      "tittel": "Søknader",
+      "innsendteSøknader": "Dine innsendte søknader",
+      "naarViHarFaattEnSoknad": "Når vi har fått en søknad",
+      "saksbehandlingstider": "Saksbehandlingstider",
+      "sokPaaNytt": "Søk på nytt"
     }
   }
 }

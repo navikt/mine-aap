@@ -1,0 +1,38 @@
+.document {
+  min-inline-size: 0;
+}
+
+.heading {
+  overflow-wrap: anywhere;
+}
+
+.details {
+  margin-block-start: var(--ax-space-32);
+}
+
+.detailTitle {
+  padding-block-end: var(--ax-space-8);
+}
+
+.detail {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--ax-space-16);
+  padding-block: var(--ax-space-8);
+  border-top: 1px solid var(--ax-border-neutral-subtle);
+}
+
+.detail > :last-child {
+  min-inline-size: 0;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.vedlegg {
+  margin-block: var(--ax-space-32);
+}
+
+.tilgangssperre {
+  margin-block-start: var(--ax-space-16);
+}

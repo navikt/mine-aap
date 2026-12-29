@@ -1,24 +1,41 @@
 'use client';
 
-import { Alert, BodyShort, Button, VStack } from '@navikt/ds-react';
-import { FileUploadAksel, type FileWithId } from 'components/fileuploadaksel/FileUploadAksel';
-import type { Ettersendelse } from 'lib/types/types';
+import { BodyShort, Button, Heading, HStack, LocalAlert, Radio, RadioGroup, VStack } from '@navikt/ds-react';
+import { FileUploadAksel, type FileWithId, type FilUnderOpplasting } from 'components/fileuploadaksel/FileUploadAksel';
+import type { Ettersendelse, SoknadMedEttersendinger } from 'lib/types/types';
+import { formatShortDate, formatTime } from 'lib/utils/date';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-export const EttersendingMedFileUploadAksel = ({ søknadId }: { søknadId: string | null }) => {
+interface EttersendingProps {
+  søknader: SoknadMedEttersendinger[];
+}
+
+export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps) => {
+  const t = useTranslations();
   const [isError, setIsError] = useState<boolean>(true);
   const [uploadedFiles, setUploadedFiles] = useState<FileWithId[]>([]);
   const [harLastetOppEttersending, setHarLastetOppEttersending] = useState<boolean>(false);
   const lastetOppEttersendingOgIngenUsendte = harLastetOppEttersending && uploadedFiles.length === 0;
   const [harEttersendingError, setHarEttersendingError] = useState<boolean>(false);
   const [isUploading, setIsUploading] = useState<boolean>(false);
+  const [filerUnderOpplasting, setFilerUnderOpplasting] = useState<FilUnderOpplasting[]>([]);
+  const [valgtInnsendingId, setValgtInnsendingId] = useState<string>(søknader.at(0)?.innsendingsId || 'ANNET');
   const visSendInnKnapp = !lastetOppEttersendingOgIngenUsendte && uploadedFiles.length > 0 && !isError;
+
+  const onSøknadValg = (innsendingId: string) => {
+    setValgtInnsendingId(innsendingId);
+    setHarLastetOppEttersending(false);
+    setHarEttersendingError(false);
+  };
 
   const onSendInnClick = async () => {
     setIsUploading(true);
+    setHarEttersendingError(false);
+    const sendteVedleggIder = new Set(uploadedFiles.map((file) => file.vedleggId));
 
     const ettersendelse: Ettersendelse = {
-      ...(søknadId && { søknadId: søknadId }),
+      ...(valgtInnsendingId !== 'ANNET' && { søknadId: valgtInnsendingId }),
       totalFileSize: uploadedFiles.reduce((acc, curr) => acc + curr.file.size, 0),
       ettersendteVedlegg: [
         {
@@ -36,7 +53,7 @@ export const EttersendingMedFileUploadAksel = ({ søknadId }: { søknadId: strin
         body: JSON.stringify(ettersendelse),
       });
       if (response.ok) {
-        setUploadedFiles([]);
+        setUploadedFiles((prev) => prev.filter((file) => !sendteVedleggIder.has(file.vedleggId)));
         setHarLastetOppEttersending(true);
       } else {
         setHarEttersendingError(true);
@@ -48,24 +65,66 @@ export const EttersendingMedFileUploadAksel = ({ søknadId }: { søknadId: strin
   };
   return (
     <VStack gap={'space-16'}>
-      <FileUploadAksel uploadedFiles={uploadedFiles} setUploadedFiles={setUploadedFiles} setIsError={setIsError} />
+      <VStack>
+        <Heading size={'medium'} level={'2'}>
+          {'Hva vil du ettersende?'}
+        </Heading>
+        {søknader.length === 0 ? (
+          <BodyShort spacing>{t('ettersendelse.ingenSøknaderÅKnytteTil')}</BodyShort>
+        ) : (
+          <RadioGroup
+            hideLegend
+            legend="Hva vil du ettersende?"
+            value={valgtInnsendingId}
+            onChange={onSøknadValg}
+            readOnly={isUploading}
+          >
+            {søknader.map((søknad) => (
+              <Radio key={søknad.innsendingsId} value={søknad.innsendingsId}>
+                <BodyShort>
+                  {t('ettersendelse.dokumentasjonTilSøknad', {
+                    dato: formatShortDate(søknad.mottattDato),
+                    klokkeslett: formatTime(søknad.mottattDato),
+                  })}
+                </BodyShort>
+              </Radio>
+            ))}
+            <Radio value={'ANNET'}>Annet</Radio>
+          </RadioGroup>
+        )}
+      </VStack>
+      <FileUploadAksel
+        uploadedFiles={uploadedFiles}
+        setUploadedFiles={setUploadedFiles}
+        setIsError={setIsError}
+        filerUnderOpplasting={filerUnderOpplasting}
+        setFilerUnderOpplasting={setFilerUnderOpplasting}
+        disabled={isUploading}
+      />
       {lastetOppEttersendingOgIngenUsendte && (
-        <Alert variant="success">
-          <BodyShort>
-            Takk! Dokumentasjonen er nå sendt inn! Har du flere dokumenter du ønsker å sende, kan du laste de opp over.
-          </BodyShort>
-        </Alert>
+        <LocalAlert status="success">
+          <LocalAlert.Header>
+            <LocalAlert.Title as="h3">Takk! Dokumentasjonen er nå sendt inn!</LocalAlert.Title>
+          </LocalAlert.Header>
+          <LocalAlert.Content>Har du flere dokumenter du ønsker å sende, kan du laste de opp over.</LocalAlert.Content>
+        </LocalAlert>
       )}
       {harEttersendingError && (
-        <Alert variant="error">
-          Beklager, vi har litt rusk i Navet. Du kan prøve på nytt om et par minutter, eller sende inn dokumentasjonen
-          på papir.
-        </Alert>
+        <LocalAlert status="error">
+          <LocalAlert.Header>
+            <LocalAlert.Title as="h3">Beklager, vi har litt rusk i Navet.</LocalAlert.Title>
+          </LocalAlert.Header>
+          <LocalAlert.Content>
+            Du kan prøve på nytt om et par minutter, eller sende inn dokumentasjonen på papir.
+          </LocalAlert.Content>
+        </LocalAlert>
       )}
       {visSendInnKnapp && (
-        <Button onClick={onSendInnClick} loading={isUploading}>
-          Send inn
-        </Button>
+        <HStack>
+          <Button onClick={onSendInnClick} loading={isUploading || filerUnderOpplasting.length > 0}>
+            Send inn
+          </Button>
+        </HStack>
       )}
     </VStack>
   );

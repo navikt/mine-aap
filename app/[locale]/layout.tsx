@@ -1,4 +1,5 @@
 import '@navikt/ds-css';
+import { PageBlock } from '@navikt/ds-react/Page';
 import { fetchDecoratorReact } from '@navikt/nav-dekoratoren-moduler/ssr';
 import Faro from 'components/frontendobservability/faro';
 import { NavDecorator } from 'components/NavDecorator/NavDecorator';
@@ -8,6 +9,9 @@ import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getTranslations } from 'next-intl/server';
+
+//TODO: se om vi kan unnlate å innhente dekoratør, men ha den i en felles layoutfil for begge versjoner av siden
+//TODO: Avklare hva ønsket layout, brekkpunkter etc. skal være
 
 export async function generateMetadata() {
   const t = await getTranslations();
@@ -45,7 +49,11 @@ export default async function LocaleLayout({
         <Faro collectorUrl={process.env.NAIS_FRONTEND_TELEMETRY_COLLECTOR_URL} />
         <Decorator.Header />
         <NextIntlClientProvider messages={messages}>
-          <NavDecorator>{children}</NavDecorator>
+          <NavDecorator>
+            <PageBlock as={'main'} width="md" gutters>
+              {children}
+            </PageBlock>
+          </NavDecorator>
         </NextIntlClientProvider>
         <Decorator.Footer />
         <Decorator.Scripts loader={Script} />

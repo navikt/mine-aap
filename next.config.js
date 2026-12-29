@@ -19,6 +19,7 @@ const nextConfig = {
   trailingSlash: true,
   reactStrictMode: true,
   output: 'standalone',
+  serverExternalPackages: ['unleash-client'],
   assetPrefix: process.env.ASSET_PREFIX ?? undefined,
 
   async headers() {

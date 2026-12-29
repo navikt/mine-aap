@@ -1,0 +1,79 @@
+.container {
+  margin-bottom: var(--ax-space-32);
+}
+
+.heading {
+  color: var(--ax-text-neutral);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 24px;
+  margin-bottom: var(--ax-space-16);
+  text-transform: uppercase;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border: 1px solid #dceaf2;
+  border-radius: var(--ax-radius-12);
+  background-color: var(--ax-bg-raised);
+}
+
+.card {
+  padding: var(--ax-space-12);
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.list li + li {
+  border-top: 1px solid #dceaf2;
+}
+
+.list li:first-child .card {
+  border-start-start-radius: var(--ax-radius-12);
+  border-start-end-radius: var(--ax-radius-12);
+}
+
+.list li:last-child .card {
+  border-end-start-radius: var(--ax-radius-12);
+  border-end-end-radius: var(--ax-radius-12);
+}
+
+.card .icon {
+  inline-size: var(--ax-space-40);
+  block-size: var(--ax-space-40);
+  margin-inline-end: var(--ax-space-12);
+  border-radius: var(--ax-radius-12);
+  background-color: var(--ax-bg-neutral-soft);
+  color: var(--ax-text-neutral);
+  font-size: 1.25rem;
+}
+
+.card .title {
+  color: #002b40;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-decoration-color: #4b8199;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.card:hover .title {
+  text-decoration-thickness: 2px;
+}
+
+@media (forced-colors: active) {
+  .list,
+  .list li + li {
+    border-color: CanvasText;
+  }
+
+  .card .title {
+    color: LinkText;
+    text-decoration-color: LinkText;
+  }
+}

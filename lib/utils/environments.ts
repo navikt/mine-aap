@@ -13,3 +13,11 @@ export function getEnvironment(): 'prod' | 'dev' {
     return 'dev';
   }
 }
+
+export function getRequiredEnv(name: string): string {
+  const env = process.env[name];
+  if (!env) {
+    throw `Mangler påkrevd env variabel ${name}`;
+  }
+  return env;
+}

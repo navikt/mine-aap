@@ -1,0 +1,15 @@
+.banner {
+  padding: var(--ax-space-16);
+  border-radius: var(--ax-radius-12);
+  background-color: #236b8e;
+  color: #fff;
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .banner {
+    border: 1px solid CanvasText;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}

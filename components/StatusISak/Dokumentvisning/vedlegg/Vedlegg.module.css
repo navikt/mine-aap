@@ -1,0 +1,50 @@
+.container {
+  padding-block: var(--ax-space-8);
+  border-top: 1px solid var(--ax-border-neutral-subtle);
+  position: relative;
+}
+
+.title {
+  padding-block-end: var(--ax-space-8);
+}
+
+.vedlegg {
+  color: #0067c5;
+  text-decoration: underline;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.vedlegg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.vedlegg:hover {
+  text-decoration: none;
+}
+
+.vedleggIngenTilgang {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--ax-text-neutral-subtle);
+  padding-bottom: 0.2rem;
+}
+
+.linkWIthIcon {
+  margin-block-end: var(--ax-space-4);
+}
+
+.container .size {
+  font-size: 1rem;
+  color: var(--ax-text-neutral-subtle);
+}
+
+.vedlegg:focus-visible {
+  outline: 3px solid var(--ax-border-focus);
+  outline-offset: 3px;
+}
