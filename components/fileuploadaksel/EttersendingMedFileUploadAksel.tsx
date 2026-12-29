@@ -1,6 +1,6 @@
 'use client';
 
-import { Alert, BodyShort, Button, VStack } from '@navikt/ds-react';
+import { Alert, BodyShort, Button, HStack, VStack } from '@navikt/ds-react';
 import { FileUploadAksel, type FileWithId } from 'components/fileuploadaksel/FileUploadAksel';
 import type { Ettersendelse } from 'lib/types/types';
 import { useState } from 'react';
@@ -63,9 +63,11 @@ export const EttersendingMedFileUploadAksel = ({ søknadId }: { søknadId: strin
         </Alert>
       )}
       {visSendInnKnapp && (
-        <Button onClick={onSendInnClick} loading={isUploading}>
-          Send inn
-        </Button>
+        <HStack>
+          <Button onClick={onSendInnClick} loading={isUploading}>
+            Send inn
+          </Button>
+        </HStack>
       )}
     </VStack>
   );

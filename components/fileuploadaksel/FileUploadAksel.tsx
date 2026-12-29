@@ -8,10 +8,12 @@ import {
   Heading,
   VStack,
 } from '@navikt/ds-react';
+import ScanningGuide from 'components/ScanningGuide';
 import { errorHasMessage } from 'lib/utils/error';
 import { useTranslations } from 'next-intl';
 import { type Dispatch, type SetStateAction, useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
+import styles from './FileUploadAksel.module.css';
 
 export interface FileWithId {
   file: File;
@@ -71,10 +73,15 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }:
   }
 
   return (
-    <VStack gap="space-24">
+    <VStack gap="space-16">
+      <Heading size={'medium'} level={'2'}>
+        {'Last opp fil(er)'}
+      </Heading>
+      <ScanningGuide />
       <FileUpload.Dropzone
-        label="Annen dokumentasjon til din AAP-sak"
-        description={`Hvis du har noe annet du ønsker å legge ved til din AAP-sak, kan du laste det opp her. Du kan laste opp PNG-, JPG-, og PDF-filer. Maks total størrelse ${MAX_SIZE_MB} MB.`}
+        label={'Last opp fil(er)'}
+        className={styles.dropzone}
+        description={`Du kan laste opp PNG-, JPG-, og PDF-filer. Maks total størrelse ${MAX_SIZE_MB} MB.`}
         accept=".png,.jpg,.pdf"
         maxSizeInBytes={MAX_SIZE}
         onSelect={async (newFiles, { accepted }) => {

@@ -109,10 +109,13 @@
   "tilbakeTilMineAAPKnapp": "Tilbake til Mine Arbeidsavklaringspenger",
   "ettersendelse": {
     "appTittel": "Ettersending til arbeidsavklarings{shy}penger (AAP)",
-    "appTittelMedSkille": "Ettersending til arbeidsavklarings­penger (AAP)",
+    "appTittelMedSkille": "Ettersend dokumentasjon",
+    "ingress": "Last opp dokumentasjon til AAP-saken din. Du kan også <a>ettersende i posten</a>, eller levere dokumentasjon på ditt lokale Nav-kontor.",
+    "klage": "Hvis du skal sende en ny klage, kan du gjøre det på <a>nav.no/klage</a>.",
     "heading": "Ettersend dokumentasjon",
     "guide": "Her kan du ettersende dokumentasjon.",
     "guide2": "Du kan også <a>ettersende per post (åpnes i ny fane)</a>, eller levere dokumentasjon på ditt lokale Nav-kontor.",
+    "beholdAapVedUtenlangsopphold": "Hvis du skal søke om å beholde AAP mens du er i utlandet, kan du gjøre det på <a>nav.no/soknader</a>.",
     "slikTarDuBildeBeskrivelse": "Hvis du har vedlegg på papir og ikke har skanner, kan du for eksempel ta bilde av dokumentet med mobiltelefonen din.",
     "slikTarDuBilde": "Slik tar du et godt bilde av dokumentet",
     "annet": {
@@ -124,6 +127,8 @@
       "tekst": "Du kan likevel sende inn dokumentasjon du mener er relevant."
     },
     "gjeldendeSøknad": "Gjelder søknad sendt til oss {dateTime}",
+    "dokumentasjonTilSøknad": "Dokumentasjon til søknad sendt til oss {dato}, kl {klokkeslett}",
+    "ingenSøknaderÅKnytteTil": "Vi finner ingen innsendte søknader å knytte ettersendingen til, men du kan fortsatt ettersende dokumentasjon.",
     "manglerDokumentasjon": "Ut fra det du har svart i søknaden, mangler du følgende dokumentasjon for at vi kan ferdigbehandle søknaden din",
     "vedleggstyper": {
       "STUDIER": {

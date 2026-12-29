@@ -8,6 +8,7 @@ import { Section } from 'components/Section/Section';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { Link, redirect } from 'i18n/routing';
 import { hentSøknader } from 'lib/services/innsendingService';
+import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError } from 'lib/utils/api-fetch';
 import { getRequiredEnv } from 'lib/utils/environments';
 import { getTranslations } from 'next-intl/server';
@@ -20,6 +21,12 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
   const { locale } = await params;
   const t = await getTranslations('');
 
+  if (unleashService.isEnabled('MineAapEttersending')) {
+    redirect({
+      href: `/ettersending`,
+      locale,
+    });
+  }
   const søknader = await hentSøknader();
   if (isError(søknader)) {
     return (

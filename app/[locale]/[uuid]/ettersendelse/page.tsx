@@ -6,8 +6,9 @@ import { PageHeader } from 'components/PageHeader';
 import ScanningGuide from 'components/ScanningGuide';
 import { Section } from 'components/Section/Section';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
-import { Link } from 'i18n/routing';
+import { Link, redirect } from 'i18n/routing';
 import { hentSøknader } from 'lib/services/innsendingService';
+import { unleashService } from 'lib/services/unleash/unleashService';
 import { isError } from 'lib/utils/api-fetch';
 import { formatFullDate } from 'lib/utils/date';
 import { getRequiredEnv } from 'lib/utils/environments';
@@ -16,6 +17,7 @@ import { getTranslations } from 'next-intl/server';
 
 interface PageParams {
   uuid: string;
+  locale: string;
 }
 
 export async function generateMetadata() {
@@ -27,7 +29,13 @@ export async function generateMetadata() {
 }
 
 const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
-  const { uuid } = await params;
+  const { uuid, locale } = await params;
+  if (unleashService.isEnabled('MineAapEttersending')) {
+    redirect({
+      href: `/ettersending`,
+      locale,
+    });
+  }
   const t = await getTranslations('');
 
   const søknader = await hentSøknader();

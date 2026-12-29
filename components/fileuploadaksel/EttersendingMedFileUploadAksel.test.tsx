@@ -28,7 +28,7 @@ describe('EttersendingMedFileUploadAksel', () => {
   it('skal vise fileinput etter at ettersendelse er sendt inn dersom krav er ANNET', async () => {
     mockUploadFile();
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    const input = screen.getByLabelText('Annen dokumentasjon til din AAP-sak');
+    const input = screen.getByLabelText('Last opp fil(er)');
     await user.upload(input, fileOne);
     const sendInnKnapp = screen.getByRole('button', { name: 'Send inn' });
     await user.click(sendInnKnapp);
@@ -37,14 +37,14 @@ describe('EttersendingMedFileUploadAksel', () => {
         'Takk! Dokumentasjonen er nå sendt inn! Har du flere dokumenter du ønsker å sende, kan du laste de opp over.'
       )
     ).toBeVisible();
-    expect(screen.getByLabelText('Annen dokumentasjon til din AAP-sak')).toBeInTheDocument();
+    expect(screen.getByLabelText('Last opp fil(er)')).toBeInTheDocument();
   });
 
   it('send knapp vises først når man har lagt til minst ett dokument', async () => {
     mockUploadFile();
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
     expect(screen.queryByRole('button', { name: 'Send inn' })).not.toBeInTheDocument();
-    const input = screen.getByLabelText('Annen dokumentasjon til din AAP-sak');
+    const input = screen.getByLabelText('Last opp fil(er)');
     await user.upload(input, fileOne);
     expect(screen.getByRole('button', { name: 'Send inn' })).toBeVisible();
   });
@@ -52,7 +52,7 @@ describe('EttersendingMedFileUploadAksel', () => {
   it('send knapp vises når krav er ANNET og filer allerede er lastet opp, og det er lagt til nye filer', async () => {
     mockUploadFile();
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    const input = screen.getByLabelText('Annen dokumentasjon til din AAP-sak');
+    const input = screen.getByLabelText('Last opp fil(er)');
     await user.upload(input, fileOne);
     const sendInnKnapp = screen.getByRole('button', { name: 'Send inn' });
     await user.click(sendInnKnapp);
@@ -61,9 +61,9 @@ describe('EttersendingMedFileUploadAksel', () => {
         'Takk! Dokumentasjonen er nå sendt inn! Har du flere dokumenter du ønsker å sende, kan du laste de opp over.'
       )
     ).toBeVisible();
-    expect(screen.getByLabelText('Annen dokumentasjon til din AAP-sak')).toBeInTheDocument();
+    expect(screen.getByLabelText('Last opp fil(er)')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Send inn' })).not.toBeInTheDocument();
-    const inputTwo = screen.getByLabelText('Annen dokumentasjon til din AAP-sak');
+    const inputTwo = screen.getByLabelText('Last opp fil(er)');
     await user.upload(inputTwo, fileTwo);
     expect(screen.getByRole('button', { name: 'Send inn' })).toBeVisible();
   });
@@ -104,7 +104,7 @@ describe('EttersendingMedFileUploadAksel - innsending', () => {
     mockUploadFileOnce();
     fetchMock.mockResponseOnce('Internal Server Error', { status: 500 });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     await user.click(await screen.findByRole('button', { name: 'Send inn' }));
     expect(await screen.findByText(/Beklager, vi har litt rusk i Navet/, { exact: false })).toBeVisible();
   });
@@ -113,7 +113,7 @@ describe('EttersendingMedFileUploadAksel - innsending', () => {
     mockUploadFileOnce();
     fetchMock.mockRejectOnce(new Error('Network error'));
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     await user.click(await screen.findByRole('button', { name: 'Send inn' }));
     expect(await screen.findByText(/Beklager, vi har litt rusk i Navet/, { exact: false })).toBeVisible();
   });
@@ -122,7 +122,7 @@ describe('EttersendingMedFileUploadAksel - innsending', () => {
     mockUploadFileOnce();
     fetchMock.mockResponseOnce('Internal Server Error', { status: 500 });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     await user.click(await screen.findByRole('button', { name: 'Send inn' }));
     await screen.findByText(/Beklager, vi har litt rusk i Navet/, { exact: false });
     expect(screen.getByRole('button', { name: 'Send inn' })).toBeVisible();
@@ -132,7 +132,7 @@ describe('EttersendingMedFileUploadAksel - innsending', () => {
     mockUploadFileOnce();
     fetchMock.mockResponseOnce(JSON.stringify({}), { status: 200 });
     render(<EttersendingMedFileUploadAksel søknadId="test-soknad-123" />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     await user.click(await screen.findByRole('button', { name: 'Send inn' }));
     await screen.findByText(/Takk! Dokumentasjonen er nå sendt inn/, { exact: false });
     const innsendingCall = fetchMock.mock.calls.find(([url]) => String(url).includes('ettersendelseinnsending'));
@@ -145,7 +145,7 @@ describe('EttersendingMedFileUploadAksel - innsending', () => {
     mockUploadFileOnce();
     fetchMock.mockResponseOnce(JSON.stringify({}), { status: 200 });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     await user.click(await screen.findByRole('button', { name: 'Send inn' }));
     await screen.findByText(/Takk! Dokumentasjonen er nå sendt inn/, { exact: false });
     const innsendingCall = fetchMock.mock.calls.find(([url]) => String(url).includes('ettersendelseinnsending'));
@@ -166,7 +166,7 @@ describe('EttersendingMedFileUploadAksel - filhåndtering', () => {
   it('opplastet fil kan slettes, og Send inn skjules når ingen filer gjenstår', async () => {
     mockUploadFile();
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(await screen.findByRole('button', { name: 'Send inn' })).toBeVisible();
     const slettKnapp = await screen.findByRole('button', { name: /slett/i });
     await user.click(slettKnapp);
@@ -180,7 +180,7 @@ describe('EttersendingMedFileUploadAksel - filhåndtering', () => {
       headers: { 'content-type': 'application/json' },
     });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     const feilmelding = await screen.findByText(/Det er oppdaget virus på filen du prøver å laste opp/, {
       exact: false,
     });
@@ -196,7 +196,7 @@ describe('EttersendingMedFileUploadAksel - filhåndtering', () => {
     const bigFile = new File(['x'], 'stor.pdf', { type: 'application/pdf' });
     Object.defineProperty(bigFile, 'size', { value: 51 * 1024 * 1024, configurable: true });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), bigFile);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), bigFile);
     expect(await screen.findByText(/Filen er større enn 50 MB/, { exact: false })).toBeVisible();
     expect(fetchMock.mock.calls).toHaveLength(0);
   });
@@ -216,7 +216,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
       headers: { 'content-type': 'application/json' },
     });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(
       await screen.findByText(
         'Filen er passord-beskyttet og vil ikke kunne leses av en saksbehandler, fjern beskyttelsen og prøv igjen',
@@ -231,7 +231,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
       headers: { 'content-type': 'application/json' },
     });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(
       await screen.findByText('Det er oppdaget virus på filen du prøver å laste opp. Velg en annen fil å laste opp.', {
         exact: false,
@@ -245,7 +245,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
       headers: { 'content-type': 'application/json' },
     });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(
       await screen.findByText('Maksimal samlet størrelse på vedlegg per bruker (50MB) er oversteget.', { exact: false })
     ).toBeVisible();
@@ -257,7 +257,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
       headers: { 'content-type': 'application/json' },
     });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(
       await screen.findByText(
         'Noe gikk galt i prosesseringen av filen. Prøv å laste opp dokumentet som PDF i stedet.',
@@ -269,7 +269,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
   it('viser feilmelding ved for stor fil (413, ikke-JSON svar)', async () => {
     fetchMock.mockResponseOnce('Payload Too Large', { status: 413 });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(
       await screen.findByText(
         'Filen(e) du lastet opp er for stor. Last opp fil(er) med maksimal samlet størrelse 50 MB.',
@@ -281,7 +281,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
   it('viser feilmelding ved ugyldig filtype (415, ikke-JSON svar)', async () => {
     fetchMock.mockResponseOnce('Unsupported Media Type', { status: 415 });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(
       await screen.findByText(
         'Filtypen kan ikke lastes opp. Last opp dokumentet i et annet format (PDF, PNG eller JPG).',
@@ -293,14 +293,14 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
   it('viser generisk feilmelding ved ikke-JSON serverfeil (500)', async () => {
     fetchMock.mockResponseOnce('Internal Server Error', { status: 500 });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(await screen.findByText('Opplastingen feilet. Prøv på nytt', { exact: false })).toBeVisible();
   });
 
   it('viser feilmelding ved nettverksfeil (fetch kaster)', async () => {
     fetchMock.mockRejectOnce(new Error('Failed to fetch'));
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), fileOne);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), fileOne);
     expect(await screen.findByText('Failed to fetch', { exact: false })).toBeVisible();
   });
 
@@ -311,7 +311,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
     Object.defineProperty(bigFile2, 'size', { value: 25 * 1024 * 1024, configurable: true });
 
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), [bigFile1, bigFile2]);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), [bigFile1, bigFile2]);
 
     expect(await screen.findAllByText('Total filstørrelse er for stor')).toHaveLength(2);
     expect(fetchMock.mock.calls).toHaveLength(0);
@@ -324,7 +324,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
       headers: { 'content-type': 'application/json' },
     });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    const input = screen.getByLabelText('Annen dokumentasjon til din AAP-sak');
+    const input = screen.getByLabelText('Last opp fil(er)');
 
     await user.upload(input, fileOne);
     expect(await screen.findByRole('button', { name: 'Send inn' })).toBeVisible();
@@ -347,7 +347,7 @@ describe('FileUploadAksel - feilhåndtering ved opplasting', () => {
       headers: { 'content-type': 'application/json' },
     });
     render(<EttersendingMedFileUploadAksel søknadId={null} />);
-    await user.upload(screen.getByLabelText('Annen dokumentasjon til din AAP-sak'), [fileOne, fileTwo]);
+    await user.upload(screen.getByLabelText('Last opp fil(er)'), [fileOne, fileTwo]);
 
     expect(await screen.findByText(filnavn1, { exact: false })).toBeVisible();
     expect(
