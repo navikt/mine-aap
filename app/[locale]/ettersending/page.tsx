@@ -1,6 +1,6 @@
 import { BodyLong, Heading, VStack } from '@navikt/ds-react';
-import { Ettersendelse } from 'components/Ettersendelse/Ettersendelse';
 import { FetchErrorAlert } from 'components/FetchErrorAlert/FetchErrorAlert';
+import { EttersendingMedFileUploadAksel } from 'components/fileuploadaksel/EttersendingMedFileUploadAksel';
 import { SidenErOppdatert } from 'components/SidenErOppdatert/SidenErOppdatert';
 import { Breadcrumbs } from 'components/StatusISak/Breadcrumbs/Breadcrumbs';
 import { Link, redirect } from 'i18n/routing';
@@ -78,8 +78,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
           ),
         })}
       </BodyLong>
-
-      <Ettersendelse søknader={søknader.data} />
+      <EttersendingMedFileUploadAksel søknader={søknader.data} />
     </VStack>
   );
 };

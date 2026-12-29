@@ -32,8 +32,9 @@ interface Props {
   uploadedFiles: FileWithId[];
   setUploadedFiles: Dispatch<SetStateAction<FileWithId[]>>;
   setIsError: Dispatch<SetStateAction<boolean>>;
+  disabled?: boolean;
 }
-export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }: Props) => {
+export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError, disabled }: Props) => {
   const t = useTranslations('filopplasting.fileinput');
   function feilmeldingForSubstatus(substatus: string) {
     switch (substatus) {
@@ -84,6 +85,7 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }:
         description={`Du kan laste opp PNG-, JPG-, og PDF-filer. Maks total størrelse ${MAX_SIZE_MB} MB.`}
         accept=".png,.jpg,.pdf"
         maxSizeInBytes={MAX_SIZE}
+        disabled={disabled}
         onSelect={async (newFiles, { accepted }) => {
           const totalSizeNewFiles = accepted.reduce((acc, file) => acc + file.size, 0);
           if (totalSizeNewFiles + totalUploadedSize > MAX_TOTAL_SIZE) {
@@ -141,10 +143,14 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }:
                 as="li"
                 key={file.vedleggId}
                 file={file.file}
-                button={{
-                  action: 'delete',
-                  onClick: () => removeUploadedFile(file),
-                }}
+                button={
+                  disabled
+                    ? undefined
+                    : {
+                        action: 'delete',
+                        onClick: () => removeUploadedFile(file),
+                      }
+                }
               />
             ))}
           </VStack>
@@ -162,10 +168,14 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }:
                 key={rejected.file.name}
                 file={rejected.file}
                 error={errors[rejected.reasons[0] as FileRejectionReason] || rejected.reasons[0]}
-                button={{
-                  action: 'delete',
-                  onClick: () => removeRejectedFile(rejected),
-                }}
+                button={
+                  disabled
+                    ? undefined
+                    : {
+                        action: 'delete',
+                        onClick: () => removeRejectedFile(rejected),
+                      }
+                }
               />
             ))}
           </VStack>
