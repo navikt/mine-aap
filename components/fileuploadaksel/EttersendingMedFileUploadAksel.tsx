@@ -22,6 +22,12 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
   const [valgtInnsendingId, setValgtInnsendingId] = useState<string>(søknader.at(0)?.innsendingsId || 'ANNET');
   const visSendInnKnapp = !lastetOppEttersendingOgIngenUsendte && uploadedFiles.length > 0 && !isError;
 
+  const onSøknadValg = (innsendingId: string) => {
+    setValgtInnsendingId(innsendingId);
+    setHarLastetOppEttersending(false);
+    setHarEttersendingError(false);
+  };
+
   const onSendInnClick = async () => {
     setIsUploading(true);
     setHarEttersendingError(false);
@@ -68,7 +74,7 @@ export const EttersendingMedFileUploadAksel = ({ søknader }: EttersendingProps)
             hideLegend
             legend="Hva vil du ettersende?"
             value={valgtInnsendingId}
-            onChange={setValgtInnsendingId}
+            onChange={onSøknadValg}
             readOnly={isUploading}
           >
             {søknader.map((søknad) => (
