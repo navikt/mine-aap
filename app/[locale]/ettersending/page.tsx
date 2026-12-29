@@ -70,7 +70,7 @@ const Page = async ({ params }: Readonly<{ params: Promise<PageParams> }>) => {
         })}
       </BodyLong>
       <BodyLong>
-        {t.rich('ettersendelse.beholdAapVedUtenlangsopphold', {
+        {t.rich('ettersendelse.beholdAapVedUtenlandsopphold', {
           a: (chunks) => (
             <Link target="_blank" href={'https://www.nav.no/soknader#arbeidsavklaringspenger-aap'}>
               {chunks}
