@@ -8,15 +8,21 @@ import {
   Heading,
   VStack,
 } from '@navikt/ds-react';
+import ScanningGuide from 'components/ScanningGuide';
 import { errorHasMessage } from 'lib/utils/error';
 import { useTranslations } from 'next-intl';
-import { type Dispatch, type SetStateAction, useState } from 'react';
+import { type Dispatch, type SetStateAction, useEffect, useState } from 'react';
 import { v4 as uuidV4 } from 'uuid';
+import styles from './FileUploadAksel.module.css';
 
 export interface FileWithId {
   file: File;
   vedleggId: string;
   errorMessage: string;
+}
+export interface FilUnderOpplasting {
+  id: string;
+  file: File;
 }
 const MAX_SIZE_MB = 50;
 const MAX_SIZE = MAX_SIZE_MB * 1024 * 1024; // 50mb
@@ -30,8 +36,18 @@ interface Props {
   uploadedFiles: FileWithId[];
   setUploadedFiles: Dispatch<SetStateAction<FileWithId[]>>;
   setIsError: Dispatch<SetStateAction<boolean>>;
+  filerUnderOpplasting: FilUnderOpplasting[];
+  setFilerUnderOpplasting: Dispatch<SetStateAction<FilUnderOpplasting[]>>;
+  disabled?: boolean;
 }
-export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }: Props) => {
+export const FileUploadAksel = ({
+  uploadedFiles,
+  setUploadedFiles,
+  setIsError,
+  filerUnderOpplasting,
+  setFilerUnderOpplasting,
+  disabled,
+}: Props) => {
   const t = useTranslations('filopplasting.fileinput');
   function feilmeldingForSubstatus(substatus: string) {
     switch (substatus) {
@@ -59,71 +75,86 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }:
     }
   };
   const totalUploadedSize = uploadedFiles.reduce((acc, curr) => acc + curr.file.size, 0);
+  const totalUnderOpplastingSize = filerUnderOpplasting.reduce((acc, curr) => acc + curr.file.size, 0);
   const [rejectedFiles, setRejectedFiles] = useState<FileRejected[]>([]);
 
+  useEffect(() => {
+    setIsError(rejectedFiles.length !== 0);
+  }, [rejectedFiles, setIsError]);
+
   function removeRejectedFile(fileToRemove: FileObject) {
-    const newFileList = rejectedFiles.filter((file) => file !== fileToRemove);
-    setRejectedFiles(newFileList);
-    setIsError(newFileList.length !== 0);
+    setRejectedFiles((prev) => prev.filter((file) => file !== fileToRemove));
   }
   function removeUploadedFile(fileToRemove: FileWithId) {
-    setUploadedFiles(uploadedFiles.filter((file) => file.vedleggId !== fileToRemove.vedleggId));
+    setUploadedFiles((prev) => prev.filter((file) => file.vedleggId !== fileToRemove.vedleggId));
+  }
+
+  async function lastOppFil(file: File): Promise<FileWithId> {
+    const uploadResult: FileWithId = {
+      vedleggId: uuidV4(),
+      errorMessage: '',
+      file: file,
+    };
+    const data = new FormData();
+    data.append('vedlegg', file);
+    try {
+      const res = await fetch('/aap/mine-aap/api/vedlegginnsending/lagre/', {
+        method: 'POST',
+        body: data,
+      });
+      const resData = res.headers.get('content-type')?.includes('application/json') ? await res.json() : {};
+
+      if (res.ok) {
+        uploadResult.vedleggId = resData.filId;
+      } else {
+        uploadResult.errorMessage = settFeilmelding(res.status, resData.substatus);
+      }
+    } catch (err) {
+      uploadResult.errorMessage = errorHasMessage(err) ? err.message : 'nettverksfeil';
+    }
+    return uploadResult;
   }
 
   return (
-    <VStack gap="space-24">
+    <VStack gap="space-16">
+      <Heading size={'medium'} level={'2'}>
+        {'Last opp fil(er)'}
+      </Heading>
+      <ScanningGuide />
       <FileUpload.Dropzone
-        label="Annen dokumentasjon til din AAP-sak"
-        description={`Hvis du har noe annet du ønsker å legge ved til din AAP-sak, kan du laste det opp her. Du kan laste opp PNG-, JPG-, og PDF-filer. Maks total størrelse ${MAX_SIZE_MB} MB.`}
+        label={'Last opp fil(er)'}
+        className={styles.dropzone}
+        description={`Du kan laste opp PNG-, JPG-, og PDF-filer. Maks total størrelse ${MAX_SIZE_MB} MB.`}
         accept=".png,.jpg,.pdf"
         maxSizeInBytes={MAX_SIZE}
+        disabled={disabled}
         onSelect={async (newFiles, { accepted }) => {
           const totalSizeNewFiles = accepted.reduce((acc, file) => acc + file.size, 0);
-          if (totalSizeNewFiles + totalUploadedSize > MAX_TOTAL_SIZE) {
+          if (totalSizeNewFiles + totalUploadedSize + totalUnderOpplastingSize > MAX_TOTAL_SIZE) {
             setRejectedFiles(
               accepted.map((file) => ({ error: true, file, reasons: ['Total filstørrelse er for stor'] }))
             );
-            setIsError(true);
             return;
           }
-          const uploadedNewFiles = await Promise.all(
-            accepted.map(async (file) => {
-              const uploadResult: FileWithId = {
-                vedleggId: uuidV4(),
-                errorMessage: '',
-                file: file,
-              };
-              const data = new FormData();
-              data.append('vedlegg', file);
-              try {
-                const res = await fetch('/aap/mine-aap/api/vedlegginnsending/lagre/', {
-                  method: 'POST',
-                  body: data,
-                });
-                const resData = res.headers.get('content-type')?.includes('application/json') ? await res.json() : {};
+          setRejectedFiles((prev) => [...prev, ...newFiles.filter((f): f is FileRejected => f.error)]);
 
-                if (res.ok) {
-                  uploadResult.vedleggId = resData.filId;
-                } else {
-                  uploadResult.errorMessage = settFeilmelding(res.status, resData.substatus);
-                }
-              } catch (err) {
-                uploadResult.errorMessage = errorHasMessage(err) ? err.message : 'nettverksfeil';
+          const nyeFiler = accepted.map((file) => ({ id: uuidV4(), file }));
+          setFilerUnderOpplasting((prev) => [...prev, ...nyeFiler]);
+
+          await Promise.all(
+            nyeFiler.map(async ({ id, file }) => {
+              const resultat = await lastOppFil(file);
+              setFilerUnderOpplasting((prev) => prev.filter((f) => f.id !== id));
+              if (resultat.errorMessage) {
+                setRejectedFiles((prev) => [...prev, mapToFileObject(resultat)]);
+              } else {
+                setUploadedFiles((prev) => [...prev, resultat]);
               }
-              return uploadResult;
             })
           );
-          setUploadedFiles([...uploadedFiles, ...uploadedNewFiles.filter((f) => !f.errorMessage)]);
-          const errorFileObjects = [
-            ...newFiles.filter((f) => f.error),
-            ...uploadedNewFiles.filter((f) => f.errorMessage).map(mapToFileObject),
-          ];
-          const allErrors = [...rejectedFiles, ...errorFileObjects];
-          setRejectedFiles(allErrors);
-          setIsError(allErrors.length !== 0);
         }}
       />
-      {uploadedFiles.length > 0 && (
+      {(uploadedFiles.length > 0 || filerUnderOpplasting.length > 0) && (
         <VStack gap="space-8">
           <Heading level="3" size="xsmall">
             {`Vedlegg som er klare til innsending (${uploadedFiles.length} filer, totalt ${(totalUploadedSize / (1024 * 1024)).toFixed(2)} MB)`}
@@ -134,11 +165,18 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }:
                 as="li"
                 key={file.vedleggId}
                 file={file.file}
-                button={{
-                  action: 'delete',
-                  onClick: () => removeUploadedFile(file),
-                }}
+                button={
+                  disabled
+                    ? undefined
+                    : {
+                        action: 'delete',
+                        onClick: () => removeUploadedFile(file),
+                      }
+                }
               />
+            ))}
+            {filerUnderOpplasting.map(({ id, file }) => (
+              <FileUpload.Item as="li" key={id} file={file} status="uploading" />
             ))}
           </VStack>
         </VStack>
@@ -155,10 +193,14 @@ export const FileUploadAksel = ({ uploadedFiles, setUploadedFiles, setIsError }:
                 key={rejected.file.name}
                 file={rejected.file}
                 error={errors[rejected.reasons[0] as FileRejectionReason] || rejected.reasons[0]}
-                button={{
-                  action: 'delete',
-                  onClick: () => removeRejectedFile(rejected),
-                }}
+                button={
+                  disabled
+                    ? undefined
+                    : {
+                        action: 'delete',
+                        onClick: () => removeRejectedFile(rejected),
+                      }
+                }
               />
             ))}
           </VStack>

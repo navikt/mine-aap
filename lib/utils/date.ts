@@ -7,6 +7,18 @@ export const formatFullDate = (date?: string) => {
   return format(new Date(date), 'dd.MM.yyyy HH:mm', { locale: nb });
 };
 
+export const formatShortDate = (date?: string) => {
+  if (!date) return '';
+
+  return format(new Date(date), 'dd.MM.yyyy', { locale: nb });
+};
+
+export const formatTime = (date?: string) => {
+  if (!date) return '';
+
+  return format(new Date(date), 'HH:mm', { locale: nb });
+};
+
 export const formatDate = (date: string | Date | undefined) => {
   if (!date) return '';
 
